@@ -1,0 +1,198 @@
+{
+ "_doc": "Single source of narration text for LAST SIGNAL. make_ssml.py renders SSML per voice from this file; compose.py reads it for captions, the word count and placement. 'at' is the planned start in seconds on the film timeline, or an event anchor 'event:<name>+<offset_s>' that is resolved from the real run's event log (S3 only). Text with [SLOT] markers must be filled from evidence/ or docs/IMPACT.md before synthesis; polly.sh refuses unfilled slots.",
+ "version": 1,
+ "opening_in_use": "B",
+ "lines": [
+  {
+   "id": "A1",
+   "section": "S0",
+   "opening": "A",
+   "at": 1.5,
+   "text": "At night, a red signal is a small light, a long way ahead."
+  },
+  {
+   "id": "A2",
+   "section": "S0",
+   "opening": "A",
+   "at": 6.2,
+   "text": "Everyone behind the driver is trusting that it's seen in time."
+  },
+  {
+   "id": "B1",
+   "section": "S0",
+   "opening": "B",
+   "at": 1.0,
+   "text": "A full train. One driver."
+  },
+  {
+   "id": "B2",
+   "section": "S0",
+   "opening": "B",
+   "at": 6.6,
+   "text": "And somewhere ahead, a red signal."
+  },
+  {
+   "id": "S1a",
+   "section": "S1",
+   "at": 11.5,
+   "text": "Railways call it a signal passed at danger."
+  },
+  {
+   "id": "S1b",
+   "section": "S1",
+   "at": 15.3,
+   "text": "In the EU, it happens about 2,300 times a year.",
+   "source": "docs/IMPACT.md §7 line 1: ERA, Report on Railway Safety and Interoperability in the EU 2026, 2,314/yr average 2020-2024"
+  },
+  {
+   "id": "S1c",
+   "section": "S1",
+   "at": 20.4,
+   "text": "In 2008, a driver passed a red signal at Chatsworth. Twenty-five people died.",
+   "source": "docs/IMPACT.md §7 line 2: NTSB RAR-10/01"
+  },
+  {
+   "id": "S1d",
+   "section": "S1",
+   "at": 27.6,
+   "text": "When a driver misses one, the train-protection computer is the last thing that can still stop the train."
+  },
+  {
+   "id": "S2a",
+   "section": "S2",
+   "at": 34.6,
+   "text": "LAST SIGNAL is a prototype of that computer, on QNX 8.0."
+  },
+  {
+   "id": "S2b",
+   "section": "S2",
+   "at": 39.6,
+   "text": "One computer runs the driver's display, a learned advisor that suggests when to coast,"
+  },
+  {
+   "id": "S2c",
+   "section": "S2",
+   "at": 45.3,
+   "text": "and a supervisor that checks speed against the red signal twenty times a second."
+  },
+  {
+   "id": "S2d",
+   "section": "S2",
+   "at": 50.05,
+   "text": "Only the supervisor can reach the brakes."
+  },
+  {
+   "id": "S2e",
+   "section": "S2",
+   "at": "event:stress_on+5.8",
+   "text": "At 160 kilometres an hour, every ten milliseconds late is forty-four centimetres of track.",
+   "source": "docs/IMPACT.md §7 line 5 (arithmetic: 44.4 m/s x 0.010 s = 0.44 m)"
+  },
+  {
+   "id": "S3r",
+   "section": "S3",
+   "at": "event:stress_on+12.9",
+   "text": "This is the recorded run, at real speed.",
+   "note": "The S3 picture is host/web REPLAY at 1x of run film-20261215T0834ZB3 (decision 15 Dec: no more live hero takes, thermal)."
+  },
+  {
+   "id": "S3a",
+   "section": "S3",
+   "at": 52.88,
+   "text": "The train is simulated. The QNX software is real."
+  },
+  {
+   "id": "S3b",
+   "section": "S3",
+   "at": "event:take_start+5.8",
+   "text": "In this test, the driver never brakes."
+  },
+  {
+   "id": "S3c",
+   "section": "S3",
+   "at": "event:kill_dmi+0.0",
+   "text": "Now we kill the display."
+  },
+  {
+   "id": "S3d",
+   "section": "S3",
+   "at": "event:kill_dmi+2.05",
+   "text": "The advisor tries to reach the brakes. QNX security policy refuses."
+  },
+  {
+   "id": "S3e",
+   "section": "S3",
+   "at": "event:stress_on+3.4",
+   "text": "Then we saturate the CPU."
+  },
+  {
+   "id": "S3f",
+   "section": "S3",
+   "at": "event:standstill+0.8",
+   "text": "Stopped. [MEASURED_STOP_M] metres before the signal.",
+   "source": "evidence/runs/[RUN_ID]/summary.json:stop_margin_m"
+  },
+  {
+   "id": "S4a",
+   "section": "S4",
+   "at": "event:dmi_reconnect+0.5",
+   "text": "The display restarts by itself and shows why the train stopped.",
+   "s4_variant": "a"
+  },
+  {
+   "id": "S4b",
+   "section": "S4",
+   "s4_variant": "b",
+   "at": "event:eb+1.5",
+   "text": "The display process is restarted in [MEASURED_RESTART_S] seconds, but under full CPU load it gets no time. Supervision never waited for it.",
+   "source": "evidence/runs/[RUN_ID]/events.ndjson (dmi_reconnect - kill_dmi)"
+  },
+  {
+   "id": "P1",
+   "section": "S5",
+   "at": "event:eb+10.5",
+   "text": "A simulator can always be made to stop. Here's what we measured."
+  },
+  {
+   "id": "P3",
+   "section": "S5",
+   "at": "event:eb+15.2",
+   "text": "Four runs with these faults: [N_CYCLES_B] supervision cycles, [MISSED_B] missed, the latest [LATE_MAX_B_MS] milliseconds late.",
+   "source": "evidence/runs/[RUN_ID_B]/summary.json"
+  },
+  {
+   "id": "P4",
+   "section": "S5",
+   "at": "event:eb+25.3",
+   "text": "Every wheel pulse sent was counted: [PULSES_COUNTED_B] of [PULSES_SENT_B].",
+   "source": "evidence/runs/[RUN_ID_B]/summary.json"
+  },
+  {
+   "id": "P5",
+   "section": "S5",
+   "at": 130.9,
+   "text": "The same code as one sequential loop: [BASELINE_RESULT_LINE].",
+   "source": "evidence/runs/[RUN_ID_A]/summary.json"
+  },
+  {
+   "id": "L1",
+   "section": "S6",
+   "at": 142.6,
+   "text": "The limits: the train is simulated, and these timings come from a virtual machine on a 2012 laptop. Functional evidence, not certification."
+  },
+  {
+   "id": "E1",
+   "section": "S7",
+   "at": 153.7,
+   "text": "The display is allowed to fail. The advisor is allowed to be wrong."
+  },
+  {
+   "id": "E2",
+   "section": "S7",
+   "at": 159.67,
+   "text": "The supervisor is not allowed to be late."
+  }
+ ],
+ "_review": "Text revised after a creative review §3/§5 (2026-12-15): B2, S1a, S1b, S2a, S2c, S2e new, S3a (G-2), S3d, P3, P5, P6 cut, L1, E1/E2 new ending (G-3). S4a/S4b are the restart variants (a: display down until standstill; b: back mid-approach); the project's s4_variant picks one from the evidence run.",
+ "_timing": "v3 2026-12-15 (final, real QNX take film-20261215T0834ZB3): the take's events are 4.6 s apart at most (kill, restart, denial, load), so S2e and the proof lines P1/P3/P4 are placed in the 37 s braking stretch after EB, where the bench shows the supervision count live; >= 0.35 s gaps checked by compose.py --check."
+}

@@ -1,0 +1,3 @@
+$ ssh -p 10022 root@127.0.0.1 (learner default known_hosts, BatchMode to avoid prompts)
+Host key verification failed.
+exit=255

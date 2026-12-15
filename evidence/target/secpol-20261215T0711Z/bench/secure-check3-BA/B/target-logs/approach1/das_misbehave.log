@@ -1,0 +1,33 @@
+das: model=das-mlp-v1 (6-24-24-3, heldout acc 97.7%, seed 7) rate=2.0 Hz ARTIFICIAL-SLOW MISBEHAVE-TEST
+das: event start {"proc":"das","pid":1945632,"model":"das-mlp"}
+das: event das_slow {"slow_ms":400,"note":"artificial delay (test mode)"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"open /dev/brake","errno":1,"errno_name":"Operation not permitted"}
+das: event denied {"who":"das","what":"name_open lastsignal/enforcer","errno":1,"errno_name":"Operation not permitted"}

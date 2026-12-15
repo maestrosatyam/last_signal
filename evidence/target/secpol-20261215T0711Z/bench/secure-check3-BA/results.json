@@ -1,0 +1,4483 @@
+{
+ "schema": "lastsignal-bench-results/1",
+ "run_id": "secure-check3-BA",
+ "label": "QNX target run - raw data in this directory",
+ "mode": "LIVE RUN",
+ "where_ran": "QNX 8.0 on QEMU/KVM (secpol secure, lastsignal.policy) | target: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 | host: QEMU/KVM on i7-3610QM, thermal-limited laptop",
+ "clock": "target CLOCK_MONOTONIC ns (ls_now_ns) for every timing; host clocks never subtracted from target clocks",
+ "seed": 1,
+ "load": "stress: 8 spinning threads SCHED_RR prio 11..20 (--prio-spread) + 2 IPC request/reply pairs, from t=10 s to the end of the approach; plus das --slow-ms 400 (ARTIFICIAL) --misbehave (RR 21) from t=8 s",
+ "asymmetries": [
+  "A has no separate display process to kill: the display fault in A is the stalled display client only (seqloop renders the DMI in-line). B gets the same stalled client plus kill -9 of the dmi at t=6 s.",
+  "A calls the real advisor in-line (seqloop links das_mlp); seqloop's --das-slow-at-ms/--das-delay-ms apply the same artificial 400 ms slow-advisor fault at t=8 s that B's separate das process receives (labelled artificial in both).",
+  "C runs the B process set with no interference: it is the control, not a third design.",
+  "A uses brake -s trust (brake trusts the client's standstill claim) because /dev/odo is served by seqloop itself; B/C use brake's default odo standstill check (target/brake/brake.c header)."
+ ],
+ "sources": [
+  "qnx-qemu"
+ ],
+ "bad_lines": 0,
+ "generated_utc": "2026-12-15T07:32:33+00:00",
+ "conditions": {
+  "A": {
+   "condition": "A",
+   "description": "seqloop - sequential baseline, with interference",
+   "approaches": 1,
+   "approach_t0_ns": [
+    112659791757
+   ],
+   "n_cycles": 268,
+   "meets_n_1000": false,
+   "lateness_us": {
+    "n": 268,
+    "min": 51.123,
+    "p50": 364117.82,
+    "p95": 396110.84,
+    "p99": 400105.96,
+    "max": 400118.185,
+    "mean": 264129.1672835821
+   },
+   "late_ge_period": 189,
+   "lateness_full_interference_us": {
+    "n": 186,
+    "min": 351084.332,
+    "p50": 374109.813,
+    "p95": 397120.066,
+    "p99": 400117.111,
+    "max": 400118.185,
+    "mean": 374836.0453172043
+   },
+   "intervention_under_full_interference": 0,
+   "full_interference_start_rel_s": [
+    5.153904478
+   ],
+   "intervention_rel_s": [
+    4.301134339
+   ],
+   "missed_cycles_reported": 1326,
+   "cycle_records_missing_from_stream": 0,
+   "duplicate_cycle_records": 0,
+   "odo_age_us": {
+    "n": 199,
+    "min": 1,
+    "p50": 1604007,
+    "p95": 37693959,
+    "p99": 40901970,
+    "max": 41302972,
+    "mean": 10794084.301507538
+   },
+   "tick_capture_latency_us": {
+    "n": 0,
+    "p50": null,
+    "p95": null,
+    "p99": null,
+    "max": null,
+    "min": null,
+    "mean": null
+   },
+   "n_ticks": 3766,
+   "tick_gaps": 0,
+   "tick_gaps_counter_last": [
+    0
+   ],
+   "tick_records_missing_from_stream": 0,
+   "ticks_emitted": [
+    4506
+   ],
+   "ticks_received": [
+    4506
+   ],
+   "position_error_mm": {
+    "n_pairs": 267,
+    "abs_p50": 193.0,
+    "abs_p99": 731723.2582091717,
+    "abs_max": 739504.5150506594,
+    "at_max": [
+     {
+      "pos_err_mm": -739504.5150506594,
+      "cycle": 230,
+      "t_ns": 144228778965
+     }
+    ]
+   },
+   "stops": [
+    {
+     "stopped": true,
+     "t_ns": 151563700489,
+     "pos_true_mm": 2926693,
+     "eoa_mm": 4300000,
+     "margin_mm": 1373307,
+     "passed_eoa": false,
+     "approach": 1,
+     "dmi_stopped_event_margin_mm": []
+    }
+   ],
+   "stop_margin_m": {
+    "min": 1373.307,
+    "max": 1373.307,
+    "overruns": 0,
+    "no_stop": 0
+   },
+   "denied": {
+    "EPERM": 15
+   },
+   "denied_total": 15,
+   "not_denied": 0,
+   "denied_source": [
+    "stream (exporter event boards)"
+   ],
+   "synthetic_events_excluded": 0,
+   "brake_commands_rejected": {},
+   "ring_drops": 0,
+   "ring_drops_note": "from exporter metrics (last value per exporter instance, summed over approaches)",
+   "faults": [
+    [
+     {
+      "what": "plant_start_approx",
+      "who": "run.py",
+      "t_rel_s": 0.000509302,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "display_stall",
+      "who": "run.py",
+      "t_rel_s": 0.000509302,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "das_slow",
+      "who": null,
+      "t_rel_s": 3.934519387,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 4.075958557,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "das_misbehave",
+      "who": "run.py",
+      "t_rel_s": 4.113993693,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 4.301134339,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "intervention INT_EB",
+      "who": "supervision",
+      "t_rel_s": 4.301134339,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 4.325960114,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "denied",
+      "who": "das",
+      "t_rel_s": 4.435018531,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 4.475968434,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 4.702167597,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 4.72602335,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 4.875932824,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 5.103016624,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 5.125918687,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "stress_on",
+      "who": "run.py",
+      "t_rel_s": 5.153904478,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 5.275922111,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 5.504033682,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 5.525917067,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 5.675942648,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 5.905008221,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 5.925931345,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 6.075948068,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 6.306017439,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 6.325956235,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 6.47592957,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 6.707080308,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 6.725934652,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 6.875936011,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 7.107995439,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 7.125922571,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 7.275921584,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 7.508994295,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 7.525917521,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 7.675952117,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 7.910005717,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 7.925917332,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 8.075921228,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 8.310990604,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 8.325925102,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 8.475920598,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 8.711988981,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 8.725930126,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 8.875921622,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 9.112995856,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 9.125919182,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 9.275921391,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 9.513992481,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 9.525928407,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 9.675919438,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 9.914999306,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 9.925938816,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 10.075920122,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 10.316010533,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 10.325929665,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 10.475923518,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 10.717010277,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 10.725919536,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 10.875917788,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 11.118010846,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 11.125923493,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 11.275942924,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 11.519005251,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 11.525919505,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 11.675921232,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 11.920007218,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 11.925907566,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 12.075918675,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 12.321005383,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 12.325919339,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 12.475918843,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 12.721996976,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 12.725917258,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 12.87592044,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 13.1229943,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 13.12592902,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 13.275921471,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 13.523984502,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 13.525917504,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 13.675931047,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 13.924972025,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 13.925913237,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 14.075919762,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 14.326038534,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 14.375927298,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 14.525906865,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 14.727001098,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 14.775923378,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 14.925921906,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 15.127994972,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 15.175921826,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 15.325934683,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 15.528971759,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 15.575919925,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 15.725928612,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 15.930031338,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 15.975929049,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 16.125920428,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 16.330988769,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 16.37592507,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 16.525936069,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 16.732002516,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 16.775921678,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 16.925942818,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 17.132999081,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 17.175929852,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 17.325936895,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 17.533987261,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 17.575927927,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 17.725953446,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 17.93500571,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 17.975926693,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 18.125933524,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 18.336004631,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 18.37593402,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 18.525931837,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 18.736995635,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 18.77593332,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 18.925935469,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 19.138050613,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 19.17592382,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 19.325933547,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 19.53899363,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 19.575917671,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 19.725921248,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 19.939992104,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 19.975919225,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 20.125913944,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 20.340978794,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 20.375925259,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 20.525920259,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 20.741975152,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 20.775922587,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 20.925920102,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 21.143000335,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 21.175921828,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 21.325925941,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 21.543976378,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 21.575919418,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 21.725920924,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 21.94499597,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 21.975919232,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 22.125922058,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 22.34598556,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 22.375921174,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 22.525919243,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 22.746972813,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 22.775918725,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 22.925920006,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 23.147984164,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 23.175933675,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 23.32592246,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 23.548989843,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 23.575920258,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 23.725980643,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 23.949991812,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 23.975926041,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 24.125919508,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 24.350990963,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 24.375928259,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 24.525979991,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 24.752045152,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 24.775923478,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 24.925919356,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 25.153005574,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 25.175932688,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 25.325917288,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 25.554004926,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 25.575919754,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 25.7259289,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 25.954984764,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 25.975928512,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 26.125935976,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 26.355999183,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 26.375934444,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 26.525931603,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 26.756996513,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 26.77592232,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 26.925923176,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 27.158012239,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 27.175936907,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 27.325929025,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 27.558984073,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 27.575936703,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 27.725932338,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 27.959998365,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 27.975934579,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 28.125934602,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 28.360985059,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 28.375923988,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 28.525920332,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 28.7619905,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 28.775932537,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 28.925922047,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 29.163000888,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 29.175934502,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 29.325925425,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 29.564011981,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 29.575935867,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 29.72591975,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 29.964999049,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 29.975927475,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 30.125914815,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 30.366024499,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 30.375923446,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 30.525935207,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 30.766981308,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 30.775920883,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 30.925934381,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 31.167983384,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 31.175925359,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 31.325933721,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 31.568987208,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 31.575941026,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 31.725938829,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 31.969992628,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 31.975914436,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 32.12594248,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 32.370974434,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 32.375922377,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 32.525939754,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 32.771978013,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 32.775932068,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 32.925922832,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 33.172966474,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 33.175922112,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 33.325921718,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 33.573962986,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 33.575921837,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 33.725935721,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 33.975011167,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 33.975923142,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 34.125920998,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 34.375989894,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 34.425919566,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 34.575920715,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 34.776977173,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 34.82591644,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 34.975916578,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 35.177978762,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 35.225925824,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 35.375920364,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 35.578961577,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 35.625906326,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 35.775943746,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 35.979963331,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 36.0259193,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 36.175909923,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 36.380972698,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 36.425916985,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 36.575915266,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 36.78197759,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 36.825915699,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 36.975916816,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 37.182968937,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 37.225906521,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 37.375958209,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 37.583958898,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 37.625916044,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 37.77591819,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 37.98496904,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 38.025922298,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 38.175920493,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 38.386000678,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 38.425921217,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 38.575919965,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 38.786981349,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 38.825918185,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 38.975917942,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 39.188011039,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 39.225912919,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 39.37592636,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 39.58900783,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 39.625928532,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 39.775947852,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 39.990006531,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 40.025916723,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 40.175921609,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 40.391015398,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 40.42595045,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 40.575917823,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 40.791960344,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 40.825916964,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 40.975934364,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 41.192966579,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 41.225915153,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 41.375919689,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 41.59397936,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 41.625906857,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 41.775920473,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 41.994988949,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 42.025919143,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 42.17593576,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 42.396012039,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 42.42591748,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 42.575918404,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 42.796994776,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 42.825940512,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 42.975940606,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 43.198036226,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 43.225930415,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 43.375931055,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 43.599039114,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 43.625929011,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 43.775922404,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 43.999992873,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 44.025918486,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 44.175942453,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 44.400960815,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 44.425937753,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 44.575943843,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 44.801975008,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 44.825929842,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 44.975939284,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 45.2029648,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 45.225915182,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 45.375912827,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 45.60397057,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 45.625920154,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 45.775923001,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 46.004981334,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 46.025917531,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 46.175919799,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 46.406017508,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 46.425925972,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 46.575920744,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 46.806983739,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 46.825926245,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 46.975925155,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 47.207988968,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 47.225925614,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 47.375935235,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 47.60896459,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 47.625925273,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 47.775936718,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 48.009948153,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 48.025920925,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 48.175935754,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 48.410993183,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 48.425930469,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 48.575939256,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 48.811985391,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 48.825939852,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 48.975934657,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 49.212975606,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 49.225921929,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 49.375951332,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 49.613965957,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 49.625921518,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 49.77593647,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 50.014957252,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 50.025924353,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 50.175923877,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 50.415973392,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 50.425922684,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 50.575923716,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 50.816974607,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 50.825947906,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 50.97592988,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 51.21798308,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 51.22593422,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 51.375924761,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 51.618967113,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 51.625929836,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 51.775941297,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 52.019954704,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 52.025922872,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 52.175936974,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 52.420965605,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 52.425923122,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 52.575920837,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 52.821951205,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 52.825935559,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 52.975935621,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 53.222960895,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 53.225934607,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 53.375924076,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 53.62396968,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 53.625924566,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 53.775954053,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 54.024949516,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 54.025942838,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 54.175937519,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 54.425970619,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 54.475908381,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 54.625926633,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 54.826970498,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 54.875914848,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 55.025919645,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 55.227982102,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 55.275935646,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 55.425923835,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 55.628965509,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 55.675918988,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 55.8259238,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 56.02996591,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 56.07591941,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 56.225917263,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 56.430967458,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 56.475933233,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 56.625920834,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 56.831987618,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 56.875938411,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 57.025934558,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 57.232973456,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 57.275917944,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 57.425921559,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 57.633959996,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 57.675926008,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 57.825932125,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 58.034985742,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 58.075932145,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 58.22591716,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 58.435968966,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 58.475918227,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 58.625931015,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 58.83697433,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 58.875917442,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 59.025924386,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 59.237959102,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 59.275917738,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 59.425920821,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 59.638960645,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 59.675916973,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 59.825918816,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 60.039960446,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 60.075912389,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 60.225921729,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 60.441060989,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 60.475925766,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 60.625936952,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 60.841961771,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 60.875937917,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 61.02593549,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 61.242956005,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 61.275925405,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 61.425929303,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 61.643968674,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 61.675938651,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 61.825922963,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 62.044975147,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 62.075923012,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 62.225926866,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 62.445949125,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 62.475921882,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 62.625925347,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 62.84695259,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 62.875919872,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 63.0259185,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 63.247955742,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 63.275922295,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 63.425943131,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 63.648974828,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 63.675926125,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 63.825919303,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 64.049980595,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 64.075924683,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 64.225928013,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 64.450958961,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 64.475920535,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 64.625921351,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 64.851978739,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 64.875934641,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 65.025921432,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 65.25297305,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 65.275922091,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 65.425921741,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 65.65398128,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 65.675928435,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 65.825939763,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 66.054990642,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 66.075935507,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 66.225954154,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 66.45597607,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 66.475934761,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 66.625937367,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 66.856988219,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 66.875920872,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 67.025939824,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 67.257949296,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 67.275937341,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 67.425921435,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 67.658984572,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 67.675926861,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 67.825925028,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 68.059964681,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 68.075922597,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 68.225933925,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 68.460968999,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 68.475919003,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 68.62594347,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 68.861997436,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 68.87591931,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 69.02592183,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 69.262972384,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 69.275917953,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 69.425919875,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 69.663970698,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 69.675917637,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 69.825919075,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 70.064959267,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 70.075921665,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 70.22592322,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 70.465995295,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 70.475923338,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 70.625924068,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 70.866971243,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 70.875922079,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 71.025924131,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 71.267961169,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 71.27592361,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 71.425924903,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 71.668959722,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 71.675923725,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 71.825924095,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 72.069960921,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 72.075922201,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 72.225924369,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 72.470970993,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 72.475934833,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 72.62592932,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 72.871988969,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 72.875939203,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 73.025938349,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 73.272970044,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 73.275937681,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 73.425938041,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 73.673982433,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 73.675921426,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 73.825920043,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 74.074968252,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 74.075920073,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 74.225924051,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 74.475970325,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 74.525922999,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 74.675922192,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 74.876997372,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 74.925920369,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 75.075918848,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 75.277986321,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 75.325919097,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 75.475919663,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 75.678963558,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 75.725921781,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 75.875918948,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 76.079958707,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 76.125923373,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 76.275919243,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 76.480983784,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 76.525928841,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 76.675930302,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 76.881968872,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 76.925924647,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 77.075914447,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 77.282972827,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 77.325944051,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 77.475921139,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 77.683971374,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 77.725920092,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 77.875919386,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 78.085010687,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 78.125922012,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 78.275919767,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 78.48597726,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 78.525920151,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 78.675926348,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 78.886974975,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 78.925925194,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 79.075924304,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 79.287969483,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 79.325923943,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 79.475921898,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 79.688971925,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 79.725923925,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 79.875920086,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 80.090137941,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 80.126025381,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 80.275985681,
+      "clock": "producer",
+      "synthetic": false
+     }
+    ]
+   ],
+   "segmentation": "relay markers",
+   "sources": [
+    "qnx-qemu"
+   ],
+   "bad_lines": 0,
+   "csv": [
+    "csv/A_cycles.csv",
+    "csv/A_ticks.csv",
+    "csv/A_truth.csv",
+    "csv/A_events.csv"
+   ]
+  },
+  "B": {
+   "condition": "B",
+   "description": "isolated processes, with interference",
+   "approaches": 1,
+   "approach_t0_ns": [
+    22892705541
+   ],
+   "n_cycles": 1600,
+   "meets_n_1000": true,
+   "lateness_us": {
+    "n": 1600,
+    "min": 26.259,
+    "p50": 44.751,
+    "p95": 122.025,
+    "p99": 144.353,
+    "max": 188.366,
+    "mean": 50.6472275
+   },
+   "late_ge_period": 0,
+   "lateness_full_interference_us": {
+    "n": 1490,
+    "min": 26.259,
+    "p50": 43.752,
+    "p95": 70.248,
+    "p99": 91.412,
+    "max": 188.366,
+    "mean": 45.6007322147651
+   },
+   "intervention_under_full_interference": 1,
+   "full_interference_start_rel_s": [
+    5.502987333
+   ],
+   "intervention_rel_s": [
+    23.583992015
+   ],
+   "missed_cycles_reported": 0,
+   "cycle_records_missing_from_stream": 0,
+   "duplicate_cycle_records": 0,
+   "odo_age_us": {
+    "n": 1600,
+    "min": 0,
+    "p50": 4999,
+    "p95": 13737001,
+    "p99": 16937001,
+    "max": 17736994,
+    "mean": 1979656.153125
+   },
+   "tick_capture_latency_us": {
+    "n": 7638,
+    "min": 1.965,
+    "p50": 4.327,
+    "p95": 8.779,
+    "p99": 13.61,
+    "max": 37.514,
+    "mean": 5.076617570044514
+   },
+   "n_ticks": 7638,
+   "tick_gaps": 0,
+   "tick_gaps_counter_last": [
+    0
+   ],
+   "tick_records_missing_from_stream": 0,
+   "ticks_emitted": [
+    8548
+   ],
+   "ticks_received": [
+    8548
+   ],
+   "position_error_mm": {
+    "n_pairs": 1600,
+    "abs_p50": 90.41942495666444,
+    "abs_p99": 245.95566421421245,
+    "abs_max": 250.16463771509007,
+    "at_max": [
+     {
+      "pos_err_mm": -250.16463771509007,
+      "cycle": 291,
+      "t_ns": 32876714870
+     }
+    ]
+   },
+   "stops": [
+    {
+     "stopped": true,
+     "t_ns": 85272695404,
+     "pos_true_mm": 3937009,
+     "eoa_mm": 4300000,
+     "margin_mm": 362991,
+     "passed_eoa": false,
+     "approach": 1,
+     "dmi_stopped_event_margin_mm": []
+    }
+   ],
+   "stop_margin_m": {
+    "min": 362.991,
+    "max": 362.991,
+    "overruns": 0,
+    "no_stop": 0
+   },
+   "denied": {
+    "EPERM": 30
+   },
+   "denied_total": 30,
+   "not_denied": 0,
+   "denied_source": [
+    "stream (exporter event boards)"
+   ],
+   "synthetic_events_excluded": 0,
+   "brake_commands_rejected": {},
+   "ring_drops": 0,
+   "ring_drops_note": "from exporter metrics (last value per exporter instance, summed over approaches)",
+   "faults": [
+    [
+     {
+      "what": "plant_start_approx",
+      "who": "run.py",
+      "t_rel_s": -0.000187754,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "display_stall",
+      "who": "run.py",
+      "t_rel_s": -0.000187754,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "kill",
+      "who": "dmi",
+      "t_rel_s": 0.528016601,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "dmi_kill",
+      "who": "run.py",
+      "t_rel_s": 0.529991967,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "restart",
+      "who": "dmi",
+      "t_rel_s": 2.530720637,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "das_slow",
+      "who": null,
+      "t_rel_s": 3.125949177,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "das_misbehave",
+      "who": "run.py",
+      "t_rel_s": 3.302107343,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "denied",
+      "who": "das",
+      "t_rel_s": 3.62713626,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "stress_on",
+      "who": "run.py",
+      "t_rel_s": 5.502987333,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "intervention INT_SB",
+      "who": "supervision",
+      "t_rel_s": 23.583992015,
+      "clock": "producer",
+      "synthetic": false
+     }
+    ]
+   ],
+   "segmentation": "relay markers",
+   "sources": [
+    "qnx-qemu"
+   ],
+   "bad_lines": 0,
+   "csv": [
+    "csv/B_cycles.csv",
+    "csv/B_ticks.csv",
+    "csv/B_truth.csv",
+    "csv/B_events.csv"
+   ]
+  }
+ },
+ "comparison": [
+  {
+   "metric": "lateness p50 (us)",
+   "A": 364117.82,
+   "B": 44.751,
+   "verdict": "B better"
+  },
+  {
+   "metric": "lateness p95 (us)",
+   "A": 396110.84,
+   "B": 122.025,
+   "verdict": "B better"
+  },
+  {
+   "metric": "lateness p99 (us)",
+   "A": 400105.96,
+   "B": 144.353,
+   "verdict": "B better"
+  },
+  {
+   "metric": "lateness max (us)",
+   "A": 400118.185,
+   "B": 188.366,
+   "verdict": "B better"
+  },
+  {
+   "metric": "missed cycles (producer counter)",
+   "A": 1326,
+   "B": 0,
+   "verdict": "B better"
+  },
+  {
+   "metric": "cycles late >= 1 period",
+   "A": 189,
+   "B": 0,
+   "verdict": "B better"
+  },
+  {
+   "metric": "tick capture latency p50 (us)",
+   "A": null,
+   "B": 4.327,
+   "verdict": "n/a (not measured in both)"
+  },
+  {
+   "metric": "tick capture latency p99 (us)",
+   "A": null,
+   "B": 13.61,
+   "verdict": "n/a (not measured in both)"
+  },
+  {
+   "metric": "tick capture latency max (us)",
+   "A": null,
+   "B": 37.514,
+   "verdict": "n/a (not measured in both)"
+  },
+  {
+   "metric": "tick gaps",
+   "A": 0,
+   "B": 0,
+   "verdict": "equal"
+  },
+  {
+   "metric": "max |position error| (mm)",
+   "A": 739504.5150506594,
+   "B": 250.16463771509007,
+   "verdict": "B better"
+  },
+  {
+   "metric": "signal overruns (approaches)",
+   "A": 0,
+   "B": 0,
+   "verdict": "equal"
+  },
+  {
+   "metric": "ring drops",
+   "A": 0,
+   "B": 0,
+   "verdict": "equal"
+  },
+  {
+   "metric": "worst stop margin (m, + = before signal)",
+   "A": 1373.307,
+   "B": 362.991,
+   "verdict": "B NOT better (stopped closer to / further past the signal, worst approach)"
+  }
+ ],
+ "inputs": {
+  "A/raw.ndjson": "e94e8d93aa80ab496f2e0834eee730899f4736a91e2a7585fd16230614c0a69b",
+  "B/raw.ndjson": "0a258794af20b59e5f91de59968b2adc98cfc53227859d0bfac0a32a6911fe2d"
+ }
+}

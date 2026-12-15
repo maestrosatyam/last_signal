@@ -1,0 +1,13 @@
+$ slay odo; cd /data/cl; ./scenario.sh iso
+odo: serving /dev/odo (inherited priority)
+scenario[iso]: t=5  stall display (SIGSTOP)
+scenario[iso]: t=8  resume display (SIGCONT)
+scenario[iso]: t=12 kill display (SIGKILL)
+scenario[iso]: t=15 CPU hog for 10 s
+hog: 2 spinner(s) at FIFO 40 for 10 s
+wheel: sent 12500 pulses (SIMULATED axle sensor)
+hog: done
+loop[iso]: cycles=600 missed=0 late_p50=0.25 ms late_p99=0.33 ms late_max=0.38 ms max_gap=50.3 ms
+loop[iso]: odo ticks=12500 gaps=0
+scenario[iso]: done
+probe during hog (iso): ssh 'true' took 7.362116344 s

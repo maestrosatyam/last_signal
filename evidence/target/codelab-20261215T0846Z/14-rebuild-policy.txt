@@ -1,0 +1,14 @@
+$ mkqnximage --policy=$HOME/cl-qemu/cl.policy --build
+Architecture: x86_64
+Security: open
+Repositories:
+    
+    /home/shivam/qnx800/target/qnx
+
+Options with non-default values:
+
+--policy='/home/shivam/cl-qemu/cl.policy'
+--secpol='open'
+
+For full list of options, run "mkqnximage --options"
+rc=0

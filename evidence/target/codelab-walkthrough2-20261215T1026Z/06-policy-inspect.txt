@@ -1,0 +1,13 @@
+$ scp -P 10022 root@127.0.0.1:/data/cl/cl.policy .
+545 cl.policy
+$ grep -n -E 'rogue_t|odo_t' cl.policy
+33:type odo_t;
+40:type rogue_t;
+312:    channel_connect:odo_t
+331:# === Rules for type odo_t ============
+332:allow_attach odo_t {
+335:allow odo_t self:ability {
+428:# === Rules for type rogue_t ============
+429:allow rogue_t self:ability {
+510:    settypeid:odo_t,display_t,wheel_t,loop_t,rogue_t
+518:    channel_connect:odo_t

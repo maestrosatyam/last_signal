@@ -1,0 +1,31 @@
+$ ssh root@$TARGET "ls /data/cl || mkdir -p /data/cl"
+ls: /data/cl: No such file or directory
+option unrestricted
+option deny_read_exec
+# By default allow console to do anything
+type console_t unrestricted
+copied
+$ ssh root@$TARGET 'echo "type rogue_t restricted" >> /data/var/secpol/config'
+option unrestricted
+option deny_read_exec
+# By default allow console to do anything
+type console_t unrestricted
+type rogue_t restricted
+option unrestricted
+option deny_read_exec
+# By default allow console to do anything
+type console_t unrestricted
+# first attempt lost /data writes: VM was killed without sync. Retrying with sync.
+$ ssh root@$TARGET 'echo "type rogue_t restricted" >> /data/var/secpol/config; sync'
+option unrestricted
+option deny_read_exec
+# By default allow console to do anything
+type console_t unrestricted
+type rogue_t restricted
+display
+hog
+loop
+odo
+rogue
+scenario.sh
+wheel

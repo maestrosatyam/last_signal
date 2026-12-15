@@ -1,0 +1,91 @@
+{
+ "_doc": "Timing anchors for score.py and compose.py, in seconds on the FILM timeline. 'events' marked provisional are placeholders. After the real condition-B capture, set each one to take_offset + (event time in the take), using the event rows of evidence/runs/<run_id>/events (see film/tools/compose.py --sync-events). The music is regenerated to fit the real events. The take is never retimed to fit the music.",
+ "opening": "B",
+ "sections": {
+  "S0": [
+   0.0,
+   11.0
+  ],
+  "S1": [
+   11.0,
+   34.3
+  ],
+  "S2": [
+   34.3,
+   57.42
+  ],
+  "S3": [
+   57.42,
+   112.0
+  ],
+  "S4": [
+   112.0,
+   125.0
+  ],
+  "S5": [
+   125.0,
+   141.7
+  ],
+  "S6": [
+   141.7,
+   153.3
+  ],
+  "S7": [
+   153.3,
+   162.4
+  ],
+  "CARD": [
+   162.4,
+   165.6
+  ]
+ },
+ "events": {
+  "take_start": {
+   "t": 57.42,
+   "provisional": false,
+   "source": "take in-point (definition)"
+  },
+  "kill_dmi": {
+   "t": 57.81,
+   "provisional": false,
+   "source": "film/captures/CAP-01R/take2/events_replay.ndjson"
+  },
+  "dmi_reconnect": {
+   "t": 59.813,
+   "provisional": false,
+   "source": "film/captures/CAP-01R/take2/events_replay.ndjson"
+  },
+  "das_misbehave": {
+   "t": 60.913,
+   "provisional": false,
+   "source": "film/captures/CAP-01R/take2/events_replay.ndjson"
+  },
+  "stress_on": {
+   "t": 62.776,
+   "provisional": false,
+   "source": "film/captures/CAP-01R/take2/events_replay.ndjson"
+  },
+  "eb": {
+   "t": 82.391,
+   "provisional": false,
+   "source": "film/captures/CAP-01R/take2/events_replay.ndjson"
+  },
+  "standstill": {
+   "t": 119.636,
+   "provisional": false,
+   "source": "film/captures/CAP-01R/take2/events_replay.ndjson"
+  }
+ },
+ "speed_profile": {
+  "_doc": "Simulated train speed (m/s), used only to drive the designed cab rumble during S3. Provisional: a linear brake from v0 at eb to 0 at standstill. Replace with the run's truth trace (speed_true) via --speed-csv.",
+  "v0_mps": 33.0
+ },
+ "ui_ticks": [
+  42.3,
+  59.81,
+  125.0,
+  134.4
+ ],
+ "end": 165.6,
+ "_events_note": "Set by compose.py --sync-events from film/captures/CAP-01R/take2/events_replay.ndjson (replay of run film-20261215T0834ZB3, host/web 60bd465)."
+}

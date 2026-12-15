@@ -1,0 +1,6 @@
+10:28:43 B: display &
+10:28:47 B: kill -STOP %1
+10:28:50 B: kill -CONT %1
+10:28:53 B: kill -9 %1
+10:28:54 B: hog
+10:29:06 B: after hog

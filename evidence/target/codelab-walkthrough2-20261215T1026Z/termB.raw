@@ -1,0 +1,50 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+# /data/cl/display &           # watch it for a few seconds
+[1] 1122332
+# display: cycle    39  late   0.28 ms  max   0.52 ms  ticks    1134  gaps 0  missed 0
+display: cycle    43  late   0.37 ms  max   0.52 ms  ticks    1232  gaps 0  missed 0
+display: cycle    47  late   0.33 ms  max   2.54 ms  ticks    1330  gaps 0  missed 0
+display: cycle    51  late   0.29 ms  max   2.54 ms  ticks    1425  gaps 0  missed 0
+display: cycle    55  late   0.27 ms  max   2.54 ms  ticks    1525  gaps 0  missed 0
+display: cycle    59  late   0.36 ms  max   2.54 ms  ticks    1622  gaps 0  missed 0
+display: cycle    63  late   0.37 ms  max   2.54 ms  ticks    1722  gaps 0  missed 0
+display: cycle    67  late   0.42 ms  max   2.54 ms  ticks    1820  gaps 0  missed 0
+display: cycle    71  late   0.42 ms  max   2.54 ms  ticks    1920  gaps 0  missed 0
+display: cycle    76  late   0.44 ms  max   2.54 ms  ticks    2045  gaps 0  missed 0
+display: cycle    80  late   0.43 ms  max   2.54 ms  ticks    2145  gaps 0  missed 0
+display: cycle    84  late   0.38 ms  max   2.54 ms  ticks    2245  gaps 0  missed 0
+display: cycle    88  late   0.43 ms  max   2.54 ms  ticks    2345  gaps 0  missed 0
+display: cycle    92  late   0.39 ms  max   2.54 ms  ticks    2445  gaps 0  missed 0
+display: cycle    96  late   0.40 ms  max   2.54 ms  ticks    2545  gaps 0  missed 0
+display: cycle   100  late   0.38 ms  max   2.54 ms  ticks    2645  gaps 0  missed 0
+display: cycle   104  late   0.36 ms  max   2.54 ms  ticks    2745  gaps 0  missed 0
+display: cycle   108  late   0.35 ms  max   2.54 ms  ticks    2845  gaps 0  missed 0
+display: cycle   112  late   0.36 ms  max   2.54 ms  ticks    2945  gaps 0  missed 0
+display: cycle   116  late   0.37 ms  max   2.54 ms  ticks    3045  gaps 0  missed 0
+kill -STOP %1                # freeze the display
+[1] + Stopped (signal)     /data/cl/display 
+# kill -CONT %1                # ...and let it run again
+# display: cycle   180  late   0.29 ms  max   2.54 ms  ticks    4645  gaps 0  missed 0
+display: cycle   184  late   0.33 ms  max   2.54 ms  ticks    4745  gaps 0  missed 0
+display: cycle   188  late   0.34 ms  max   2.54 ms  ticks    4845  gaps 0  missed 0
+display: cycle   192  late   0.33 ms  max   2.54 ms  ticks    4945  gaps 0  missed 0
+display: cycle   196  late   0.36 ms  max   2.54 ms  ticks    5045  gaps 0  missed 0
+display: cycle   200  late   0.35 ms  max   2.54 ms  ticks    5145  gaps 0  missed 0
+display: cycle   204  late   0.32 ms  max   2.54 ms  ticks    5245  gaps 0  missed 0
+display: cycle   208  late   0.33 ms  max   2.54 ms  ticks    5345  gaps 0  missed 0
+display: cycle   212  late   0.31 ms  max   2.54 ms  ticks    5445  gaps 0  missed 0
+display: cycle   216  late   0.35 ms  max   2.54 ms  ticks    5545  gaps 0  missed 0
+display: cycle   220  late   0.35 ms  max   2.54 ms  ticks    5645  gaps 0  missed 0
+display: cycle   224  late   0.35 ms  max   2.54 ms  ticks    5745  gaps 0  missed 0
+display: cycle   228  late   0.41 ms  max   2.54 ms  ticks    5845  gaps 0  missed 0
+display: cycle   232  late   0.25 ms  max   2.54 ms  ticks    5945  gaps 0  missed 0
+display: cycle   236  late   0.41 ms  max   2.54 ms  ticks    6045  gaps 0  missed 0
+kill -9 %1                   # kill it outright
+# /data/cl/hog -p 40 -t 10     # saturate every CPU for 10 s
+hog: 2 spinner(s) at FIFO 40 for 10 s
+hog: done
+[1] + Killed               /data/cl/display 
+# Connection to 127.0.0.1 closed by remote host.
+Connection to 127.0.0.1 closed.

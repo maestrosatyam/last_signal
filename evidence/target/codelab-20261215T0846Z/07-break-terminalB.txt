@@ -1,0 +1,11 @@
+# terminal B
+10:16:32 display running: 20 frames so far
+10:16:32 kill -STOP display
+10:16:35 frames while stopped: 0
+10:16:35 kill -CONT display
+10:16:38 frames after CONT (3 s): 15
+10:16:39 kill -9 display; alive? 0
+10:16:39 ./hog -p 40 -t 10
+hog: 2 spinner(s) at FIFO 40 for 10 s
+hog: done
+10:16:49 hog returned

@@ -1,0 +1,91 @@
+{
+ "name": "approach-vitalwd-drill",
+ "doc": "Vital watchdog trip drill: condition B process set, no other interference; at t=12 s the enforcer is frozen with SIGSTOP (it stops heartbeating vitalwd); vitalwd must command EB on /dev/brake and its own actuator path. Seeded A/B/C run definition for host/bench/run.py. Interference times t are seconds after run.py launches lsrun (relay marker 'plant_start_approx'; the plant starts once its predecessors in the plan are ready), each shifted by a seeded uniform jitter of +/- jitter_s. {bin} {dir} {track} {web} {source} {seed} {remaining_s} are substituted. Every value used is copied into run.json.",
+ "remote_dir": "/data/lastsignal",
+ "remote_log_dir": "/tmp/lastsignal-bench",
+ "plant_scenario": "approach",
+ "track": "target/plant/tracks/approach.txt",
+ "web": "host/web",
+ "approaches": 2,
+ "approach_duration_s": 60,
+ "settle_s": 3,
+ "jitter_s": 0.5,
+ "exporter_port": 9100,
+ "dmi_port": 8080,
+ "seqloop_dmi_port": 9200,
+ "binaries": [
+  "lsrun",
+  "seqloop",
+  "odo",
+  "brake",
+  "enforcer",
+  "vitalwd",
+  "plant",
+  "exporter",
+  "dmi",
+  "das",
+  "stress"
+ ],
+ "kill_names": [
+  "lsrun",
+  "stress",
+  "das",
+  "dmi",
+  "exporter",
+  "plant",
+  "enforcer",
+  "seqloop",
+  "vitalwd",
+  "brake",
+  "odo"
+ ],
+ "plans": {
+  "A": "target/lsrun/plan_baseline.txt",
+  "B": "target/lsrun/plan_isolated.txt",
+  "C": "target/lsrun/plan_isolated.txt"
+ },
+ "plan_edits": {
+  "plant": "append: --seed {seed}",
+  "exporter": "append: --out /dev/shmem/lsbench_exporter-target.ndjson --run-id {run_id} --condition {cond}"
+ },
+ "lsrun": "on -T launcher_t -p 30r {bin}/lsrun --plan {plan} --bin {bin} --web {web} --source {source} --scenario {scenario} --track {track} --seed {seed}",
+ "lsrun_no_secpol": "on -p 30r {bin}/lsrun --plan {plan} --bin {bin} --web {web} --source {source} --scenario {scenario} --track {track} --seed {seed} --no-secpol",
+ "interference": {
+  "A": [],
+  "B": [
+   {
+    "t": 12.0,
+    "label": "enforcer_sigstop",
+    "action": "ssh",
+    "cmd": "slay -s SIGSTOP -f enforcer",
+    "note": "freeze the vital supervision process (drill)"
+   }
+  ],
+  "C": []
+ },
+ "das_slow_ms": 400,
+ "on_das": "on -T das_t -p 21r",
+ "on_das_no_secpol": "on -p 21r",
+ "on_stress": "on -T stress_t -p 15r",
+ "on_stress_no_secpol": "on -p 15r",
+ "load_description": "no load; enforcer SIGSTOPped at t=12 s (vital watchdog drill)",
+ "asymmetries": [
+  "A has no separate display process to kill: the display fault in A is the stalled display client only (seqloop renders the DMI in-line). B gets the same stalled client plus kill -9 of the dmi at t=6 s.",
+  "A calls the real advisor in-line (seqloop links das_mlp); seqloop's --das-slow-at-ms/--das-delay-ms apply the same artificial 400 ms slow-advisor fault at t=8 s that B's separate das process receives (labelled artificial in both).",
+  "C runs the B process set with no interference: it is the control, not a third design.",
+  "A uses brake -s trust (brake trusts the client's standstill claim) because /dev/odo is served by seqloop itself; B/C use brake's default odo standstill check (target/brake/brake.c header)."
+ ],
+ "plan_inserts": {
+  "A": {
+   "before": "seqloop",
+   "lines": [
+    "brake      brake_t      52   f   no      /dev/brake                              @BIN@/brake -s trust",
+    "vitalwd    vitalwd_t    54   f   no      /dev/name/local/lastsignal/vitalwd      @BIN@/vitalwd"
+   ],
+   "why": "seqloop exits if /dev/brake cannot be opened and heartbeats to vitalwd, but plan_baseline.txt starts neither; brake.c says to use -s trust for baseline-A (in A, /dev/odo is served by seqloop, which starts after brake). Inserted only if the plan does not already start them."
+  }
+ },
+ "interference_timing_note": "All interference starts by t=10 s and is held to the end of the approach; supervision intervenes ~25-30 s after the plant starts (scenario 'approach': 2.5 km before the red S3 at 155 km/h, notch 2 held, reaching ~160 km/h), so the display stall/kill, the advisor attack and the CPU load are all active before and during the braking intervention and the stop. stats.py reports lateness separately for the full-interference window (from the last interference start to the end of the approach).",
+ "exporter_out_note": "The exporter's target-side copy is written to /dev/shmem (RAM, served by procnto) and copied to the log dir after the approach, so the exporter never waits on the disk driver (devb-eide workers run at RR 10, below the load). The slice3-B truth-ring drops were caused by the exporter resetting itself to RR 9 (below the load) despite `on -p 22r`; fixed in exporter.c (it now keeps the launcher's priority).",
+ "das_test_priority_note": "The misbehave-test das instance runs at RR 21: above the stress load (11..20), below the exporter (22) and every vital process (>= 50); its 400 ms slow-down is a sleep, not CPU. At RR 10 it was starved by the load and attempted only once, before the intervention. The plan's normal das stays at RR 10."
+}

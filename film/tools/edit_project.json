@@ -1,0 +1,776 @@
+{
+ "_doc": "Editable, reproducible edit project for LAST SIGNAL. compose.py reads it. Times: tl_* = film timeline (s); in/out = source seconds. type is REAL_CAPTURE or ORIGINAL_GRAPHIC (see SHOTLIST.md). motion from/to = [cx, cy, zoom] in normalised source coordinates (0..1, zoom 1 = fit 1920x1080). group 'take' = the protected continuous take (continuity guard). Paths are relative to the repo root.",
+ "version": 1,
+ "title": "LAST SIGNAL",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "opening": "B",
+ "voice": "v2_stephen_us_generative",
+ "narration_dir": "film/narration/out",
+ "lines": "film/narration/lines.json",
+ "cues": "film/score/cues.json",
+ "stems_dir": "film/out/final/stems",
+ "build_dir": "film/out/final/build",
+ "audio": {
+  "loudness_lufs": -14.0,
+  "true_peak_db": -1.5,
+  "lra": 11,
+  "music_gain_db": -4.0,
+  "sfx_gain_db": -2.0,
+  "duck": {
+   "threshold": 0.02,
+   "ratio": 5,
+   "attack_ms": 60,
+   "release_ms": 700
+  },
+  "music_stems": [
+   "mus_pad",
+   "mus_motif",
+   "mus_pulse",
+   "mus_tension",
+   "mus_drone",
+   "glass"
+  ],
+  "sfx_stems": [
+   "sfx_amb",
+   "sfx_joints",
+   "sfx_brake",
+   "sfx_tick"
+  ],
+  "_tp_note": "-1.5 dBTP target leaves margin for AAC encoding; the rehearsal at -1.0 measured exactly -1.0 dBTP after AAC."
+ },
+ "captions": {
+  "max_chars_per_line": 42,
+  "style": "FontName=DejaVu Sans,FontSize=13,PrimaryColour=&H00F2F2F2,OutlineColour=&H66000000,BackColour=&H66000000,BorderStyle=3,Outline=1.5,Shadow=0,MarginV=30"
+ },
+ "take": {
+  "_doc": "Built by compose.py --build-take: browser frames + terminal video side by side, aligned on host wall clock.",
+  "browser_dir": "film/captures/CAP-01R/take2/browser",
+  "terminal_video": "film/captures/CAP-01/take3/term.mp4",
+  "terminal_start_wall_ms_file": "film/captures/CAP-01R/take2/term.start_wall_ms.replayclock",
+  "events": "film/captures/CAP-01R/take2/events_replay.ndjson",
+  "split": 0.62,
+  "out": "film/out/final/build/take_CAP-01.mkv",
+  "canvas": [
+   1920,
+   1080
+  ],
+  "_canvas_doc": "Take canvas at 1.5x: browser 16:9 fitted into the left 62 % (centred, bands above/below carry the run tag and captions); terminal re-typeset natively at 1094x1620.",
+  "_note": "Hero take = host/web REPLAY at 1x of run film-20261215T0834ZB3 (bench view; the recorded exporter stream + the static track record) beside the target terminal pane recorded LIVE during that same run; aligned on the run's target clock via the kill event."
+ },
+ "shots": [
+  {
+   "id": "SH01",
+   "type": "ORIGINAL_GRAPHIC",
+   "source": "film/out/final/build/plates/plate_carriage.mp4",
+   "in": 0.0,
+   "tl_in": 0.0,
+   "tl_out": 2.0,
+   "transition_in": {
+    "type": "fade_from_black",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "SH02",
+   "type": "ORIGINAL_GRAPHIC",
+   "source": "film/out/final/build/plates/plate_carriage.mp4",
+   "in": 2.0,
+   "tl_in": 2.0,
+   "tl_out": 6.5
+  },
+  {
+   "id": "SH03",
+   "type": "ORIGINAL_GRAPHIC",
+   "source": "film/out/final/build/plates/plate_cab.mp4",
+   "in": 0.0,
+   "tl_in": 6.5,
+   "tl_out": 9.0,
+   "transition_in": {
+    "type": "fade",
+    "dur": 0.4
+   }
+  },
+  {
+   "id": "SH04",
+   "type": "ORIGINAL_GRAPHIC",
+   "source": "film/out/final/build/plates/plate_cab.mp4",
+   "in": 2.5,
+   "tl_in": 9.0,
+   "tl_out": 11.0
+  },
+  {
+   "id": "SH05",
+   "type": "ORIGINAL_GRAPHIC",
+   "source": "film/out/final/build/plates/diagram_spad.png",
+   "in": 0.0,
+   "tl_in": 11.0,
+   "tl_out": 15.0,
+   "motion": {
+    "from": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.06
+    ]
+   }
+  },
+  {
+   "id": "SH06a",
+   "type": "ORIGINAL_GRAPHIC",
+   "source": "film/out/final/build/cards/card_impact_1.png",
+   "in": 0.0,
+   "tl_in": 15.0,
+   "tl_out": 20.2,
+   "transition_in": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "requires": "docs/IMPACT.md"
+  },
+  {
+   "id": "SH06b",
+   "type": "ORIGINAL_GRAPHIC",
+   "source": "film/out/final/build/cards/card_impact_2.png",
+   "in": 0.0,
+   "tl_in": 20.2,
+   "tl_out": 27.2,
+   "transition_in": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "requires": "docs/IMPACT.md"
+  },
+  {
+   "id": "SH07",
+   "type": "ORIGINAL_GRAPHIC",
+   "source": "film/out/final/build/plates/diagram_spad_box.png",
+   "in": 0.0,
+   "tl_in": 27.2,
+   "tl_out": 34.3,
+   "transition_in": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "motion": {
+    "from": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "to": [
+     0.64,
+     0.4,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "SH08",
+   "type": "REAL_CAPTURE",
+   "capture": "CAP-03",
+   "source": "film/out/final/build/CAP-03_browser.mkv",
+   "in": 20.0,
+   "tl_in": 34.3,
+   "tl_out": 40.5,
+   "label": "QNX 8.0 on QEMU · simulated track test bench · RUN film-20261215T0830ZC1 (control: no faults)",
+   "motion": {
+    "from": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "to": [
+     0.27,
+     0.32,
+     1.3
+    ]
+   }
+  },
+  {
+   "id": "SH09",
+   "type": "REAL_CAPTURE",
+   "capture": "CAP-03",
+   "source": "film/out/final/build/CAP-03_browser.mkv",
+   "in": 8.6,
+   "tl_in": 40.5,
+   "tl_out": 46.0,
+   "label": "QNX 8.0 on QEMU · simulated track test bench · RUN film-20261215T0830ZC1 (control: no faults)",
+   "motion": {
+    "keys": [
+     [
+      0.0,
+      0.37,
+      0.62,
+      2.0
+     ],
+     [
+      5.5,
+      0.38,
+      0.63,
+      2.05
+     ]
+    ]
+   },
+   "_note": "LIVE (CAP-03 take1): tight on the real advisory COAST->BRAKE change; the replay cannot show it (the exporter stream carries no advice records)"
+  },
+  {
+   "id": "SH10",
+   "type": "REAL_CAPTURE",
+   "capture": "CAP-03R",
+   "source": "film/out/final/build/CAP-03R_browser.mkv",
+   "in": 19.91,
+   "tl_in": 46.0,
+   "tl_out": 57.42,
+   "motion": {
+    "keys": [
+     [
+      0.0,
+      0.52,
+      0.64,
+      1.35
+     ],
+     [
+      4.0,
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      11.42,
+      0.5,
+      0.5,
+      1.0
+     ]
+    ]
+   },
+   "overlays": [
+    {
+     "text": "REPLAY at 1x · recorded run film-20261215T0830ZC1",
+     "pos": "top",
+     "size": 40,
+     "t0": 0,
+     "t1": 11.420000000000002
+    },
+    {
+     "text": "QNX 8.0 on QEMU x86_64 · secpol secure · condition C control (no faults) · replay of the recorded stream",
+     "pos": "top2",
+     "size": 26,
+     "t0": 0,
+     "t1": 11.420000000000002
+    }
+   ]
+  },
+  {
+   "type": "REAL_CAPTURE",
+   "capture": "CAP-01",
+   "source": "film/out/final/build/take_CAP-01.mkv",
+   "group": "take",
+   "label_pos": "top_left",
+   "caption_pos": "\\an2\\pos(119,282)",
+   "id": "SH11",
+   "in": 2.45,
+   "tl_in": 57.42,
+   "tl_out": 112.0,
+   "motion": {
+    "keys": [
+     [
+      0.0,
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      2.5,
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      4.0,
+      0.25,
+      0.57,
+      1.6
+     ],
+     [
+      8.0,
+      0.25,
+      0.57,
+      1.6
+     ],
+     [
+      10.0,
+      0.81,
+      0.42,
+      1.6
+     ],
+     [
+      16.0,
+      0.81,
+      0.42,
+      1.6
+     ],
+     [
+      18.5,
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      26.0,
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      30.0,
+      0.2,
+      0.35,
+      1.5
+     ],
+     [
+      46.0,
+      0.2,
+      0.35,
+      1.5
+     ],
+     [
+      50.0,
+      0.31,
+      0.7,
+      1.4
+     ],
+     [
+      54.58,
+      0.31,
+      0.7,
+      1.4
+     ]
+    ]
+   },
+   "overlays": [
+    {
+     "text": "REPLAY at 1x · recorded run film-20261215T0834ZB3",
+     "pos": "top",
+     "size": 40,
+     "t0": 0,
+     "t1": 54.58
+    },
+    {
+     "text": "QNX 8.0 on QEMU x86_64 · secpol secure · left: replay of the recorded stream · right: target terminal recorded live in that run",
+     "pos": "top2",
+     "size": 26,
+     "t0": 0,
+     "t1": 54.58
+    },
+    {
+     "text": "Narrated numbers: run final-20261215T0741Z · condition B · 4 approaches",
+     "pos": "top3",
+     "size": 30,
+     "t0": 35.5,
+     "t1": 54.58
+    }
+   ],
+   "_beats": "replay-rel: kill 0.39 (hold wide), restart 2.39, denied 3.49 (push to event log), secpol rows in the live pane ~4-9 (push to terminal 10-16), load 5.36, wide over EB 24.97, cycles counter during P1-P4, track strip, standstill 62.2"
+  },
+  {
+   "type": "REAL_CAPTURE",
+   "capture": "CAP-01",
+   "source": "film/out/final/build/take_CAP-01.mkv",
+   "group": "take",
+   "label_pos": "top_left",
+   "caption_pos": "\\an2\\pos(119,282)",
+   "id": "SH12",
+   "in": 57.03,
+   "tl_in": 112.0,
+   "tl_out": 125.0,
+   "motion": {
+    "from": [
+     0.31,
+     0.7,
+     1.4
+    ],
+    "to": [
+     0.28,
+     0.62,
+     1.3
+    ]
+   },
+   "overlays": [
+    {
+     "text": "REPLAY at 1x · recorded run film-20261215T0834ZB3",
+     "pos": "top",
+     "size": 40,
+     "t0": 0,
+     "t1": 13.0
+    },
+    {
+     "text": "QNX 8.0 on QEMU x86_64 · secpol secure · left: replay of the recorded stream · right: target terminal recorded live in that run",
+     "pos": "top2",
+     "size": 26,
+     "t0": 0,
+     "t1": 13.0
+    },
+    {
+     "text": "Narrated numbers: run final-20261215T0741Z · condition B · 4 approaches",
+     "pos": "top3",
+     "size": 30,
+     "t0": 0,
+     "t1": 4.0
+    }
+   ]
+  },
+  {
+   "id": "SH14",
+   "type": "REAL_CAPTURE",
+   "capture": "CAP-05",
+   "source": "film/out/final/build/CAP-05_term.mp4",
+   "in": 1.3,
+   "tl_in": 125.0,
+   "tl_out": 130.5,
+   "transition_in": {
+    "type": "fade",
+    "dur": 0.3
+   },
+   "motion": {
+    "from": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "to": [
+     0.42,
+     0.3,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "SH15",
+   "type": "REAL_CAPTURE",
+   "capture": "CAP-06",
+   "source": "film/out/final/build/CAP-06_term.mp4",
+   "in": 1.6,
+   "tl_in": 130.5,
+   "tl_out": 134.4,
+   "transition_in": {
+    "type": "fade",
+    "dur": 0.3
+   },
+   "motion": {
+    "keys": [
+     [
+      0.0,
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      1.0,
+      0.5,
+      0.5,
+      1.0
+     ],
+     [
+      3.2,
+      0.3,
+      0.32,
+      1.45
+     ],
+     [
+      3.9,
+      0.3,
+      0.32,
+      1.45
+     ]
+    ]
+   }
+  },
+  {
+   "id": "SH16A",
+   "type": "REAL_CAPTURE",
+   "capture": "CAP-02R",
+   "source": "film/out/final/build/CAP-02R_browser.mkv",
+   "in": 36.81,
+   "tl_in": 134.4,
+   "tl_out": 141.7,
+   "motion": {
+    "from": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.62,
+     1.15
+    ]
+   },
+   "overlays": [
+    {
+     "text": "REPLAY at 1x · recorded run film-20261215T0838ZA1",
+     "pos": "top",
+     "size": 40,
+     "t0": 0,
+     "t1": 7.299999999999983
+    },
+    {
+     "text": "QNX 8.0 on QEMU x86_64 · secpol secure · BASELINE A: same code as one sequential loop, same faults · replay of the recorded stream",
+     "pos": "top2",
+     "size": 26,
+     "t0": 0,
+     "t1": 7.299999999999983
+    }
+   ]
+  },
+  {
+   "id": "SH18",
+   "type": "REAL_CAPTURE",
+   "capture": "CAP-03R",
+   "source": "film/out/final/build/CAP-03R_browser.mkv",
+   "in": 65.91,
+   "tl_in": 141.7,
+   "tl_out": 153.3,
+   "transition_in": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "motion": {
+    "from": [
+     0.79,
+     0.4,
+     1.4
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.0
+    ]
+   },
+   "overlays": [
+    {
+     "text": "REPLAY at 1x · recorded run film-20261215T0830ZC1",
+     "pos": "top",
+     "size": 40,
+     "t0": 0,
+     "t1": 11.600000000000023
+    },
+    {
+     "text": "QNX 8.0 on QEMU x86_64 · secpol secure · condition C control (no faults) · replay of the recorded stream",
+     "pos": "top2",
+     "size": 26,
+     "t0": 0,
+     "t1": 11.600000000000023
+    }
+   ]
+  },
+  {
+   "id": "SH19b",
+   "type": "ORIGINAL_GRAPHIC",
+   "source": "film/out/final/build/plates/red_point_end.png",
+   "in": 0.0,
+   "tl_in": 153.3,
+   "tl_out": 162.4,
+   "transition_in": {
+    "type": "fade",
+    "dur": 0.8
+   },
+   "motion": {
+    "from": [
+     0.5,
+     0.45,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.4,
+     1.06
+    ]
+   },
+   "transition_out": {
+    "type": "fade_to_black",
+    "dur": 1.2
+   },
+   "_note": "still red (G-6)"
+  },
+  {
+   "id": "SH20",
+   "type": "ORIGINAL_GRAPHIC",
+   "source": "film/out/final/build/cards/end_card.png",
+   "in": 0.0,
+   "tl_in": 162.4,
+   "tl_out": 165.6,
+   "transition_in": {
+    "type": "fade_from_black",
+    "dur": 0.5
+   },
+   "transition_out": {
+    "type": "fade_to_black",
+    "dur": 1.2
+   }
+  }
+ ],
+ "cards": {
+  "compare": {
+   "_doc": "Rows are drawn only from the summary.json files listed in SH17.data. Keys must match host/bench output; '?' renders as MISSING and fails --check --final.",
+   "columns": [
+    "A · sequential loop",
+    "B · isolated processes",
+    "C · no faults (control)"
+   ],
+   "rows": [
+    {
+     "label": "Supervision cycles (N)",
+     "key": "n_cycles",
+     "fmt": "{:,}"
+    },
+    {
+     "label": "Cycle lateness p99",
+     "key": "lateness_p99_ms",
+     "fmt": "{:.2f} ms"
+    },
+    {
+     "label": "Cycle lateness max",
+     "key": "lateness_max_ms",
+     "fmt": "{:.2f} ms"
+    },
+    {
+     "label": "Missed cycles",
+     "key": "missed_cycles",
+     "fmt": "{:,}"
+    },
+    {
+     "label": "Wheel pulses sent / counted",
+     "key": [
+      "ticks_sent",
+      "ticks_counted"
+     ],
+     "fmt": "{:,} / {:,}"
+    },
+    {
+     "label": "Stop vs signal",
+     "key": "stop_margin_m",
+     "fmt": "{:+.1f} m"
+    },
+    {
+     "label": "Advisor attempts denied",
+     "key": [
+      "denied",
+      "denied_attempts"
+     ],
+     "fmt": "{:,} / {:,}"
+    }
+   ],
+   "footer": "QNX 8.0 on QEMU/KVM, i7-3610QM laptop · simulated track and train · functional evidence, not a certified figure"
+  }
+ },
+ "facts": {
+  "_doc": "Every [SLOT] in lines.json. value stays null until copied from the cited file; compose.py --check --final fails on any null or missing source file.",
+  "RUN_ID": {
+   "value": "film-20261215T0834ZB3",
+   "source": "evidence/runs/film-20261215T0834ZB3/run.json"
+  },
+  "MEASURED_STOP_M": {
+   "value": "363",
+   "source": "evidence/runs/film-20261215T0834ZB3/results.md: worst stop margin 362.94 m (film take, recorders active)"
+  },
+  "MEASURED_RESTART_S": {
+   "value": "two",
+   "source": "film/captures/CAP-01/take3/events.ndjson: dmi restart down_ms 2003.3 (lsrun restart_delay_ms 2000)"
+  },
+  "N_CYCLES_B": {
+   "value": "6,493",
+   "source": "evidence/runs/final-20261215T0741Z/results.md: B N supervision cycles 6493 (4 approaches)"
+  },
+  "MISSED_B": {
+   "value": "none",
+   "source": "evidence/runs/final-20261215T0741Z/results.md: B missed cycles 0"
+  },
+  "LATE_MAX_B_MS": {
+   "value": "1.1",
+   "source": "evidence/runs/final-20261215T0741Z/results.md: B cycle lateness max 1110.1 us"
+  },
+  "PULSES_SENT_B": {
+   "value": "34,186",
+   "source": "evidence/runs/final-20261215T0741Z/results.json: conditions.B.ticks_emitted sum 8548+8548+8542+8548"
+  },
+  "PULSES_COUNTED_B": {
+   "value": "34,186",
+   "source": "evidence/runs/final-20261215T0741Z/results.json: conditions.B.ticks_received sum; tick_gaps 0"
+  },
+  "BASELINE_RESULT_LINE": {
+   "value": "400 milliseconds late at worst, and a watchdog emergency stop 1.4 kilometres early. Safe, but not working",
+   "source": "evidence/runs/final-20261215T0741Z/results.md: A lateness max 401043 us, missed 5304, stop 1373.08 m before (vitalwd EB); WHERE-THIS-RAN.md"
+  },
+  "DENIED_COUNT": {
+   "value": "120",
+   "source": "evidence/runs/final-20261215T0741Z/results.md: B unauthorised attempts denied 120, not denied 0"
+  },
+  "RESTART_MECHANISM": {
+   "value": "lsrun",
+   "source": "film/captures/CAP-01/take3/events_film.ndjson: dmi_reconnect (stream event kind restart, by lsrun)"
+  }
+ },
+ "assets": [],
+ "wps": 2.57,
+ "min_vo_gap_s": 0.35,
+ "s4_variant": "b",
+ "_timeline_note": "Timeline v2 (2026-12-15): Stephen durations, >=0.35 s VO gaps (review V-1), Opening B fixes (O-1), S2e, new ending (G-3). S3/S4/S5 shot in/out points and the take length are from the DEV rehearsal take (film/captures/CAP-01-DEV); they are re-derived from the real CAP-01 by --build-take/--sync-events (see film/REHEARSAL-NOTES.md).",
+ "rehearsal": {
+  "_doc": "compose.py --rehearsal overlays this block: same timeline, DEV footage. Swapping to the final = drop --rehearsal once the real captures exist at the paths above. See film/REHEARSAL-NOTES.md.",
+  "watermark": "REHEARSAL — DEV SIMULATOR FOOTAGE, NOT QNX",
+  "output": "film/out/rehearsal-cut-DEV.mp4",
+  "build_dir": "film/out/rehearsal/build",
+  "cues": "film/out/rehearsal/cues-DEV.json",
+  "stems_dir": "film/out/rehearsal/stems",
+  "s4_variant": "a",
+  "path_remap": {
+   "film/build/": "film/out/rehearsal/build/"
+  },
+  "take": {
+   "browser_dir": "film/captures/CAP-01-DEV/browser",
+   "terminal_video": "film/captures/CAP-01-DEV/term.mp4",
+   "terminal_start_wall_ms_file": "film/captures/CAP-01-DEV/term.start_wall_ms",
+   "events": "film/captures/CAP-01-DEV/events.ndjson",
+   "out": "film/out/rehearsal/build/take_CAP-01.mkv"
+  },
+  "shots": {
+   "SH14": {
+    "source": "film/out/rehearsal/build/plates/slate_CAP-05.png"
+   },
+   "SH15": {
+    "source": "film/out/rehearsal/build/plates/slate_CAP-06.png",
+    "in": 0.0
+   },
+   "SH11": {
+    "label": "TEST BENCH · SIMULATED TRACK AND TRAIN · host Linux devsim (DEV ONLY, not QNX) · RUN devsim-s1"
+   },
+   "SH12": {
+    "label": "TEST BENCH · SIMULATED TRACK AND TRAIN · host Linux devsim (DEV ONLY, not QNX) · RUN devsim-s1"
+   }
+  },
+  "drop_lines": [
+   "S3b"
+  ],
+  "line_at": {
+   "S4a": "event:standstill+3.6"
+  },
+  "_why": "S3b dropped: devsim's film timeline puts the kill 7.9 s after the recorder starts; S3a+S3b need 9.6 s. S4a moved after S3f: devsim restarts the DMI 2 s after the kill (mid-approach), so the line is placed in the standstill hold where the DMI shows the reason."
+ },
+ "output": "film/out/last-signal-final.mp4",
+ "drop_lines": [
+  "S3b"
+ ],
+ "_drop_lines_why": "S3b: the recorded data begins 0.39 s before the first fault, so only S3a (over the end of the product shot) precedes S3c.",
+ "protect_pre_s": 0.35,
+ "_protect_pre_why": "The hero take is a 1x replay whose first recorded record is 0.39 s before the dmi kill; the protected window starts 0.35 s before the first fault instead of 1 s.",
+ "final_preset": "veryfast",
+ "_final_preset_why": "thermal: the laptop powered off once during an encode on 15 Dec; veryfast cuts the final pass CPU time ~4x at crf 18."
+}

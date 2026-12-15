@@ -1,0 +1,13 @@
+# id
+uid=0(root) gid=0(root) groups=0(root)
+# ls -l /proc/boot/secpol.bin
+-r-xr-xr-x  1 root root 7952 2026-12-15 07:17 /proc/boot/secpol.bin
+# pidin -F "%a %N %T" (secpol types not shown by pidin)
+# secpol -h
+secpol: illegal option -- h
+# on -T das_t id
+id: bad uid 0
+rc=1
+# on -T brake_t id (user_root_t has no settypeid for brake_t)
+on: Operation not permitted (id)
+rc=1

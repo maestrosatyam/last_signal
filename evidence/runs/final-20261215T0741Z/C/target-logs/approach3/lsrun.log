@@ -1,0 +1,37 @@
+lsrun: start odo      : on -T odo_t -p 55f /data/lastsignal/bin/odo -b sim
+odo: sim backend (SIMULATED test bench input), /dev/odo ready, prio 55
+lsrun: start {"proc":"odo","pid":8310806,"type":"odo_t","prio":"55f"}
+lsrun: start plant    : on -T plant_t -p 60f /data/lastsignal/bin/plant --scenario approach --track /data/lastsignal/tracks/approach.txt --seed 1 --seed 1
+lsrun: start {"proc":"plant","pid":8314903,"type":"plant_t","prio":"60f"}
+lsrun: start brake    : on -T brake_t -p 52f /data/lastsignal/bin/brake -u
+brake: /dev/brake ready, prio 52, start released (-u bench launch), actuator = SIMULATED lastsignal/plant_act
+lsrun: start {"proc":"brake","pid":8319000,"type":"brake_t","prio":"52f"}
+lsrun: start vitalwd  : on -T vitalwd_t -p 54f /data/lastsignal/bin/vitalwd
+vitalwd: armed, period 50 ms, miss limit 3, grace 5000 ms, prio 54
+lsrun: start {"proc":"vitalwd","pid":8323097,"type":"vitalwd_t","prio":"54f"}
+lsrun: start enforcer : on -T enforcer_t -p 50f /data/lastsignal/bin/enforcer -t /data/lastsignal/tracks/approach.txt
+enforcer: track 'approach', EoA 4300000 mm, period 50 ms, prio 50, ls_now_ns rate error 0 ppm — running
+lsrun: start {"proc":"enforcer","pid":8327194,"type":"enforcer_t","prio":"50f"}
+lsrun: start exporter : on -T exporter_t -p 22r /data/lastsignal/bin/exporter --source qnx-qemu --out /dev/shmem/lsbench_exporter-target.ndjson --run-id final-20261215T0741Z --condition C
+lsrun: start {"proc":"exporter","pid":8331291,"type":"exporter_t","prio":"22r"}
+lsrun: start dmi      : on -T dmi_t -p 12r /data/lastsignal/bin/dmi --web /data/lastsignal/web --source qnx-qemu
+exporter: NDJSON on tcp :9100, 7 rings, source=qnx-qemu
+exporter: attached /ls_ring_cycles (capacity 4096)
+exporter: attached /ls_ring_ticks (capacity 4096)
+exporter: attached /ls_ring_truth (capacity 4096)
+exporter: attached /ls_ring_ev_enforcer (capacity 1024)
+exporter: attached /ls_ring_ev_brake (capacity 1024)
+exporter: attached /ls_ring_ev_vitalwd (capacity 1024)
+lsrun: start {"proc":"dmi","pid":8331292,"type":"dmi_t","prio":"12r"}
+lsrun: start das      : on -T das_t -p 10r /data/lastsignal/bin/das
+lsrun: start {"proc":"das","pid":8339485,"type":"das_t","prio":"10r"}
+das: model=das-mlp-v1 (6-24-24-3, heldout acc 97.7%, seed 7) rate=2.0 Hz
+das: event start {"proc":"das","pid":8339485,"model":"das-mlp"}
+plant: SIMULATED TRACK / TEST BENCH — scenario=approach seed=1
+plant: stop t=85.299 s pos=3954.94 m ticks=8619 tick_send_fail=0 overrun_steps=0 (SIMULATED)
+lsrun: stopping children
+exporter: exit lines=19219 unsent=0 client_drops=0
+dmi: http://0.0.0.0:8080/ web=/data/lastsignal/web source=qnx-qemu
+dmi: start #1
+dmi: exit (status read retries exhausted 0 times)
+das: exit sent=169 send_fail=1

@@ -1,0 +1,65 @@
+$ ssh -p 10022 root@127.0.0.1 sync; kill $(cat output/qemu.pid)   # no-bridge substitute for mkqnximage --stop
+sync exit=0
+still-running
+$ mkqnximage --policy=/tmp/cl2-qemu/cl.policy --build
+Options changed
+Compiling policy
+Generating output/build/mount_fs.sh
+Generating output/build/expandfs.sh
+Generating output/build/post_startup.sh
+Generating output/build/start_net.sh
+Generating output/build/startup.sh
+Generating output/build/passwd
+Generating output/build/group
+Generating output/build/shadow
+Generating output/build/ifs.build
+Generating output/build/system.build
+Generating output/build/data.build
+Generating output/build/qemu_options
+Generating output/build/secpolgen_start.sh
+Generating output/build/secpolused
+Compiling the secpol used events . . .
+Building disk
+Generating system partition . . .
+Generating data partition . . .
+Generating ifs . . .
+Building boot partition . . .
+Building disk . . .
+Target type: qemu
+Architecture: x86_64
+Security: open
+Repositories:
+    
+    /home/shivam/qnx800/target/qnx
+
+Options with non-default values:
+
+--policy='/tmp/cl2-qemu/cl.policy'
+--secpol='open'
+
+For full list of options, run "mkqnximage --options"
+exit=0
+OPT_HOSTNAME='clqnx'
+OPT_POLICY='/tmp/cl2-qemu/cl.policy'
+OPT_SECPOL='open'
+OPT_SSH_IDENT='/tmp/cl2-key/id_ed25519.pub'
+boot2 exit=0 10:32:08
+$ ssh -p 10022 root@127.0.0.1 (strict host key check against pre-rebuild known_hosts)
+ls: /data/cl: No such file or directory
+exit=0
+pre-boot thermal: 2026-12-15T10:33:01Z acpitz=69C x86_pkg_temp=74C load=0.77
+boot exit=0 10:33:21
+$ ssh ... 'ls /data/cl || mkdir -p /data/cl'
+ls: /data/cl: No such file or directory
+$ scp -P 10022 odo wheel loop display hog rogue scenario.sh root@127.0.0.1:/data/cl/
+exit=0
+$ ssh ... 'echo "type rogue_t restricted" >> /data/var/secpol/config; sync'
+exit=0
+option unrestricted
+option deny_read_exec
+# By default allow console to do anything
+type console_t unrestricted
+type rogue_t restricted
+$ (restart) ssh ... sync; kill $(cat output/qemu.pid); <qemu command again>
+pre-boot thermal: 2026-12-15T10:33:41Z acpitz=72C x86_pkg_temp=72C load=0.45
+boot exit=0 10:33:45

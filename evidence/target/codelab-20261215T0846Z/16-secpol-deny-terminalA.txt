@@ -1,0 +1,20 @@
+$ (terminal A) cd /data/cl; on -T odo_t ./odo &; on -T rogue_t ./rogue; on -T loop_t ./loop -n 20; cat /dev/secpolgenerate/errors
+odo: serving /dev/odo (inherited priority)
+rogue: open /dev/odo failed: Operation not permitted
+rogue-exit=1
+loop[iso]: cycles=20 missed=0 late_p50=0.66 ms late_p99=0.66 ms late_max=0.66 ms max_gap=50.7 ms
+loop[iso]: odo ticks=0 gaps=0
+--- /dev/secpolgenerate/errors
+# This file represents errors that have been encountered.  These errors might be
+# expected.  Alternatively, some of these rules might need to be added to the
+# security policy.
+
+2026-12-15 10:21:25 dumper (pid:323597 uid:30 type:dumper_t) failed to access /dev/slog2/stderr
+2026-12-15 10:21:25 dumper (pid:323597 uid:30 type:dumper_t) failed to access /dev/slog2/stdout
+2026-12-15 10:21:46 rogue (pid:938006 type:rogue_t) failed to use ability channel_connect:odo_t as root
+
+# === Rules for type rogue_t ============
+allow rogue_t self:ability {
+    channel_connect:odo_t
+};
+

@@ -1,0 +1,46 @@
+{
+ "RUN_ID": {
+  "value": "film-20261215T0834ZB3",
+  "source": "evidence/runs/film-20261215T0834ZB3/run.json"
+ },
+ "MEASURED_STOP_M": {
+  "value": "363",
+  "source": "evidence/runs/film-20261215T0834ZB3/results.md: worst stop margin 362.94 m (film take, recorders active)"
+ },
+ "MEASURED_RESTART_S": {
+  "value": "two",
+  "source": "film/captures/CAP-01/take3/events.ndjson: dmi restart down_ms 2003.3 (lsrun restart_delay_ms 2000)"
+ },
+ "N_CYCLES_B": {
+  "value": "6,493",
+  "source": "evidence/runs/final-20261215T0741Z/results.md: B N supervision cycles 6493 (4 approaches)"
+ },
+ "MISSED_B": {
+  "value": "none",
+  "source": "evidence/runs/final-20261215T0741Z/results.md: B missed cycles 0"
+ },
+ "LATE_MAX_B_MS": {
+  "value": "1.1",
+  "source": "evidence/runs/final-20261215T0741Z/results.md: B cycle lateness max 1110.1 us"
+ },
+ "PULSES_SENT_B": {
+  "value": "34,186",
+  "source": "evidence/runs/final-20261215T0741Z/results.json: conditions.B.ticks_emitted sum 8548+8548+8542+8548"
+ },
+ "PULSES_COUNTED_B": {
+  "value": "34,186",
+  "source": "evidence/runs/final-20261215T0741Z/results.json: conditions.B.ticks_received sum; tick_gaps 0"
+ },
+ "BASELINE_RESULT_LINE": {
+  "value": "400 milliseconds late at worst, and a watchdog emergency stop 1.4 kilometres early. Safe, but not working",
+  "source": "evidence/runs/final-20261215T0741Z/results.md: A lateness max 401043 us, missed 5304, stop 1373.08 m before (vitalwd EB); WHERE-THIS-RAN.md"
+ },
+ "DENIED_COUNT": {
+  "value": "120",
+  "source": "evidence/runs/final-20261215T0741Z/results.md: B unauthorised attempts denied 120, not denied 0"
+ },
+ "RESTART_MECHANISM": {
+  "value": "lsrun",
+  "source": "film/captures/CAP-01/take3 stream event restart by=lsrun"
+ }
+}

@@ -1,0 +1,23 @@
+# Local ops state
+# Never commit QNX SDK files, images or licenses
+qnx800/
+*.qnxlicense
+**/output/*.img
+**/*.ifs
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+/scratch/
+# Regenerable / large media (not tracked)
+film/score/stems_preview/
+film/out/
+film/captures/
+*.mkv
+target/build/
+host/devsim/devsim
+film/narration/out/
+ops/builder.lock
+ops/builder.tmp
+ops/thermal.log
+ops/thermal.pid

@@ -1,0 +1,7 @@
+total 0
+-rw-r--r--  1 root root 112 2026-12-15 10:19 config
+-rw-r--r--  1 root root 431 2026-12-15 10:19 saved-state
+option unrestricted
+option deny_read_exec
+# By default allow console to do anything
+type console_t unrestricted

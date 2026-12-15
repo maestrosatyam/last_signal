@@ -1,0 +1,11 @@
+$ grep -n -E "rogue_t|odo_t" cl.policy
+33:type odo_t;
+40:type rogue_t;
+305:    channel_connect:odo_t
+324:# === Rules for type odo_t ============
+325:allow_attach odo_t {
+328:allow odo_t self:ability {
+414:# === Rules for type rogue_t ============
+415:allow rogue_t self:ability {
+490:    settypeid:odo_t,display_t,loop_t,wheel_t,rogue_t
+498:    channel_connect:odo_t

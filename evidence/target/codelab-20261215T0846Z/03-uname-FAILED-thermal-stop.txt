@@ -1,0 +1,3 @@
+$ ssh root@$TARGET "uname -a; ls /dev/secpolgenerate"
+$ pidin info | head -3
+VM stopped by thermal guard at 08:47:25Z (sensor reached 84C while a film ffmpeg encode ran); laptop then powered off 08:50Z. Resumed 10:13Z.

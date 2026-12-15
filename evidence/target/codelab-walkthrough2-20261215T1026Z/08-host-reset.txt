@@ -1,0 +1,24 @@
+$ (stop VM) ssh -p 10022 root@127.0.0.1 sync; kill $(cat output/qemu.pid)
+still-running
+$ mkqnximage --secpol=no --policy=none --build
+Repositories:
+    
+    /home/shivam/qnx800/target/qnx
+
+Options with non-default values:
+
+
+For full list of options, run "mkqnximage --options"
+exit=0
+OPT_POLICY='none'
+OPT_SECPOL='no'
+$ mkqnximage --help | grep -E -- "--(stop|wipe|getip|run)"
+--wipe
+--run=[<options>]
+    options are changed, using --run will stop any existing virtual machine and
+--stop
+--getip
+    If --run is specified, --build can be used to force a rebuild of the virtual
+$ mkqnximage --wipe
+exit=0
+cl.policy

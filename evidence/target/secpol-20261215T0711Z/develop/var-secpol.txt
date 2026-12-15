@@ -1,0 +1,9 @@
+total 16
+drwxrwxrwx   2 root root 4096 2026-12-15 07:10 .
+drwxr-xr-x  12 root root 4096 2026-12-15 07:10 ..
+-rw-r--r--   1 root root  113 2026-12-15 07:10 config
+-rw-r--r--   1 root root  431 2026-12-15 07:10 saved-state
+#option unrestricted
+option deny_read_exec
+# By default allow console to do anything
+type console_t unrestricted

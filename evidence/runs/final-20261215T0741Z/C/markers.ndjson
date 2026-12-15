@@ -1,0 +1,12 @@
+{"line": 0, "label": "approach_start", "host_utc": "2026-12-15T07:55:20.663+00:00", "clock": "host", "approach": 1, "seed": 1}
+{"line": 0, "label": "plant_start_approx", "host_utc": "2026-12-15T07:55:20.967+00:00", "clock": "host", "approach": 1, "note": "lsrun launched; plant starts after its predecessors are ready"}
+{"line": 18031, "label": "approach_end", "host_utc": "2026-12-15T07:56:45.972+00:00", "clock": "host", "approach": 1}
+{"line": 18048, "label": "approach_start", "host_utc": "2026-12-15T07:56:58.534+00:00", "clock": "host", "approach": 2, "seed": 1}
+{"line": 18048, "label": "plant_start_approx", "host_utc": "2026-12-15T07:56:58.838+00:00", "clock": "host", "approach": 2, "note": "lsrun launched; plant starts after its predecessors are ready"}
+{"line": 35187, "label": "approach_end", "host_utc": "2026-12-15T07:58:23.843+00:00", "clock": "host", "approach": 2}
+{"line": 35203, "label": "approach_start", "host_utc": "2026-12-15T07:58:36.397+00:00", "clock": "host", "approach": 3, "seed": 1}
+{"line": 35203, "label": "plant_start_approx", "host_utc": "2026-12-15T07:58:36.702+00:00", "clock": "host", "approach": 3, "note": "lsrun launched; plant starts after its predecessors are ready"}
+{"line": 52415, "label": "approach_end", "host_utc": "2026-12-15T08:00:01.706+00:00", "clock": "host", "approach": 3}
+{"line": 52433, "label": "approach_start", "host_utc": "2026-12-15T08:00:04.246+00:00", "clock": "host", "approach": 4, "seed": 1}
+{"line": 52433, "label": "plant_start_approx", "host_utc": "2026-12-15T08:00:04.550+00:00", "clock": "host", "approach": 4, "note": "lsrun launched; plant starts after its predecessors are ready"}
+{"line": 70267, "label": "approach_end", "host_utc": "2026-12-15T08:01:29.555+00:00", "clock": "host", "approach": 4}

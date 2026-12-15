@@ -1,0 +1,88 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+# cd /data/cl
+# ./odo &
+[1] 970777
+# odo: serving /dev/odo (inherited priority)
+ls -l /dev/odo
+crw-rw-rw-  1 root root 0,   1 2026-12-15 10:27 /dev/odo
+# ./wheel -t 5          # 5 s of pulses at FIFO 55, one every 2 ms
+wheel: sent 2500 pulses (SIMULATED axle sensor)
+# ./wheel -t 25 &
+[2] 991258
+# ./loop -n 200 -v      # 10 s, prints every 20th cycle
+loop[iso] cycle 20 late 0.10 ms
+loop[iso] cycle 40 late 0.18 ms
+loop[iso] cycle 60 late 0.20 ms
+loop[iso] cycle 80 late 0.21 ms
+loop[iso] cycle 100 late 0.11 ms
+loop[iso] cycle 120 late 0.12 ms
+loop[iso] cycle 140 late 0.14 ms
+loop[iso] cycle 160 late 0.21 ms
+loop[iso] cycle 180 late 0.27 ms
+loop[iso] cycle 200 late 0.13 ms
+loop[iso]: cycles=200 missed=0 late_p50=0.21 ms late_p99=0.32 ms late_max=0.32 ms max_gap=50.2 ms
+loop[iso]: odo ticks=7757 gaps=0
+# wheel: sent 12500 pulses (SIMULATED axle sensor)
+slay odo; ./odo &
+[3] 1110041
+[2] - Done                 ./wheel -t 25 
+[1]   Terminated           ./odo 
+# odo: serving /dev/odo (inherited priority)
+./wheel -t 55 &
+[1] 1114138
+# ./loop -n 1200       # 60 s
+wheel: sent 27500 pulses (SIMULATED axle sensor)
+loop[iso]: cycles=1200 missed=0 late_p50=0.36 ms late_p99=0.46 ms late_max=2.54 ms max_gap=52.2 ms
+loop[iso]: odo ticks=27500 gaps=0
+[1] + Done                 ./wheel -t 55 
+# slay odo; cd /data/cl
+[3] + Terminated           ./odo 
+# ./scenario.sh iso
+odo: serving /dev/odo (inherited priority)
+scenario[iso]: t=5  stall display (SIGSTOP)
+scenario[iso]: t=8  resume display (SIGCONT)
+scenario[iso]: t=12 kill display (SIGKILL)
+scenario[iso]: t=15 CPU hog for 10 s
+hog: 2 spinner(s) at FIFO 40 for 10 s
+wheel: sent 12500 pulses (SIMULATED axle sensor)
+hog: done
+loop[iso]: cycles=600 missed=0 late_p50=0.52 ms late_p99=0.60 ms late_max=0.63 ms max_gap=50.6 ms
+loop[iso]: odo ticks=12500 gaps=0
+scenario[iso]: done
+# ./scenario.sh seq
+odo: serving /dev/odo (inherited priority)
+scenario[seq]: t=5  stall display (SIGSTOP)
+scenario[seq]: t=8  resume display (SIGCONT)
+scenario[seq]: t=12 kill display (SIGKILL)
+loop: display gone: Bad file descriptor
+scenario[seq]: t=15 CPU hog for 10 s
+hog: 2 spinner(s) at FIFO 40 for 10 s
+wheel: sent 12500 pulses (SIMULATED axle sensor)
+hog: done
+loop[seq]: cycles=542 missed=58 late_p50=0.33 ms late_p99=0.40 ms late_max=7.85 ms max_gap=2957.5 ms
+loop[seq]: odo ticks=12500 gaps=0
+scenario[seq]: done
+# cd /data/cl
+# on -T odo_t ./odo &
+[1] 1486873
+# odo: serving /dev/odo (inherited priority)
+sleep 1
+# on -T display_t ./display > /tmp/d.log &
+[2] 1503258
+# on -T wheel_t ./wheel -t 5 &
+[3] 1503260
+# on -T loop_t ./loop -n 100
+wheel: sent 2500 pulses (SIMULATED axle sensor)
+loop[iso]: cycles=100 missed=0 late_p50=0.15 ms late_p99=0.31 ms late_max=0.31 ms max_gap=50.2 ms
+loop[iso]: odo ticks=2500 gaps=0
+[3] + Done                 on -T wheel_t ./wheel -t 5 
+# on -T rogue_t ./rogue -n
+rogue: dry run, not touching /dev/odo
+# slay odo display
+[1] - Terminated           on -T odo_t ./odo 
+# cat /dev/secpolgenerate/policy > /data/cl/cl.policy
+[2] + Terminated           on -T display_t ./display > /tmp/d.log 
+# Connection to 127.0.0.1 closed by remote host.
+Connection to 127.0.0.1 closed.

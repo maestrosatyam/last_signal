@@ -1,0 +1,7 @@
+{
+ "VoiceId": "Amy",
+ "Engine": "generative",
+ "LanguageCode": "en-GB",
+ "Region": "us-east-1",
+ "rate": "96%"
+}

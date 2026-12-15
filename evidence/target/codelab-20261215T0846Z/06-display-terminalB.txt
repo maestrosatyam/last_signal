@@ -1,0 +1,3 @@
+display: cycle    26  late   0.99 ms  max   1.12 ms  ticks    3150  gaps 0  missed 0
+display: cycle    30  late   1.05 ms  max   1.12 ms  ticks    3250  gaps 0  missed 0
+display: cycle    34  late   1.05 ms  max   1.12 ms  ticks    3350  gaps 0  missed 0

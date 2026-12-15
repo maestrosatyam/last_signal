@@ -1,0 +1,19 @@
+# mkqnximage local/snippets/data_files.custom fragment (verify syntax against the snippet
+# files mkqnximage generates in local/snippets/ on first --build). Source paths: repo root.
+[perms=0755] /data/lastsignal/bin/odo=target/build/x86_64/odo
+[perms=0755] /data/lastsignal/bin/brake=target/build/x86_64/brake
+[perms=0755] /data/lastsignal/bin/enforcer=target/build/x86_64/enforcer
+[perms=0755] /data/lastsignal/bin/vitalwd=target/build/x86_64/vitalwd
+[perms=0755] /data/lastsignal/bin/seqloop=target/build/x86_64/seqloop
+[perms=0755] /data/lastsignal/bin/plant=target/build/x86_64/plant
+[perms=0755] /data/lastsignal/bin/dmi=target/build/x86_64/dmi
+[perms=0755] /data/lastsignal/bin/das=target/build/x86_64/das
+[perms=0755] /data/lastsignal/bin/stress=target/build/x86_64/stress
+[perms=0755] /data/lastsignal/bin/exporter=target/build/x86_64/exporter
+[perms=0755] /data/lastsignal/bin/lsrun=target/build/x86_64/lsrun
+[perms=0644] /data/lastsignal/plan_isolated.txt=target/lsrun/plan_isolated.txt
+[perms=0644] /data/lastsignal/plan_baseline.txt=target/lsrun/plan_baseline.txt
+[perms=0644] /data/lastsignal/tracks/approach.txt=target/plant/tracks/approach.txt
+[perms=0644] /data/lastsignal/tracks/demo.txt=target/plant/tracks/demo.txt
+# web assets: add one line per file under host/web (generate with:
+#   find host/web -type f | sed 's#^host/web/\(.*\)#[perms=0644] /data/lastsignal/web/\1=host/web/\1#')

@@ -1,0 +1,10 @@
+[2026-12-15T07:11:33.783+00:00] target: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[2026-12-15T07:11:36.790+00:00] condition B approach 1/1
+[2026-12-15T07:11:46.143+00:00] B/1 display_stall at +7.9s: connected
+[2026-12-15T07:11:47.948+00:00] B/1 dmi_kill at +9.5s: 1
+[2026-12-15T07:11:53.221+00:00] B/1 das_slow at +14.6s: 0
+[2026-12-15T07:11:59.430+00:00] B/1 stress_on at +20.8s: 0
+[2026-12-15T07:12:51.991+00:00] condition A approach 1/1
+[2026-12-15T07:13:01.423+00:00] A/1 display_stall at +7.9s: failed: [Errno 111] Connection refused
+[2026-12-15T07:13:08.788+00:00] A/1 das_slow at +15.0s: 0
+[2026-12-15T07:13:13.831+00:00] A/1 stress_on at +20.0s: 0

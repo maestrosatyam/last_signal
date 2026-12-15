@@ -1,0 +1,135 @@
+lsrun: WARNING --no-secpol: processes start WITHOUT secpol types
+lsrun: start odo      : on -p 55f /data/lastsignal/bin/odo -b sim
+odo: sim backend (SIMULATED test bench input), /dev/odo ready, prio 55
+lsrun: start {"proc":"odo","pid":1765397,"type":"none","prio":"55f"}
+lsrun: start plant    : on -p 60f /data/lastsignal/bin/plant --scenario approach --track /data/lastsignal/tracks/approach.txt --seed 1 --seed 1
+lsrun: start {"proc":"plant","pid":1769494,"type":"none","prio":"60f"}
+lsrun: start brake    : on -p 52f /data/lastsignal/bin/brake -u
+brake: /dev/brake ready, prio 52, start released (-u bench launch), actuator = SIMULATED lastsignal/plant_act
+lsrun: start {"proc":"brake","pid":1773591,"type":"none","prio":"52f"}
+lsrun: start vitalwd  : on -p 54f /data/lastsignal/bin/vitalwd
+vitalwd: armed, period 50 ms, miss limit 3, grace 5000 ms, prio 54
+lsrun: start {"proc":"vitalwd","pid":1777688,"type":"none","prio":"54f"}
+lsrun: start enforcer : on -p 50f /data/lastsignal/bin/enforcer -t /data/lastsignal/tracks/approach.txt
+lsrun: start {"proc":"enforcer","pid":1781785,"type":"none","prio":"50f"}
+lsrun: start exporter : on -p 22r /data/lastsignal/bin/exporter --source qnx-qemu --out /tmp/lastsignal-bench/exporter-target.ndjson --run-id slice3-B --condition B
+enforcer: track 'approach', Elsrun: start {"proc":"exporter","pid":1785882,"type":"none","prio":"22r"}
+oA 4300000lsrun: start dmi      : on -p 12r /data/lastsignal/bin/dmi --web /data/lastsignal/web --source qnx-qemu
+ mm, period 50 ms, prio 50, ls_now_ns rate error 0 ppm — running
+exporter: NDJSON on tcp :9100, 7 rings, source=qnx-qemu
+exporter: attached /ls_ring_cycles (capacity 4096)
+exporter: attached /ls_ring_ticks (capacity 4096)
+exporter: attached /ls_ring_truth (capacity 4096)
+exporter: attached /ls_ring_ev_enforcer (capacity 1024)
+exporter: attached /ls_ring_ev_brake (capacity 1024)
+exporter: attached /ls_ring_ev_vitalwd (capacity 1024)
+lsrun: start {"proc":"dmi","pid":1785883,"type":"none","prio":"12r"}
+lsrun: start das      : on -p 10r /data/lastsignal/bin/das
+lsrun: start {"proc":"das","pid":1794076,"type":"none","prio":"10r"}
+das: model=das-mlp-v1 (6-24-24-3, heldout acc 97.7%, seed 7) rate=2.0 Hz
+das: event start {"proc":"das","pid":1794076,"model":"das-mlp"}
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+lsrun: kill {"proc":"dmi","pid":1785883,"signal":9,"exit":-1,"restart":true}
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+plant: MA update to enforcer failed: Bad message
+lsrun: start dmi      : on -p 12r /data/lastsignal/bin/dmi --web /data/lastsignal/web --source qnx-qemu
+lsrun: restart {"proc":"dmi","pid":1839131,"restarts":1,"down_ms":2002.9,"restart_delay_ms":2000,"by":"lsrun"}
+lsrun: stopping children
+plant: SIMULATED TRACK / TEST BENCH — scenario=approach seed=1
+plant: stop t=70.280 s pos=4072.01 m ticks=3888 tick_send_fail=0 overrun_steps=0 (SIMULATED)
+dmi: http://0.0.0.0:8080/ web=/data/lastsignal/web source=qnx-qemu
+dmi: start #2 (restart)
+dmi: exit (status read retries exhausted 0 times)
+das: exit sent=136 send_fail=4
+exporter: exit lines=11713 unsent=0 client_drops=2514

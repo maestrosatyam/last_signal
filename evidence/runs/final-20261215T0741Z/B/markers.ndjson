@@ -1,0 +1,28 @@
+{"line": 0, "label": "approach_start", "host_utc": "2026-12-15T07:48:36.594+00:00", "clock": "host", "approach": 1, "seed": 1}
+{"line": 0, "label": "plant_start_approx", "host_utc": "2026-12-15T07:48:36.898+00:00", "clock": "host", "approach": 1, "note": "lsrun launched; plant starts after its predecessors are ready"}
+{"line": 0, "label": "display_stall", "host_utc": "2026-12-15T07:48:40.759+00:00", "clock": "host", "approach": 1, "t_planned_s": 3.857}
+{"line": 138, "label": "dmi_kill", "host_utc": "2026-12-15T07:48:42.560+00:00", "clock": "host", "approach": 1, "t_planned_s": 5.532}
+{"line": 966, "label": "das_misbehave", "host_utc": "2026-12-15T07:48:45.335+00:00", "clock": "host", "approach": 1, "t_planned_s": 8.132}
+{"line": 1626, "label": "stress_on", "host_utc": "2026-12-15T07:48:47.543+00:00", "clock": "host", "approach": 1, "t_planned_s": 10.341}
+{"line": 17581, "label": "approach_end", "host_utc": "2026-12-15T07:50:01.902+00:00", "clock": "host", "approach": 1}
+{"line": 17598, "label": "approach_start", "host_utc": "2026-12-15T07:50:24.478+00:00", "clock": "host", "approach": 2, "seed": 1}
+{"line": 17598, "label": "plant_start_approx", "host_utc": "2026-12-15T07:50:24.782+00:00", "clock": "host", "approach": 2, "note": "lsrun launched; plant starts after its predecessors are ready"}
+{"line": 18055, "label": "display_stall", "host_utc": "2026-12-15T07:50:29.201+00:00", "clock": "host", "approach": 2, "t_planned_s": 4.415}
+{"line": 18672, "label": "dmi_kill", "host_utc": "2026-12-15T07:50:31.267+00:00", "clock": "host", "approach": 2, "t_planned_s": 6.353}
+{"line": 19266, "label": "das_misbehave", "host_utc": "2026-12-15T07:50:33.255+00:00", "clock": "host", "approach": 2, "t_planned_s": 8.169}
+{"line": 19759, "label": "stress_on", "host_utc": "2026-12-15T07:50:34.910+00:00", "clock": "host", "approach": 2, "t_planned_s": 9.824}
+{"line": 35870, "label": "approach_end", "host_utc": "2026-12-15T07:51:49.786+00:00", "clock": "host", "approach": 2}
+{"line": 35887, "label": "approach_start", "host_utc": "2026-12-15T07:52:02.345+00:00", "clock": "host", "approach": 3, "seed": 1}
+{"line": 35887, "label": "plant_start_approx", "host_utc": "2026-12-15T07:52:02.649+00:00", "clock": "host", "approach": 3, "note": "lsrun launched; plant starts after its predecessors are ready"}
+{"line": 35887, "label": "display_stall", "host_utc": "2026-12-15T07:52:06.786+00:00", "clock": "host", "approach": 3, "t_planned_s": 4.133}
+{"line": 35887, "label": "dmi_kill", "host_utc": "2026-12-15T07:52:09.200+00:00", "clock": "host", "approach": 3, "t_planned_s": 6.424}
+{"line": 36149, "label": "das_misbehave", "host_utc": "2026-12-15T07:52:10.574+00:00", "clock": "host", "approach": 3, "t_planned_s": 7.621}
+{"line": 36854, "label": "stress_on", "host_utc": "2026-12-15T07:52:12.929+00:00", "clock": "host", "approach": 3, "t_planned_s": 9.977}
+{"line": 52940, "label": "approach_end", "host_utc": "2026-12-15T07:53:27.653+00:00", "clock": "host", "approach": 3}
+{"line": 52968, "label": "approach_start", "host_utc": "2026-12-15T07:53:40.296+00:00", "clock": "host", "approach": 4, "seed": 1}
+{"line": 52968, "label": "plant_start_approx", "host_utc": "2026-12-15T07:53:40.601+00:00", "clock": "host", "approach": 4, "note": "lsrun launched; plant starts after its predecessors are ready"}
+{"line": 53902, "label": "display_stall", "host_utc": "2026-12-15T07:53:44.562+00:00", "clock": "host", "approach": 4, "t_planned_s": 3.957}
+{"line": 54497, "label": "dmi_kill", "host_utc": "2026-12-15T07:53:46.562+00:00", "clock": "host", "approach": 4, "t_planned_s": 5.833}
+{"line": 55341, "label": "das_misbehave", "host_utc": "2026-12-15T07:53:49.399+00:00", "clock": "host", "approach": 4, "t_planned_s": 8.493}
+{"line": 55931, "label": "stress_on", "host_utc": "2026-12-15T07:53:51.367+00:00", "clock": "host", "approach": 4, "t_planned_s": 10.463}
+{"line": 71848, "label": "approach_end", "host_utc": "2026-12-15T07:55:05.605+00:00", "clock": "host", "approach": 4}

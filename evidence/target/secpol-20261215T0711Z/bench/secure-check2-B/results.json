@@ -1,0 +1,224 @@
+{
+ "schema": "lastsignal-bench-results/1",
+ "run_id": "secure-check2-B",
+ "label": "QNX target run - raw data in this directory",
+ "mode": "LIVE RUN",
+ "where_ran": "QNX 8.0 on QEMU/KVM (secpol secure, lastsignal.policy) | target: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 | host: QEMU/KVM on i7-3610QM, thermal-limited laptop",
+ "clock": "target CLOCK_MONOTONIC ns (ls_now_ns) for every timing; host clocks never subtracted from target clocks",
+ "seed": 1,
+ "load": "stress: 8 spinning threads SCHED_RR prio 11..20 (--prio-spread) + 2 IPC request/reply pairs, from t=10 s to the end of the approach; plus das --slow-ms 400 (ARTIFICIAL) --misbehave from t=8 s",
+ "asymmetries": [
+  "A has no separate display process to kill: the display fault in A is the stalled display client only (seqloop renders the DMI in-line). B gets the same stalled client plus kill -9 of the dmi at t=6 s.",
+  "A calls the real advisor in-line (seqloop links das_mlp); seqloop's --das-slow-at-ms/--das-delay-ms apply the same artificial 400 ms slow-advisor fault at t=8 s that B's separate das process receives (labelled artificial in both).",
+  "C runs the B process set with no interference: it is the control, not a third design.",
+  "A uses brake -s trust (brake trusts the client's standstill claim) because /dev/odo is served by seqloop itself; B/C use brake's default odo standstill check (target/brake/brake.c header)."
+ ],
+ "sources": [
+  "qnx-qemu"
+ ],
+ "bad_lines": 0,
+ "generated_utc": "2026-12-15T07:27:51+00:00",
+ "conditions": {
+  "B": {
+   "condition": "B",
+   "description": "isolated processes, with interference",
+   "approaches": 1,
+   "approach_t0_ns": [
+    34368277744
+   ],
+   "n_cycles": 1600,
+   "meets_n_1000": true,
+   "lateness_us": {
+    "n": 1600,
+    "min": 25.308,
+    "p50": 50.845,
+    "p95": 131.525,
+    "p99": 226.173,
+    "max": 248.956,
+    "mean": 57.993823750000004
+   },
+   "late_ge_period": 0,
+   "lateness_full_interference_us": {
+    "n": 1493,
+    "min": 25.308,
+    "p50": 49.73,
+    "p95": 67.794,
+    "p99": 88.023,
+    "max": 148.907,
+    "mean": 50.888099129269925
+   },
+   "intervention_under_full_interference": 1,
+   "full_interference_start_rel_s": [
+    5.395879596
+   ],
+   "intervention_rel_s": [
+    23.595896276
+   ],
+   "missed_cycles_reported": 0,
+   "cycle_records_missing_from_stream": 0,
+   "duplicate_cycle_records": 0,
+   "odo_age_us": {
+    "n": 1600,
+    "min": 0,
+    "p50": 5005,
+    "p95": 14037986,
+    "p99": 17237990,
+    "max": 18038090,
+    "mean": 2046141.934375
+   },
+   "tick_capture_latency_us": {
+    "n": 3952,
+    "min": 2.255,
+    "p50": 4.598,
+    "p95": 14.259,
+    "p99": 34.291,
+    "max": 133.947,
+    "mean": 7.091916244939272
+   },
+   "n_ticks": 3952,
+   "tick_gaps": 0,
+   "tick_gaps_counter_last": [
+    0
+   ],
+   "tick_records_missing_from_stream": 0,
+   "ticks_emitted": [
+    8548
+   ],
+   "ticks_received": [
+    4860
+   ],
+   "position_error_mm": {
+    "n_pairs": 118,
+    "abs_p50": 133.31121631804854,
+    "abs_p99": 275.0589326287154,
+    "abs_max": 286.08512296620756,
+    "at_max": [
+     {
+      "pos_err_mm": -286.08512296620756,
+      "cycle": 185,
+      "t_ns": 39064192635
+     }
+    ]
+   },
+   "stops": [
+    {
+     "stopped": true,
+     "t_ns": 113778171513,
+     "pos_true_mm": 3937106,
+     "eoa_mm": 4300000,
+     "margin_mm": 362894,
+     "passed_eoa": false,
+     "approach": 1,
+     "dmi_stopped_event_margin_mm": []
+    }
+   ],
+   "stop_margin_m": {
+    "min": 362.894,
+    "max": 362.894,
+    "overruns": 0,
+    "no_stop": 0
+   },
+   "denied": {
+    "EPERM": 2
+   },
+   "denied_total": 2,
+   "not_denied": 0,
+   "denied_source": [
+    "stream (exporter event boards)"
+   ],
+   "synthetic_events_excluded": 0,
+   "brake_commands_rejected": {},
+   "ring_drops": 5927,
+   "ring_drops_note": "from exporter metrics (last value per exporter instance, summed over approaches)",
+   "faults": [
+    [
+     {
+      "what": "plant_start_approx",
+      "who": "run.py",
+      "t_rel_s": 0.003526446,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "display_stall",
+      "who": "run.py",
+      "t_rel_s": 0.003526446,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "kill",
+      "who": "dmi",
+      "t_rel_s": 0.542902941,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "dmi_kill",
+      "who": "run.py",
+      "t_rel_s": 0.546014847,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "restart",
+      "who": "dmi",
+      "t_rel_s": 2.546049188,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "das_slow",
+      "who": null,
+      "t_rel_s": 3.142941271,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "das_misbehave",
+      "who": "run.py",
+      "t_rel_s": 3.312102853,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "denied",
+      "who": "das",
+      "t_rel_s": 3.64405699,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "stress_on",
+      "who": "run.py",
+      "t_rel_s": 5.395879596,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "intervention INT_SB",
+      "who": "supervision",
+      "t_rel_s": 23.595896276,
+      "clock": "producer",
+      "synthetic": false
+     }
+    ]
+   ],
+   "segmentation": "relay markers",
+   "sources": [
+    "qnx-qemu"
+   ],
+   "bad_lines": 0,
+   "csv": [
+    "csv/B_cycles.csv",
+    "csv/B_ticks.csv",
+    "csv/B_truth.csv",
+    "csv/B_events.csv"
+   ]
+  }
+ },
+ "comparison": [],
+ "inputs": {
+  "B/raw.ndjson": "3728670ad1aa0865105ca784cb201ce2684b8ceed4bb114b2f936fc86f568d2d"
+ }
+}

@@ -1,0 +1,8 @@
+approach,t_ns,event,who,errno,pid,synthetic,margin_mm,line
+1,34911180685,kill,dmi,,1916956,False,,165
+1,36914326932,restart,dmi,,1970204,False,,762
+1,37511114041,start,das,,1986592,False,,995
+1,37511219015,das_slow,,,1986592,False,,996
+1,38012334734,denied,das,1,1986592,False,,1090
+1,38012412531,denied,das,1,1986592,False,,1091
+1,48964163076,mode,enforcer,,,False,,6106

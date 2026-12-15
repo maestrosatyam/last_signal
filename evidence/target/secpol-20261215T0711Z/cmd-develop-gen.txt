@@ -1,0 +1,1 @@
+cd host/bench && python3 run.py --target 127.0.0.1 --ssh-port 10022 --conditions B,A --approaches 1 --scenario ../../evidence/target/secpol-20261215T0711Z/approach-secpolgen.json --source qnx-qemu --platform-label 'QNX 8.0 on QEMU/KVM (secpol develop: policy generation)' --out-root ../../evidence/target/secpol-20261215T0711Z/bench --run-id develop-gen

@@ -1,0 +1,3 @@
+[2026-12-15T08:21:05.715+00:00] target: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[2026-12-15T08:21:08.586+00:00] condition C approach 1/1
+[2026-12-15T08:22:35.065+00:00] WARN fetch /tmp/lastsignal-bench/*: scp: Connection closed

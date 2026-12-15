@@ -1,0 +1,15 @@
+$ slay odo; cd /data/cl; ./scenario.sh seq
+slay: Unable to find process 'odo'
+odo: serving /dev/odo (inherited priority)
+scenario[seq]: t=5  stall display (SIGSTOP)
+scenario[seq]: t=8  resume display (SIGCONT)
+scenario[seq]: t=12 kill display (SIGKILL)
+loop: display gone: Bad file descriptor
+scenario[seq]: t=15 CPU hog for 10 s
+hog: 2 spinner(s) at FIFO 40 for 10 s
+wheel: sent 12500 pulses (SIMULATED axle sensor)
+hog: done
+loop[seq]: cycles=542 missed=58 late_p50=0.33 ms late_p99=0.39 ms late_max=6.88 ms max_gap=2956.5 ms
+loop[seq]: odo ticks=12500 gaps=0
+scenario[seq]: done
+probe during hog (seq): ssh 'true' took 7.350096008 s

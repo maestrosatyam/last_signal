@@ -1,0 +1,2 @@
+$ (terminal B) ssh root@$TARGET secpolmonitor -v
+Nothing to do, none of the options -a, -p or -u were specified

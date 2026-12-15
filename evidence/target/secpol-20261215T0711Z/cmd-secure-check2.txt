@@ -1,0 +1,2 @@
+secpolmonitor started on target: secpolmonitor -apvO -o /tmp/secpolmon.txt (root ssh shell, type user_root_t)
+cd host/bench && python3 run.py --target 127.0.0.1 --ssh-port 10022 --conditions B --approaches 1 --source qnx-qemu --platform-label 'QNX 8.0 on QEMU/KVM (secpol secure, lastsignal.policy)' --out-root ../../evidence/target/secpol-20261215T0711Z/bench --run-id secure-check2-B

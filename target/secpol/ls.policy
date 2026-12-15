@@ -1,0 +1,87 @@
+# LAST SIGNAL — QNX 8.0 security policy (secpol language) for our processes.
+#
+# Syntax per https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/secpol_language.html
+#   type x_t;                              declare a type
+#   allow a_t b_t:channel connect;         a_t may connect to channels of type b_t
+#   allow_attach a_t /path [chan_t];       a_t may resmgr_attach/name_attach at /path
+#   allow a_t self:ability { nonroot ... } abilities (nonroot: also for non-root euid)
+# Channels inherit the creator's type; by default NOTHING may connect to a
+# non-default-typed channel, so every connection below is an explicit grant and
+# everything not listed is denied (EPERM) — that is the demo's isolation claim.
+#
+# THIS FILE IS OUR FRAGMENT. It must be merged with the base system policy for
+# the image (procnto, io-sock, slogger2, pipe, devc-*, ksh ...). Recommended
+# workflow (target/image/build_notes.txt): boot once with
+# `mkqnximage --secpol=open` so secpolgenerate records what the base system and
+# our processes actually use, review /dev/secpolgenerate/{policy,errors}, keep
+# the base rules, replace the generated rules for OUR types with this file, then
+# build with `--secpol=secure --policy=<merged file>`.
+#
+# Ability names marked (VERIFY) were not individually confirmed against the
+# 8.0 Abilities Reference; secpolgenerate output is the authority.
+
+# ---- types -------------------------------------------------------------------
+type plant_t;       # SIMULATED train/track test bench
+type plant_act_t;   # plant's actuator channel (lastsignal/plant_act), see proto-requests
+type odo_t;         # /dev/odo resource manager
+type enforcer_t;    # vital supervision (also used by the seqloop baseline)
+type brake_t;       # /dev/brake resource manager
+type vitalwd_t;     # vital watchdog
+type dmi_t;         # driver display gateway (non-vital, killable)
+type das_t;         # driver advisory system (non-vital, learned model)
+type stress_t;      # labelled load generator
+type exporter_t;    # trace ring exporter
+type launcher_t;    # lsrun
+
+# ---- path attachments (resource managers and named channels) -------------------
+allow_attach odo_t      /dev/odo;
+allow_attach brake_t    /dev/brake;
+allow_attach enforcer_t /dev/odo;                                  # seqloop baseline owns /dev/odo
+allow_attach plant_t    /dev/name/local/lastsignal/plant;
+allow_attach plant_t    /dev/name/local/lastsignal/plant_act plant_act_t;
+allow_attach enforcer_t /dev/name/local/lastsignal/enforcer;
+allow_attach vitalwd_t  /dev/name/local/lastsignal/vitalwd;
+allow_attach dmi_t      /dev/name/local/lastsignal/dmi;
+
+# ---- channel connections: the isolation matrix ------------------------------------
+# Only the enforcer and the watchdog may command the brake.
+allow { enforcer_t vitalwd_t } brake_t:channel connect;
+# The enforcer reads odometry and heartbeats the watchdog.
+allow enforcer_t { odo_t vitalwd_t } :channel connect;
+# Plant (test bench) emits axle ticks to odo and lineside MA updates to the enforcer.
+allow plant_t { odo_t enforcer_t } :channel connect;
+# The SIMULATED actuator channel (lastsignal/plant_act, pulses only): brake drives it
+# and vitalwd has its own independent EB path to it (ls_proto.h actuator contract).
+# brake_t no longer connects to plant_t, so a display (dmi_t -> plant_t) cannot
+# forge an actuation (PR-1, resolved).
+allow { brake_t vitalwd_t } plant_act_t:channel connect;
+# Driver display: driver input to the plant, acknowledge to the enforcer. Nothing vital else.
+allow dmi_t { plant_t enforcer_t } :channel connect;
+# Advisory model: may talk to the display ONLY (no brake, no enforcer, no plant).
+allow das_t dmi_t:channel connect;
+# Load generator talks only to its own private channels.
+allow stress_t self:channel connect;
+# Note: das_t has NO rule for brake_t or enforcer_t -> open("/dev/brake") and
+# name_open("lastsignal/enforcer") must fail with EPERM (das --misbehave proves it live).
+
+# ---- abilities ------------------------------------------------------------------
+# name_attach() of a public channel needs PROCMGR_AID_PUBLIC_CHANNEL; resmgr_attach on
+# a path needs PROCMGR_AID_PATHSPACE (QNX 8.0 name_attach / resmgr_attach pages).
+allow { plant_t enforcer_t vitalwd_t dmi_t } self:ability { nonroot public_channel };  # (VERIFY name)
+allow { odo_t brake_t enforcer_t } self:ability { nonroot pathspace public_channel };  # (VERIFY name)
+# mlockall() in vital processes (ls_rt_lock_memory)
+allow { plant_t odo_t enforcer_t brake_t vitalwd_t } self:ability { nonroot mem_lock }; # (VERIFY name)
+# The launcher starts every process with `on -T <type>`: it needs settypeid for those types
+# (secpol_language: "settypeid:server1,server2" range form) and must be able to spawn.
+allow launcher_t self:ability {
+    nonroot
+    settypeid:plant_t,odo_t,enforcer_t,brake_t,vitalwd_t,dmi_t,das_t,stress_t,exporter_t
+    spawn_setuid  # (VERIFY: only if lsrun drops uid; remove otherwise)
+};
+# Priorities used are all <= 63 (unprivileged range by default); no `priority` ability needed.
+
+# ---- sockets (io-sock) -------------------------------------------------------------
+# dmi serves :8080, exporter :9100 (both > 1023, no privport ability). They must reach
+# io-sock's channel; the base policy names that channel type (example in the docs:
+# `allow_attach io_sock_t /dev/socket/* socket_t;`). (VERIFY socket_t in the base policy)
+allow { dmi_t exporter_t } socket_t:channel connect;

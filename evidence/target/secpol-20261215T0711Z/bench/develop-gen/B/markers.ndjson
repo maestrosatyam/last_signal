@@ -1,0 +1,7 @@
+{"line": 0, "label": "approach_start", "host_utc": "2026-12-15T07:11:37.977+00:00", "clock": "host", "approach": 1, "seed": 1}
+{"line": 0, "label": "plant_start_approx", "host_utc": "2026-12-15T07:11:38.281+00:00", "clock": "host", "approach": 1, "note": "lsrun launched; plant starts after its predecessors are ready"}
+{"line": 644, "label": "display_stall", "host_utc": "2026-12-15T07:11:46.142+00:00", "clock": "host", "approach": 1, "t_planned_s": 7.857}
+{"line": 1144, "label": "dmi_kill", "host_utc": "2026-12-15T07:11:47.947+00:00", "clock": "host", "approach": 1, "t_planned_s": 9.532}
+{"line": 2535, "label": "das_slow", "host_utc": "2026-12-15T07:11:53.220+00:00", "clock": "host", "approach": 1, "t_planned_s": 14.632}
+{"line": 3989, "label": "stress_on", "host_utc": "2026-12-15T07:11:59.429+00:00", "clock": "host", "approach": 1, "t_planned_s": 20.841}
+{"line": 3989, "label": "approach_end", "host_utc": "2026-12-15T07:12:48.284+00:00", "clock": "host", "approach": 1}

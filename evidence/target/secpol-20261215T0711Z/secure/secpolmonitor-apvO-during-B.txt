@@ -1,0 +1,1156 @@
+create process name  ppid:0  pid:1  name:/proc/boot/procnto-smp-instr
+create process name  ppid:319503  pid:761858  name:system/bin/sshd-session
+create process name  ppid:20482  pid:20483  name:proc/boot/slogger2
+create process name  ppid:20482  pid:36868  name:proc/boot/pci-server
+create process name  ppid:20482  pid:77829  name:proc/boot/devc-ser8250
+create process name  ppid:20482  pid:94214  name:proc/boot/fsevmgr
+create process name  ppid:86022  pid:90119  name:proc/boot/ksh
+create process name  ppid:20482  pid:102408  name:proc/boot/devb-eide
+create process name  ppid:20482  pid:172041  name:system/bin/random
+create process name  ppid:20482  pid:188426  name:system/bin/pipe
+create process name  ppid:20482  pid:204811  name:system/bin/devc-pty
+create process name  ppid:20482  pid:213004  name:system/bin/dumper
+create process name  ppid:20482  pid:221197  name:system/bin/io-sock
+create process name  ppid:20482  pid:323598  name:system/bin/qconn
+create process name  ppid:303118  pid:319503  name:system/bin/sshd
+create process name  ppid:20482  pid:331792  name:system/bin/mqueue
+create process name  ppid:290832  pid:290833  name:system/bin/dhcpcd
+create process name  ppid:761858  pid:774162  name:system/bin/sshd-session
+create process name  ppid:339986  pid:360467  name:system/bin/io-usb-otg
+create process name  ppid:774162  pid:774164  name:bin/sh
+create process name  ppid:774164  pid:786453  name:system/bin/secpolmonitor
+create process name  ppid:774164  pid:786454  name:proc/boot/sleep
+destroy process  pid:786454
+create process  ppid:774164  pid:798742
+create process name  ppid:774164  pid:798742  name:bin/sh
+create process  ppid:798742  pid:798743
+create process name  ppid:774164  pid:798742  name:proc/boot/pidin
+destroy process  pid:798743
+destroy process  pid:798742
+destroy process  pid:774164
+destroy process  pid:774162
+destroy process  pid:761858
+create process  ppid:319503  pid:819202
+create process name  ppid:319503  pid:819202  name:system/bin/sshd
+create process  ppid:819202  pid:819218
+create process name  ppid:319503  pid:819202  name:system/bin/sshd-session
+destroy process  pid:819218
+create process  ppid:819202  pid:823314
+create process name  ppid:819202  pid:823314  name:system/bin/sshd-session
+create process  ppid:823314  pid:823316
+create process name  ppid:819202  pid:823314  name:system/bin/sshd-auth
+destroy process  pid:823316
+destroy process  pid:823314
+create process  ppid:819202  pid:831506
+create process name  ppid:819202  pid:831506  name:system/bin/sshd-session
+create process  ppid:831506  pid:831508
+create process name  ppid:831506  pid:831508  name:system/bin/sshd-session
+create process  ppid:831508  pid:831510
+create process name  ppid:831506  pid:831508  name:bin/sh
+destroy process  pid:831510
+create process  ppid:831508  pid:835606
+create process name  ppid:831508  pid:835606  name:bin/sh
+create process  ppid:835606  pid:835607
+create process name  ppid:831508  pid:835606  name:system/bin/uname
+destroy process  pid:835607
+destroy process  pid:835606
+destroy process  pid:831508
+destroy process  pid:831506
+destroy process  pid:819202
+create process  ppid:319503  pid:856066
+create process name  ppid:319503  pid:856066  name:system/bin/sshd
+create process  ppid:856066  pid:856082
+create process name  ppid:319503  pid:856066  name:system/bin/sshd-session
+destroy process  pid:856082
+create process  ppid:856066  pid:860178
+create process name  ppid:856066  pid:860178  name:system/bin/sshd-session
+create process  ppid:860178  pid:860180
+create process name  ppid:856066  pid:860178  name:system/bin/sshd-auth
+destroy process  pid:860180
+destroy process  pid:860178
+create process  ppid:856066  pid:868370
+create process name  ppid:856066  pid:868370  name:system/bin/sshd-session
+create process  ppid:868370  pid:868372
+create process name  ppid:868370  pid:868372  name:system/bin/sshd-session
+create process  ppid:868372  pid:868374
+create process name  ppid:868370  pid:868372  name:bin/sh
+destroy process  pid:868374
+create process  ppid:868372  pid:872470
+create process name  ppid:868372  pid:872470  name:bin/sh
+create process  ppid:872470  pid:872471
+create process name  ppid:868372  pid:872470  name:proc/boot/pidin
+destroy process  pid:872471
+destroy process  pid:872470
+destroy process  pid:868372
+destroy process  pid:868370
+destroy process  pid:856066
+create process  ppid:319503  pid:892930
+create process name  ppid:319503  pid:892930  name:system/bin/sshd
+create process  ppid:892930  pid:892946
+create process name  ppid:319503  pid:892930  name:system/bin/sshd-session
+destroy process  pid:892946
+create process  ppid:892930  pid:897042
+create process name  ppid:892930  pid:897042  name:system/bin/sshd-session
+create process  ppid:897042  pid:897044
+create process name  ppid:892930  pid:897042  name:system/bin/sshd-auth
+destroy process  pid:897044
+destroy process  pid:897042
+create process  ppid:892930  pid:905234
+create process name  ppid:892930  pid:905234  name:system/bin/sshd-session
+create process  ppid:905234  pid:905236
+create process name  ppid:905234  pid:905236  name:system/bin/sshd-session
+create process  ppid:905236  pid:905238
+create process name  ppid:905234  pid:905236  name:bin/sh
+destroy process  pid:905238
+create process  ppid:905236  pid:909334
+create process name  ppid:905236  pid:909334  name:bin/sh
+create process  ppid:909334  pid:909335
+create process name  ppid:905236  pid:909334  name:system/bin/date
+destroy process  pid:909335
+destroy process  pid:909334
+destroy process  pid:905236
+destroy process  pid:905234
+destroy process  pid:892930
+create process  ppid:319503  pid:929794
+create process name  ppid:319503  pid:929794  name:system/bin/sshd
+create process  ppid:929794  pid:929810
+create process name  ppid:319503  pid:929794  name:system/bin/sshd-session
+destroy process  pid:929810
+create process  ppid:929794  pid:933906
+create process name  ppid:929794  pid:933906  name:system/bin/sshd-session
+create process  ppid:933906  pid:933908
+create process name  ppid:929794  pid:933906  name:system/bin/sshd-auth
+destroy process  pid:933908
+destroy process  pid:933906
+create process  ppid:929794  pid:942098
+create process name  ppid:929794  pid:942098  name:system/bin/sshd-session
+create process  ppid:942098  pid:942100
+create process name  ppid:942098  pid:942100  name:system/bin/sshd-session
+create process  ppid:942100  pid:942102
+create process name  ppid:942098  pid:942100  name:bin/sh
+destroy process  pid:942102
+destroy process  pid:942100
+destroy process  pid:942098
+destroy process  pid:929794
+create process  ppid:319503  pid:958466
+create process name  ppid:319503  pid:958466  name:system/bin/sshd
+create process  ppid:958466  pid:958482
+create process name  ppid:319503  pid:958466  name:system/bin/sshd-session
+destroy process  pid:958482
+create process  ppid:958466  pid:962578
+create process name  ppid:958466  pid:962578  name:system/bin/sshd-session
+create process  ppid:962578  pid:962580
+create process name  ppid:958466  pid:962578  name:system/bin/sshd-auth
+destroy process  pid:962580
+destroy process  pid:962578
+create process  ppid:958466  pid:970770
+create process name  ppid:958466  pid:970770  name:system/bin/sshd-session
+create process  ppid:970770  pid:970772
+create process name  ppid:970770  pid:970772  name:system/bin/sshd-session
+create process  ppid:970772  pid:970774
+create process name  ppid:970770  pid:970772  name:bin/sh
+destroy process  pid:970774
+create process  ppid:970772  pid:974870
+create process name  ppid:970772  pid:974870  name:bin/sh
+create process  ppid:970772  pid:974871
+create process  ppid:974870  pid:974872
+create process name  ppid:970772  pid:974871  name:bin/sh
+create process  ppid:974871  pid:974873
+create process name  ppid:970772  pid:974870  name:proc/boot/ls
+destroy process  pid:974872
+create process name  ppid:970772  pid:974871  name:system/bin/head
+destroy process  pid:974873
+destroy process  pid:974870
+destroy process  pid:974871
+create process  ppid:970772  pid:991254
+create process name  ppid:970772  pid:991254  name:bin/sh
+create process  ppid:970772  pid:991255
+create process  ppid:991254  pid:991256
+create process name  ppid:970772  pid:991255  name:bin/sh
+create process  ppid:991255  pid:991257
+create process name  ppid:970772  pid:991254  name:system/bin/secpolmonitor
+destroy process  pid:991256
+create process name  ppid:970772  pid:991255  name:system/bin/head
+destroy process  pid:991257
+destroy process  pid:991254
+destroy process  pid:991255
+destroy process  pid:970772
+destroy process  pid:970770
+destroy process  pid:958466
+create process  ppid:319503  pid:1019906
+create process name  ppid:319503  pid:1019906  name:system/bin/sshd
+create process  ppid:1019906  pid:1019922
+create process name  ppid:319503  pid:1019906  name:system/bin/sshd-session
+destroy process  pid:1019922
+create process  ppid:1019906  pid:1024018
+create process name  ppid:1019906  pid:1024018  name:system/bin/sshd-session
+create process  ppid:1024018  pid:1024020
+create process name  ppid:1019906  pid:1024018  name:system/bin/sshd-auth
+destroy process  pid:1024020
+destroy process  pid:1024018
+create process  ppid:1019906  pid:1032210
+create process name  ppid:1019906  pid:1032210  name:system/bin/sshd-session
+create process  ppid:1032210  pid:1032212
+create process name  ppid:1032210  pid:1032212  name:system/bin/sshd-session
+create process  ppid:1032212  pid:1032214
+create process name  ppid:1032210  pid:1032212  name:bin/sh
+destroy process  pid:1032214
+create process  ppid:1032212  pid:1036310
+create process name  ppid:1032212  pid:1036310  name:bin/sh
+create process  ppid:1036310  pid:1036311
+create process name  ppid:1032212  pid:1036310  name:system/bin/mkdir
+destroy process  pid:1036311
+destroy process  pid:1036310
+destroy process  pid:1032212
+destroy process  pid:1032210
+destroy process  pid:1019906
+create process  ppid:319503  pid:1056770
+create process name  ppid:319503  pid:1056770  name:system/bin/sshd
+create process  ppid:1056770  pid:1056786
+create process name  ppid:319503  pid:1056770  name:system/bin/sshd-session
+destroy process  pid:1056786
+create process  ppid:1056770  pid:1060882
+create process name  ppid:1056770  pid:1060882  name:system/bin/sshd-session
+create process  ppid:1060882  pid:1060884
+create process name  ppid:1056770  pid:1060882  name:system/bin/sshd-auth
+destroy process  pid:1060884
+destroy process  pid:1060882
+create process  ppid:1056770  pid:1069074
+create process name  ppid:1056770  pid:1069074  name:system/bin/sshd-session
+create process  ppid:1069074  pid:1069076
+create process name  ppid:1069074  pid:1069076  name:system/bin/sshd-session
+create process  ppid:1069076  pid:1069078
+create process name  ppid:1069074  pid:1069076  name:bin/sh
+destroy process  pid:1069078
+create process  ppid:1069076  pid:1073174
+create process name  ppid:1069076  pid:1073174  name:bin/sh
+create process  ppid:1073174  pid:1073175
+create process name  ppid:1069076  pid:1073174  name:system/bin/sftp-server
+destroy process  pid:1073175
+destroy process  pid:1073174
+destroy process  pid:1069076
+destroy process  pid:1069074
+destroy process  pid:1056770
+create process  ppid:319503  pid:1093634
+create process name  ppid:319503  pid:1093634  name:system/bin/sshd
+create process  ppid:1093634  pid:1093650
+create process name  ppid:319503  pid:1093634  name:system/bin/sshd-session
+destroy process  pid:1093650
+create process  ppid:1093634  pid:1097746
+create process name  ppid:1093634  pid:1097746  name:system/bin/sshd-session
+create process  ppid:1097746  pid:1097748
+create process name  ppid:1093634  pid:1097746  name:system/bin/sshd-auth
+destroy process  pid:1097748
+destroy process  pid:1097746
+create process  ppid:1093634  pid:1105938
+create process name  ppid:1093634  pid:1105938  name:system/bin/sshd-session
+create process  ppid:1105938  pid:1105940
+create process name  ppid:1105938  pid:1105940  name:system/bin/sshd-session
+create process  ppid:1105940  pid:1105942
+create process name  ppid:1105938  pid:1105940  name:bin/sh
+destroy process  pid:1105942
+create process  ppid:1105940  pid:1110038
+create process name  ppid:1105940  pid:1110038  name:bin/sh
+create process  ppid:1110038  pid:1110039
+create process name  ppid:1105940  pid:1110038  name:system/bin/sftp-server
+destroy process  pid:1110039
+destroy process  pid:1110038
+destroy process  pid:1105940
+destroy process  pid:1105938
+destroy process  pid:1093634
+create process  ppid:319503  pid:1130498
+create process name  ppid:319503  pid:1130498  name:system/bin/sshd
+create process  ppid:1130498  pid:1130514
+create process name  ppid:319503  pid:1130498  name:system/bin/sshd-session
+destroy process  pid:1130514
+create process  ppid:1130498  pid:1134610
+create process name  ppid:1130498  pid:1134610  name:system/bin/sshd-session
+create process  ppid:1134610  pid:1134612
+create process name  ppid:1130498  pid:1134610  name:system/bin/sshd-auth
+destroy process  pid:1134612
+destroy process  pid:1134610
+create process  ppid:1130498  pid:1142802
+create process name  ppid:1130498  pid:1142802  name:system/bin/sshd-session
+create process  ppid:1142802  pid:1142804
+create process name  ppid:1142802  pid:1142804  name:system/bin/sshd-session
+create process  ppid:1142804  pid:1142806
+create process name  ppid:1142802  pid:1142804  name:bin/sh
+destroy process  pid:1142806
+create process  ppid:1142804  pid:1146902
+create process name  ppid:1142804  pid:1146902  name:bin/sh
+create process  ppid:1146902  pid:1146903
+create process name  ppid:1142804  pid:1146902  name:system/bin/sftp-server
+destroy process  pid:1146903
+destroy process  pid:1146902
+destroy process  pid:1142804
+destroy process  pid:1142802
+destroy process  pid:1130498
+create process  ppid:319503  pid:1167362
+create process name  ppid:319503  pid:1167362  name:system/bin/sshd
+create process  ppid:1167362  pid:1167378
+create process name  ppid:319503  pid:1167362  name:system/bin/sshd-session
+destroy process  pid:1167378
+create process  ppid:1167362  pid:1171474
+create process name  ppid:1167362  pid:1171474  name:system/bin/sshd-session
+create process  ppid:1171474  pid:1171476
+create process name  ppid:1167362  pid:1171474  name:system/bin/sshd-auth
+destroy process  pid:1171476
+destroy process  pid:1171474
+create process  ppid:1167362  pid:1179666
+create process name  ppid:1167362  pid:1179666  name:system/bin/sshd-session
+create process  ppid:1179666  pid:1179668
+create process name  ppid:1179666  pid:1179668  name:system/bin/sshd-session
+create process  ppid:1179668  pid:1179670
+create process name  ppid:1179666  pid:1179668  name:bin/sh
+destroy process  pid:1179670
+create process  ppid:1179668  pid:1183766
+create process name  ppid:1179668  pid:1183766  name:bin/sh
+create process  ppid:1183766  pid:1183767
+create process name  ppid:1179668  pid:1183766  name:system/bin/sftp-server
+destroy process  pid:1183767
+destroy process  pid:1183766
+destroy process  pid:1179668
+destroy process  pid:1179666
+destroy process  pid:1167362
+create process  ppid:319503  pid:1204226
+create process name  ppid:319503  pid:1204226  name:system/bin/sshd
+create process  ppid:1204226  pid:1204242
+create process name  ppid:319503  pid:1204226  name:system/bin/sshd-session
+destroy process  pid:1204242
+create process  ppid:1204226  pid:1208338
+create process name  ppid:1204226  pid:1208338  name:system/bin/sshd-session
+create process  ppid:1208338  pid:1208340
+create process name  ppid:1204226  pid:1208338  name:system/bin/sshd-auth
+destroy process  pid:1208340
+destroy process  pid:1208338
+create process  ppid:1204226  pid:1216530
+create process name  ppid:1204226  pid:1216530  name:system/bin/sshd-session
+create process  ppid:1216530  pid:1216532
+create process name  ppid:1216530  pid:1216532  name:system/bin/sshd-session
+create process  ppid:1216532  pid:1216534
+create process name  ppid:1216530  pid:1216532  name:bin/sh
+destroy process  pid:1216534
+create process  ppid:1216532  pid:1220630
+create process name  ppid:1216532  pid:1220630  name:bin/sh
+create process  ppid:1220630  pid:1220631
+create process name  ppid:1216532  pid:1220630  name:system/bin/sftp-server
+destroy process  pid:1220631
+destroy process  pid:1220630
+destroy process  pid:1216532
+destroy process  pid:1216530
+destroy process  pid:1204226
+create process  ppid:319503  pid:1241090
+create process name  ppid:319503  pid:1241090  name:system/bin/sshd
+create process  ppid:1241090  pid:1241106
+create process name  ppid:319503  pid:1241090  name:system/bin/sshd-session
+destroy process  pid:1241106
+create process  ppid:1241090  pid:1245202
+create process name  ppid:1241090  pid:1245202  name:system/bin/sshd-session
+create process  ppid:1245202  pid:1245204
+create process name  ppid:1241090  pid:1245202  name:system/bin/sshd-auth
+destroy process  pid:1245204
+destroy process  pid:1245202
+create process  ppid:1241090  pid:1253394
+create process name  ppid:1241090  pid:1253394  name:system/bin/sshd-session
+create process  ppid:1253394  pid:1253396
+create process name  ppid:1253394  pid:1253396  name:system/bin/sshd-session
+create process  ppid:1253396  pid:1253398
+create process name  ppid:1253394  pid:1253396  name:bin/sh
+destroy process  pid:1253398
+create process  ppid:1253396  pid:1257494
+create process name  ppid:1253396  pid:1257494  name:bin/sh
+create process  ppid:1257494  pid:1257495
+create process name  ppid:1253396  pid:1257494  name:system/bin/sftp-server
+destroy process  pid:1257495
+destroy process  pid:1257494
+destroy process  pid:1253396
+destroy process  pid:1253394
+destroy process  pid:1241090
+create process  ppid:319503  pid:1277954
+create process name  ppid:319503  pid:1277954  name:system/bin/sshd
+create process  ppid:1277954  pid:1277970
+create process name  ppid:319503  pid:1277954  name:system/bin/sshd-session
+destroy process  pid:1277970
+create process  ppid:1277954  pid:1282066
+create process name  ppid:1277954  pid:1282066  name:system/bin/sshd-session
+create process  ppid:1282066  pid:1282068
+create process name  ppid:1277954  pid:1282066  name:system/bin/sshd-auth
+destroy process  pid:1282068
+destroy process  pid:1282066
+create process  ppid:1277954  pid:1290258
+create process name  ppid:1277954  pid:1290258  name:system/bin/sshd-session
+create process  ppid:1290258  pid:1290260
+create process name  ppid:1290258  pid:1290260  name:system/bin/sshd-session
+create process  ppid:1290260  pid:1290262
+create process name  ppid:1290258  pid:1290260  name:bin/sh
+destroy process  pid:1290262
+create process  ppid:1290260  pid:1294358
+create process name  ppid:1290260  pid:1294358  name:bin/sh
+create process  ppid:1294358  pid:1294359
+create process name  ppid:1290260  pid:1294358  name:system/bin/sftp-server
+destroy process  pid:1294359
+destroy process  pid:1294358
+destroy process  pid:1290260
+destroy process  pid:1290258
+destroy process  pid:1277954
+create process  ppid:319503  pid:1314818
+create process name  ppid:319503  pid:1314818  name:system/bin/sshd
+create process  ppid:1314818  pid:1314834
+create process name  ppid:319503  pid:1314818  name:system/bin/sshd-session
+destroy process  pid:1314834
+create process  ppid:1314818  pid:1318930
+create process name  ppid:1314818  pid:1318930  name:system/bin/sshd-session
+create process  ppid:1318930  pid:1318932
+create process name  ppid:1314818  pid:1318930  name:system/bin/sshd-auth
+destroy process  pid:1318932
+destroy process  pid:1318930
+create process  ppid:1314818  pid:1327122
+create process name  ppid:1314818  pid:1327122  name:system/bin/sshd-session
+create process  ppid:1327122  pid:1327124
+create process name  ppid:1327122  pid:1327124  name:system/bin/sshd-session
+create process  ppid:1327124  pid:1327126
+create process name  ppid:1327122  pid:1327124  name:bin/sh
+destroy process  pid:1327126
+create process  ppid:1327124  pid:1331222
+create process name  ppid:1327124  pid:1331222  name:bin/sh
+create process  ppid:1331222  pid:1331223
+create process name  ppid:1327124  pid:1331222  name:system/bin/sftp-server
+destroy process  pid:1331223
+destroy process  pid:1331222
+destroy process  pid:1327124
+destroy process  pid:1327122
+destroy process  pid:1314818
+create process  ppid:319503  pid:1351682
+create process name  ppid:319503  pid:1351682  name:system/bin/sshd
+create process  ppid:1351682  pid:1351698
+create process name  ppid:319503  pid:1351682  name:system/bin/sshd-session
+destroy process  pid:1351698
+create process  ppid:1351682  pid:1355794
+create process name  ppid:1351682  pid:1355794  name:system/bin/sshd-session
+create process  ppid:1355794  pid:1355796
+create process name  ppid:1351682  pid:1355794  name:system/bin/sshd-auth
+destroy process  pid:1355796
+destroy process  pid:1355794
+create process  ppid:1351682  pid:1363986
+create process name  ppid:1351682  pid:1363986  name:system/bin/sshd-session
+create process  ppid:1363986  pid:1363988
+create process name  ppid:1363986  pid:1363988  name:system/bin/sshd-session
+create process  ppid:1363988  pid:1363990
+create process name  ppid:1363986  pid:1363988  name:bin/sh
+destroy process  pid:1363990
+create process  ppid:1363988  pid:1368086
+create process name  ppid:1363988  pid:1368086  name:bin/sh
+create process  ppid:1368086  pid:1368087
+create process name  ppid:1363988  pid:1368086  name:system/bin/sftp-server
+destroy process  pid:1368087
+destroy process  pid:1368086
+destroy process  pid:1363988
+destroy process  pid:1363986
+destroy process  pid:1351682
+create process  ppid:319503  pid:1388546
+create process name  ppid:319503  pid:1388546  name:system/bin/sshd
+create process  ppid:1388546  pid:1388562
+create process name  ppid:319503  pid:1388546  name:system/bin/sshd-session
+destroy process  pid:1388562
+create process  ppid:1388546  pid:1392658
+create process name  ppid:1388546  pid:1392658  name:system/bin/sshd-session
+create process  ppid:1392658  pid:1392660
+create process name  ppid:1388546  pid:1392658  name:system/bin/sshd-auth
+destroy process  pid:1392660
+destroy process  pid:1392658
+create process  ppid:1388546  pid:1400850
+create process name  ppid:1388546  pid:1400850  name:system/bin/sshd-session
+create process  ppid:1400850  pid:1400852
+create process name  ppid:1400850  pid:1400852  name:system/bin/sshd-session
+create process  ppid:1400852  pid:1400854
+create process name  ppid:1400850  pid:1400852  name:bin/sh
+destroy process  pid:1400854
+create process  ppid:1400852  pid:1404950
+create process name  ppid:1400852  pid:1404950  name:bin/sh
+create process  ppid:1404950  pid:1404951
+create process name  ppid:1400852  pid:1404950  name:system/bin/sftp-server
+destroy process  pid:1404951
+destroy process  pid:1404950
+destroy process  pid:1400852
+destroy process  pid:1400850
+destroy process  pid:1388546
+create process  ppid:319503  pid:1425410
+create process name  ppid:319503  pid:1425410  name:system/bin/sshd
+create process  ppid:1425410  pid:1425426
+create process name  ppid:319503  pid:1425410  name:system/bin/sshd-session
+destroy process  pid:1425426
+create process  ppid:1425410  pid:1429522
+create process name  ppid:1425410  pid:1429522  name:system/bin/sshd-session
+create process  ppid:1429522  pid:1429524
+create process name  ppid:1425410  pid:1429522  name:system/bin/sshd-auth
+destroy process  pid:1429524
+destroy process  pid:1429522
+create process  ppid:1425410  pid:1437714
+create process name  ppid:1425410  pid:1437714  name:system/bin/sshd-session
+create process  ppid:1437714  pid:1437716
+create process name  ppid:1437714  pid:1437716  name:system/bin/sshd-session
+create process  ppid:1437716  pid:1437718
+create process name  ppid:1437714  pid:1437716  name:bin/sh
+destroy process  pid:1437718
+create process  ppid:1437716  pid:1441814
+create process name  ppid:1437716  pid:1441814  name:bin/sh
+create process  ppid:1441814  pid:1441815
+create process name  ppid:1437716  pid:1441814  name:system/bin/sftp-server
+destroy process  pid:1441815
+destroy process  pid:1441814
+destroy process  pid:1437716
+destroy process  pid:1437714
+destroy process  pid:1425410
+create process  ppid:319503  pid:1462274
+create process name  ppid:319503  pid:1462274  name:system/bin/sshd
+create process  ppid:1462274  pid:1462290
+create process name  ppid:319503  pid:1462274  name:system/bin/sshd-session
+destroy process  pid:1462290
+create process  ppid:1462274  pid:1466386
+create process name  ppid:1462274  pid:1466386  name:system/bin/sshd-session
+create process  ppid:1466386  pid:1466388
+create process name  ppid:1462274  pid:1466386  name:system/bin/sshd-auth
+destroy process  pid:1466388
+destroy process  pid:1466386
+create process  ppid:1462274  pid:1474578
+create process name  ppid:1462274  pid:1474578  name:system/bin/sshd-session
+create process  ppid:1474578  pid:1474580
+create process name  ppid:1474578  pid:1474580  name:system/bin/sshd-session
+create process  ppid:1474580  pid:1474582
+create process name  ppid:1474578  pid:1474580  name:bin/sh
+destroy process  pid:1474582
+create process  ppid:1474580  pid:1478678
+create process name  ppid:1474580  pid:1478678  name:bin/sh
+create process  ppid:1478678  pid:1478679
+create process name  ppid:1474580  pid:1478678  name:proc/boot/chmod
+destroy process  pid:1478679
+destroy process  pid:1478678
+destroy process  pid:1474580
+destroy process  pid:1474578
+destroy process  pid:1462274
+create process  ppid:319503  pid:1499138
+create process name  ppid:319503  pid:1499138  name:system/bin/sshd
+create process  ppid:1499138  pid:1499154
+create process name  ppid:319503  pid:1499138  name:system/bin/sshd-session
+destroy process  pid:1499154
+create process  ppid:1499138  pid:1503250
+create process name  ppid:1499138  pid:1503250  name:system/bin/sshd-session
+create process  ppid:1503250  pid:1503252
+create process name  ppid:1499138  pid:1503250  name:system/bin/sshd-auth
+destroy process  pid:1503252
+destroy process  pid:1503250
+create process  ppid:1499138  pid:1511442
+create process name  ppid:1499138  pid:1511442  name:system/bin/sshd-session
+create process  ppid:1511442  pid:1511444
+create process name  ppid:1511442  pid:1511444  name:system/bin/sshd-session
+create process  ppid:1511444  pid:1511446
+create process name  ppid:1511442  pid:1511444  name:bin/sh
+destroy process  pid:1511446
+create process  ppid:1511444  pid:1515542
+create process name  ppid:1511444  pid:1515542  name:bin/sh
+create process  ppid:1515542  pid:1515543
+create process name  ppid:1511444  pid:1515542  name:system/bin/sftp-server
+destroy process  pid:1515543
+destroy process  pid:1515542
+destroy process  pid:1511444
+destroy process  pid:1511442
+destroy process  pid:1499138
+create process  ppid:319503  pid:1536002
+create process name  ppid:319503  pid:1536002  name:system/bin/sshd
+create process  ppid:1536002  pid:1536018
+create process name  ppid:319503  pid:1536002  name:system/bin/sshd-session
+destroy process  pid:1536018
+create process  ppid:1536002  pid:1540114
+create process name  ppid:1536002  pid:1540114  name:system/bin/sshd-session
+create process  ppid:1540114  pid:1540116
+create process name  ppid:1536002  pid:1540114  name:system/bin/sshd-auth
+destroy process  pid:1540116
+destroy process  pid:1540114
+create process  ppid:1536002  pid:1548306
+create process name  ppid:1536002  pid:1548306  name:system/bin/sshd-session
+create process  ppid:1548306  pid:1548308
+create process name  ppid:1548306  pid:1548308  name:system/bin/sshd-session
+create process  ppid:1548308  pid:1548310
+create process name  ppid:1548306  pid:1548308  name:bin/sh
+destroy process  pid:1548310
+create process  ppid:1548308  pid:1552406
+create process name  ppid:1548308  pid:1552406  name:bin/sh
+create process  ppid:1552406  pid:1552407
+create process name  ppid:1548308  pid:1552406  name:system/bin/sftp-server
+destroy process  pid:1552407
+destroy process  pid:1552406
+destroy process  pid:1548308
+destroy process  pid:1548306
+destroy process  pid:1536002
+create process  ppid:319503  pid:1572866
+create process name  ppid:319503  pid:1572866  name:system/bin/sshd
+create process  ppid:1572866  pid:1572882
+create process name  ppid:319503  pid:1572866  name:system/bin/sshd-session
+destroy process  pid:1572882
+create process  ppid:1572866  pid:1576978
+create process name  ppid:1572866  pid:1576978  name:system/bin/sshd-session
+create process  ppid:1576978  pid:1576980
+create process name  ppid:1572866  pid:1576978  name:system/bin/sshd-auth
+destroy process  pid:1576980
+destroy process  pid:1576978
+create process  ppid:1572866  pid:1585170
+create process name  ppid:1572866  pid:1585170  name:system/bin/sshd-session
+create process  ppid:1585170  pid:1585172
+create process name  ppid:1585170  pid:1585172  name:system/bin/sshd-session
+create process  ppid:1585172  pid:1585174
+create process name  ppid:1585170  pid:1585172  name:bin/sh
+destroy process  pid:1585174
+create process  ppid:1585172  pid:1589270
+create process name  ppid:1585172  pid:1589270  name:bin/sh
+create process  ppid:1589270  pid:1589271
+create process name  ppid:1585172  pid:1589270  name:system/bin/openssl
+destroy process  pid:1589271
+destroy process  pid:1589270
+create process  ppid:1585172  pid:1597462
+create process name  ppid:1585172  pid:1597462  name:bin/sh
+create process  ppid:1597462  pid:1597463
+create process name  ppid:1585172  pid:1597462  name:system/bin/openssl
+destroy process  pid:1597463
+destroy process  pid:1597462
+create process  ppid:1585172  pid:1605654
+create process name  ppid:1585172  pid:1605654  name:bin/sh
+create process  ppid:1605654  pid:1605655
+create process name  ppid:1585172  pid:1605654  name:system/bin/openssl
+destroy process  pid:1605655
+destroy process  pid:1605654
+create process  ppid:1585172  pid:1613846
+create process name  ppid:1585172  pid:1613846  name:bin/sh
+create process  ppid:1613846  pid:1613847
+create process name  ppid:1585172  pid:1613846  name:system/bin/openssl
+destroy process  pid:1613847
+destroy process  pid:1613846
+create process  ppid:1585172  pid:1622038
+create process name  ppid:1585172  pid:1622038  name:bin/sh
+create process  ppid:1622038  pid:1622039
+create process name  ppid:1585172  pid:1622038  name:system/bin/openssl
+destroy process  pid:1622039
+destroy process  pid:1622038
+create process  ppid:1585172  pid:1630230
+create process name  ppid:1585172  pid:1630230  name:bin/sh
+create process  ppid:1630230  pid:1630231
+create process name  ppid:1585172  pid:1630230  name:system/bin/openssl
+destroy process  pid:1630231
+destroy process  pid:1630230
+create process  ppid:1585172  pid:1638422
+create process name  ppid:1585172  pid:1638422  name:bin/sh
+create process  ppid:1638422  pid:1638423
+create process name  ppid:1585172  pid:1638422  name:system/bin/openssl
+destroy process  pid:1638423
+destroy process  pid:1638422
+create process  ppid:1585172  pid:1646614
+create process name  ppid:1585172  pid:1646614  name:bin/sh
+create process  ppid:1646614  pid:1646615
+create process name  ppid:1585172  pid:1646614  name:system/bin/openssl
+destroy process  pid:1646615
+destroy process  pid:1646614
+create process  ppid:1585172  pid:1654806
+create process name  ppid:1585172  pid:1654806  name:bin/sh
+create process  ppid:1654806  pid:1654807
+create process name  ppid:1585172  pid:1654806  name:system/bin/openssl
+destroy process  pid:1654807
+destroy process  pid:1654806
+create process  ppid:1585172  pid:1662998
+create process name  ppid:1585172  pid:1662998  name:bin/sh
+create process  ppid:1662998  pid:1662999
+create process name  ppid:1585172  pid:1662998  name:system/bin/openssl
+destroy process  pid:1662999
+destroy process  pid:1662998
+create process  ppid:1585172  pid:1671190
+create process name  ppid:1585172  pid:1671190  name:bin/sh
+create process  ppid:1671190  pid:1671191
+create process name  ppid:1585172  pid:1671190  name:system/bin/openssl
+destroy process  pid:1671191
+destroy process  pid:1671190
+destroy process  pid:1585172
+destroy process  pid:1585170
+destroy process  pid:1572866
+create process  ppid:319503  pid:1691650
+create process name  ppid:319503  pid:1691650  name:system/bin/sshd
+create process  ppid:1691650  pid:1691666
+create process name  ppid:319503  pid:1691650  name:system/bin/sshd-session
+destroy process  pid:1691666
+create process  ppid:1691650  pid:1695762
+create process name  ppid:1691650  pid:1695762  name:system/bin/sshd-session
+create process  ppid:1695762  pid:1695764
+create process name  ppid:1691650  pid:1695762  name:system/bin/sshd-auth
+destroy process  pid:1695764
+destroy process  pid:1695762
+create process  ppid:1691650  pid:1703954
+create process name  ppid:1691650  pid:1703954  name:system/bin/sshd-session
+create process  ppid:1703954  pid:1703956
+create process name  ppid:1703954  pid:1703956  name:system/bin/sshd-session
+create process  ppid:1703956  pid:1703958
+create process name  ppid:1703954  pid:1703956  name:bin/sh
+destroy process  pid:1703958
+create process  ppid:1703956  pid:1708054
+create process name  ppid:1703956  pid:1708054  name:bin/sh
+create process  ppid:1708054  pid:1708055
+create process name  ppid:1703956  pid:1708054  name:system/bin/sftp-server
+destroy process  pid:1708055
+destroy process  pid:1708054
+destroy process  pid:1703956
+destroy process  pid:1703954
+destroy process  pid:1691650
+create process  ppid:319503  pid:1728514
+create process name  ppid:319503  pid:1728514  name:system/bin/sshd
+create process  ppid:1728514  pid:1728530
+create process name  ppid:319503  pid:1728514  name:system/bin/sshd-session
+destroy process  pid:1728530
+create process  ppid:1728514  pid:1732626
+create process name  ppid:1728514  pid:1732626  name:system/bin/sshd-session
+create process  ppid:1732626  pid:1732628
+create process name  ppid:1728514  pid:1732626  name:system/bin/sshd-auth
+destroy process  pid:1732628
+destroy process  pid:1732626
+create process  ppid:1728514  pid:1740818
+create process name  ppid:1728514  pid:1740818  name:system/bin/sshd-session
+create process  ppid:1740818  pid:1740820
+create process name  ppid:1740818  pid:1740820  name:system/bin/sshd-session
+create process  ppid:1740820  pid:1740822
+create process name  ppid:1740818  pid:1740820  name:bin/sh
+destroy process  pid:1740822
+create process  ppid:1740820  pid:1744918
+create process name  ppid:1740820  pid:1744918  name:bin/sh
+create process  ppid:1744918  pid:1744919
+create process name  ppid:1740820  pid:1744918  name:system/bin/slay
+destroy process  pid:1744919
+destroy process  pid:1744918
+create process  ppid:1740820  pid:1753110
+create process name  ppid:1740820  pid:1753110  name:bin/sh
+create process  ppid:1753110  pid:1753111
+create process name  ppid:1740820  pid:1753110  name:system/bin/slay
+destroy process  pid:1753111
+destroy process  pid:1753110
+create process  ppid:1740820  pid:1761302
+create process name  ppid:1740820  pid:1761302  name:bin/sh
+create process  ppid:1761302  pid:1761303
+create process name  ppid:1740820  pid:1761302  name:system/bin/slay
+destroy process  pid:1761303
+destroy process  pid:1761302
+create process  ppid:1740820  pid:1769494
+create process name  ppid:1740820  pid:1769494  name:bin/sh
+create process  ppid:1769494  pid:1769495
+create process name  ppid:1740820  pid:1769494  name:system/bin/slay
+destroy process  pid:1769495
+destroy process  pid:1769494
+create process  ppid:1740820  pid:1777686
+create process name  ppid:1740820  pid:1777686  name:bin/sh
+create process  ppid:1777686  pid:1777687
+create process name  ppid:1740820  pid:1777686  name:system/bin/slay
+destroy process  pid:1777687
+destroy process  pid:1777686
+create process  ppid:1740820  pid:1785878
+create process name  ppid:1740820  pid:1785878  name:bin/sh
+create process  ppid:1785878  pid:1785879
+create process name  ppid:1740820  pid:1785878  name:system/bin/slay
+destroy process  pid:1785879
+destroy process  pid:1785878
+create process  ppid:1740820  pid:1794070
+create process name  ppid:1740820  pid:1794070  name:bin/sh
+create process  ppid:1794070  pid:1794071
+create process name  ppid:1740820  pid:1794070  name:system/bin/slay
+destroy process  pid:1794071
+destroy process  pid:1794070
+create process  ppid:1740820  pid:1802262
+create process name  ppid:1740820  pid:1802262  name:bin/sh
+create process  ppid:1802262  pid:1802263
+create process name  ppid:1740820  pid:1802262  name:system/bin/slay
+destroy process  pid:1802263
+destroy process  pid:1802262
+create process  ppid:1740820  pid:1810454
+create process name  ppid:1740820  pid:1810454  name:bin/sh
+create process  ppid:1810454  pid:1810455
+create process name  ppid:1740820  pid:1810454  name:system/bin/slay
+destroy process  pid:1810455
+destroy process  pid:1810454
+create process  ppid:1740820  pid:1818646
+create process name  ppid:1740820  pid:1818646  name:bin/sh
+create process  ppid:1818646  pid:1818647
+create process name  ppid:1740820  pid:1818646  name:system/bin/slay
+destroy process  pid:1818647
+destroy process  pid:1818646
+create process  ppid:1740820  pid:1826838
+create process name  ppid:1740820  pid:1826838  name:bin/sh
+create process  ppid:1826838  pid:1826839
+create process name  ppid:1740820  pid:1826838  name:system/bin/slay
+destroy process  pid:1826839
+destroy process  pid:1826838
+create process  ppid:1740820  pid:1835030
+create process name  ppid:1740820  pid:1835030  name:bin/sh
+create process  ppid:1835030  pid:1835031
+create process name  ppid:1740820  pid:1835030  name:proc/boot/rm
+destroy process  pid:1835031
+destroy process  pid:1835030
+create process  ppid:1740820  pid:1843222
+create process name  ppid:1740820  pid:1843222  name:bin/sh
+create process  ppid:1843222  pid:1843223
+create process name  ppid:1740820  pid:1843222  name:proc/boot/rm
+destroy process  pid:1843223
+destroy process  pid:1843222
+create process  ppid:1740820  pid:1851414
+create process name  ppid:1740820  pid:1851414  name:bin/sh
+create process  ppid:1851414  pid:1851415
+create process name  ppid:1740820  pid:1851414  name:proc/boot/rm
+destroy process  pid:1851415
+destroy process  pid:1851414
+destroy process  pid:1740820
+destroy process  pid:1740818
+destroy process  pid:1728514
+create process  ppid:319503  pid:1871874
+create process name  ppid:319503  pid:1871874  name:system/bin/sshd
+create process  ppid:1871874  pid:1871890
+create process name  ppid:319503  pid:1871874  name:system/bin/sshd-session
+destroy process  pid:1871890
+create process  ppid:1871874  pid:1875986
+create process name  ppid:1871874  pid:1875986  name:system/bin/sshd-session
+create process  ppid:1875986  pid:1875988
+create process name  ppid:1871874  pid:1875986  name:system/bin/sshd-auth
+destroy process  pid:1875988
+destroy process  pid:1875986
+create process  ppid:1871874  pid:1884178
+create process name  ppid:1871874  pid:1884178  name:system/bin/sshd-session
+create process  ppid:1884178  pid:1884180
+create process name  ppid:1884178  pid:1884180  name:system/bin/sshd-session
+create process  ppid:1884180  pid:1884182
+create process name  ppid:1884178  pid:1884180  name:bin/sh
+destroy process  pid:1884182
+create process  ppid:1884180  pid:1888278
+create process name  ppid:1884178  pid:1884180  name:proc/boot/on
+destroy process  pid:1888278
+create process  ppid:1884180  pid:1892374
+create process name  ppid:1884178  pid:1884180  name:data/lastsignal/bin/lsrun
+destroy process  pid:1892374
+create process  ppid:1884180  pid:1896470
+create process name  ppid:1884180  pid:1896470  name:proc/boot/on
+create process  ppid:1896470  pid:1896471
+create process name  ppid:1884180  pid:1896470  name:data/lastsignal/bin/odo
+destroy process  pid:1896471
+create process  ppid:1884180  pid:1900567
+create process name  ppid:1884180  pid:1900567  name:proc/boot/on
+create process  ppid:1900567  pid:1900568
+create process name  ppid:1884180  pid:1900567  name:data/lastsignal/bin/plant
+destroy process  pid:1900568
+create process  ppid:1884180  pid:1904664
+create process name  ppid:1884180  pid:1904664  name:proc/boot/on
+create process  ppid:1904664  pid:1904665
+create process name  ppid:1884180  pid:1904664  name:data/lastsignal/bin/brake
+destroy process  pid:1904665
+create process  ppid:1884180  pid:1908761
+create process name  ppid:1884180  pid:1908761  name:proc/boot/on
+create process  ppid:1908761  pid:1908762
+create process name  ppid:1884180  pid:1908761  name:data/lastsignal/bin/vitalwd
+destroy process  pid:1908762
+create process  ppid:1884180  pid:1912858
+create process name  ppid:1884180  pid:1912858  name:proc/boot/on
+create process  ppid:1912858  pid:1912859
+create process name  ppid:1884180  pid:1912858  name:data/lastsignal/bin/enforcer
+destroy process  pid:1912859
+create process  ppid:1884180  pid:1916955
+create process name  ppid:1884180  pid:1916955  name:proc/boot/on
+create process  ppid:1884180  pid:1916956
+create process name  ppid:1884180  pid:1916956  name:proc/boot/on
+create process  ppid:1916955  pid:1916957
+create process  ppid:1916956  pid:1916958
+create process name  ppid:1884180  pid:1916955  name:data/lastsignal/bin/exporter
+destroy process  pid:1916957
+create process name  ppid:1884180  pid:1916956  name:data/lastsignal/bin/dmi
+destroy process  pid:1916958
+create process  ppid:1884180  pid:1925149
+create process name  ppid:1884180  pid:1925149  name:proc/boot/on
+create process  ppid:1925149  pid:1925150
+create process name  ppid:1884180  pid:1925149  name:data/lastsignal/bin/das
+destroy process  pid:1925150
+create process  ppid:319503  pid:1929246
+create process name  ppid:319503  pid:1929246  name:system/bin/sshd
+create process  ppid:1929246  pid:1929247
+create process name  ppid:319503  pid:1929246  name:system/bin/sshd-session
+destroy process  pid:1929247
+create process  ppid:1929246  pid:1933343
+create process name  ppid:1929246  pid:1933343  name:system/bin/sshd-session
+create process  ppid:1933343  pid:1933344
+create process name  ppid:1929246  pid:1933343  name:system/bin/sshd-auth
+destroy process  pid:1933344
+destroy process  pid:1933343
+create process  ppid:1929246  pid:1941535
+create process name  ppid:1929246  pid:1941535  name:system/bin/sshd-session
+create process  ppid:1941535  pid:1941536
+create process name  ppid:1941535  pid:1941536  name:system/bin/sshd-session
+create process  ppid:1941536  pid:1941537
+create process name  ppid:1941535  pid:1941536  name:bin/sh
+destroy process  pid:1941537
+create process  ppid:1941536  pid:1945633
+create process name  ppid:1941536  pid:1945633  name:bin/sh
+create process  ppid:1945633  pid:1945634
+create process name  ppid:1941536  pid:1945633  name:system/bin/slay
+destroy process  pid:1945634
+destroy process  pid:1945633
+destroy process  pid:1941536
+destroy process  pid:1916956
+destroy process  pid:1941535
+destroy process  pid:1929246
+create process  ppid:1884180  pid:1970204
+create process name  ppid:1884180  pid:1970204  name:proc/boot/on
+create process  ppid:1970204  pid:1970206
+create process name  ppid:1884180  pid:1970204  name:data/lastsignal/bin/dmi
+destroy process  pid:1970206
+create process  ppid:319503  pid:1974302
+create process name  ppid:319503  pid:1974302  name:system/bin/sshd
+create process  ppid:1974302  pid:1974303
+create process name  ppid:319503  pid:1974302  name:system/bin/sshd-session
+destroy process  pid:1974303
+create process  ppid:1974302  pid:1978399
+create process name  ppid:1974302  pid:1978399  name:system/bin/sshd-session
+create process  ppid:1978399  pid:1978400
+create process name  ppid:1974302  pid:1978399  name:system/bin/sshd-auth
+destroy process  pid:1978400
+destroy process  pid:1978399
+create process  ppid:1974302  pid:1986591
+create process name  ppid:1974302  pid:1986591  name:system/bin/sshd-session
+create process  ppid:1986591  pid:1986592
+create process name  ppid:1986591  pid:1986592  name:system/bin/sshd-session
+create process  ppid:1986592  pid:1986593
+create process name  ppid:1986591  pid:1986592  name:bin/sh
+destroy process  pid:1986593
+create process  ppid:1986592  pid:1990689
+create process name  ppid:1986591  pid:1986592  name:proc/boot/on
+destroy process  pid:1990689
+create process  ppid:1986592  pid:1994785
+create process name  ppid:1986591  pid:1986592  name:data/lastsignal/bin/das
+destroy process  pid:1994785
+error: data/lastsignal/bin/das (pid:1986592) type das_t lacks ability CHANNEL_CONNECT(6) (brake_t) as root
+error: data/lastsignal/bin/das (pid:1986592) type das_t lacks ability CHANNEL_CONNECT(5) (enforcer_t) as root
+create process  ppid:319503  pid:1998881
+create process name  ppid:319503  pid:1998881  name:system/bin/sshd
+create process  ppid:1998881  pid:1998882
+create process name  ppid:319503  pid:1998881  name:system/bin/sshd-session
+destroy process  pid:1998882
+create process  ppid:1998881  pid:2002978
+create process name  ppid:1998881  pid:2002978  name:system/bin/sshd-session
+create process  ppid:2002978  pid:2002979
+create process name  ppid:1998881  pid:2002978  name:system/bin/sshd-auth
+destroy process  pid:2002979
+destroy process  pid:2002978
+create process  ppid:1998881  pid:2011170
+create process name  ppid:1998881  pid:2011170  name:system/bin/sshd-session
+create process  ppid:2011170  pid:2011171
+create process name  ppid:2011170  pid:2011171  name:system/bin/sshd-session
+create process  ppid:2011171  pid:2011172
+create process name  ppid:2011170  pid:2011171  name:bin/sh
+destroy process  pid:2011172
+create process  ppid:2011171  pid:2015268
+create process name  ppid:2011170  pid:2011171  name:proc/boot/on
+destroy process  pid:2015268
+create process  ppid:2011171  pid:2019364
+create process name  ppid:2011170  pid:2011171  name:data/lastsignal/bin/stress
+destroy process  pid:2019364
+destroy process  pid:2011171
+destroy process  pid:2011170
+destroy process  pid:1998881
+create process  ppid:319503  pid:2035745
+create process name  ppid:319503  pid:2035745  name:system/bin/sshd
+create process  ppid:2035745  pid:2035746
+create process name  ppid:319503  pid:2035745  name:system/bin/sshd-session
+destroy process  pid:2035746
+create process  ppid:2035745  pid:2039842
+create process name  ppid:2035745  pid:2039842  name:system/bin/sshd-session
+create process  ppid:2039842  pid:2039843
+create process name  ppid:2035745  pid:2039842  name:system/bin/sshd-auth
+destroy process  pid:2039843
+destroy process  pid:2039842
+create process  ppid:2035745  pid:2048034
+create process name  ppid:2035745  pid:2048034  name:system/bin/sshd-session
+create process  ppid:2048034  pid:2048035
+create process name  ppid:2048034  pid:2048035  name:system/bin/sshd-session
+create process  ppid:2048035  pid:2048036
+create process name  ppid:2048034  pid:2048035  name:bin/sh
+destroy process  pid:2048036
+create process  ppid:2048035  pid:2052132
+create process name  ppid:2048035  pid:2052132  name:bin/sh
+create process  ppid:2052132  pid:2052133
+create process name  ppid:2048035  pid:2052132  name:system/bin/slay
+destroy process  pid:2052133
+destroy process  pid:1900567
+destroy process  pid:1908761
+destroy process  pid:1896470
+destroy process  pid:1904664
+destroy process  pid:1912858
+destroy process  pid:1970204
+destroy process  pid:1884180
+destroy process  pid:1925149
+destroy process  pid:2052132
+create process  ppid:2048035  pid:2093076
+create process name  ppid:2048035  pid:2093076  name:bin/sh
+create process  ppid:2093076  pid:2093078
+destroy process  pid:1884178
+create process name  ppid:2048035  pid:2093076  name:proc/boot/sleep
+destroy process  pid:2093078
+destroy process  pid:1871874
+destroy process  pid:1916955
+destroy process  pid:2093076
+create process  ppid:2048035  pid:2113538
+create process name  ppid:2048035  pid:2113538  name:bin/sh
+create process  ppid:2048035  pid:2113554
+create process  ppid:2113538  pid:2113556
+create process name  ppid:2048035  pid:2113554  name:bin/sh
+create process name  ppid:2048035  pid:2113538  name:proc/boot/pidin
+destroy process  pid:2113556
+create process  ppid:2113554  pid:2117652
+create process name  ppid:2048035  pid:2113554  name:system/bin/head
+destroy process  pid:2117652
+destroy process  pid:2113554
+destroy process  pid:2113538
+create process  ppid:2048035  pid:2129922
+create process name  ppid:2048035  pid:2129922  name:bin/sh
+create process  ppid:2129922  pid:2129938
+create process name  ppid:2048035  pid:2129922  name:system/bin/cp
+destroy process  pid:2129938
+destroy process  pid:2129922
+create process  ppid:2048035  pid:2138114
+create process name  ppid:2048035  pid:2138114  name:bin/sh
+create process  ppid:2138114  pid:2138130
+create process name  ppid:2048035  pid:2138114  name:proc/boot/rm
+destroy process  pid:2138130
+destroy process  pid:2138114
+destroy process  pid:2048035
+destroy process  pid:2048034
+destroy process  pid:2035745
+create process  ppid:319503  pid:2158594
+create process name  ppid:319503  pid:2158594  name:system/bin/sshd
+create process  ppid:2158594  pid:2158610
+create process name  ppid:319503  pid:2158594  name:system/bin/sshd-session
+destroy process  pid:2158610
+create process  ppid:2158594  pid:2162706
+create process name  ppid:2158594  pid:2162706  name:system/bin/sshd-session
+create process  ppid:2162706  pid:2162708
+create process name  ppid:2158594  pid:2162706  name:system/bin/sshd-auth
+destroy process  pid:2162708
+destroy process  pid:2162706
+create process  ppid:2158594  pid:2170898
+create process name  ppid:2158594  pid:2170898  name:system/bin/sshd-session
+create process  ppid:2170898  pid:2170900
+create process name  ppid:2170898  pid:2170900  name:system/bin/sshd-session
+create process  ppid:2170900  pid:2170902
+create process name  ppid:2170898  pid:2170900  name:bin/sh
+destroy process  pid:2170902
+create process  ppid:2170900  pid:2174998
+create process name  ppid:2170900  pid:2174998  name:bin/sh
+create process  ppid:2174998  pid:2174999
+create process name  ppid:2170900  pid:2174998  name:system/bin/sftp-server
+destroy process  pid:2174999
+destroy process  pid:2174998
+destroy process  pid:2170900
+destroy process  pid:2170898
+destroy process  pid:2158594
+destroy process  pid:1986591
+destroy process  pid:1974302
+create process  ppid:319503  pid:2203650
+create process name  ppid:319503  pid:2203650  name:system/bin/sshd
+create process  ppid:2203650  pid:2203666
+create process name  ppid:319503  pid:2203650  name:system/bin/sshd-session
+destroy process  pid:2203666
+create process  ppid:2203650  pid:2207762
+create process name  ppid:2203650  pid:2207762  name:system/bin/sshd-session
+create process  ppid:2207762  pid:2207764
+create process name  ppid:2203650  pid:2207762  name:system/bin/sshd-auth
+destroy process  pid:2207764
+destroy process  pid:2207762
+create process  ppid:2203650  pid:2215954
+create process name  ppid:2203650  pid:2215954  name:system/bin/sshd-session
+create process  ppid:2215954  pid:2215956
+create process name  ppid:2215954  pid:2215956  name:system/bin/sshd-session
+create process  ppid:2215956  pid:2215958
+create process name  ppid:2215954  pid:2215956  name:bin/sh
+destroy process  pid:2215958
+create process  ppid:2215956  pid:2220054
+create process name  ppid:2215956  pid:2220054  name:bin/sh
+create process  ppid:2220054  pid:2220055
+create process name  ppid:2215956  pid:2220054  name:system/bin/slay
+destroy process  pid:2220055
+destroy process  pid:2220054
+create process  ppid:2215956  pid:2228246
+create process name  ppid:2215956  pid:2228246  name:bin/sh
+create process  ppid:2228246  pid:2228247
+create process name  ppid:2215956  pid:2228246  name:system/bin/slay
+destroy process  pid:2228247
+destroy process  pid:2228246
+create process  ppid:2215956  pid:2236438
+create process name  ppid:2215956  pid:2236438  name:bin/sh
+create process  ppid:2236438  pid:2236439
+create process name  ppid:2215956  pid:2236438  name:system/bin/slay
+destroy process  pid:2236439
+destroy process  pid:1986592
+destroy process  pid:2236438
+create process  ppid:2215956  pid:2248726
+create process name  ppid:2215956  pid:2248726  name:bin/sh
+create process  ppid:2248726  pid:2248727
+create process name  ppid:2215956  pid:2248726  name:system/bin/slay
+destroy process  pid:2248727
+destroy process  pid:2248726
+create process  ppid:2215956  pid:2256918
+create process name  ppid:2215956  pid:2256918  name:bin/sh
+create process  ppid:2256918  pid:2256919
+create process name  ppid:2215956  pid:2256918  name:system/bin/slay
+destroy process  pid:2256919
+destroy process  pid:2256918
+create process  ppid:2215956  pid:2265110
+create process name  ppid:2215956  pid:2265110  name:bin/sh
+create process  ppid:2265110  pid:2265111
+create process name  ppid:2215956  pid:2265110  name:system/bin/slay
+destroy process  pid:2265111
+destroy process  pid:2265110
+create process  ppid:2215956  pid:2273302
+create process name  ppid:2215956  pid:2273302  name:bin/sh
+create process  ppid:2273302  pid:2273303
+create process name  ppid:2215956  pid:2273302  name:system/bin/slay
+destroy process  pid:2273303
+destroy process  pid:2273302
+create process  ppid:2215956  pid:2281494
+create process name  ppid:2215956  pid:2281494  name:bin/sh
+create process  ppid:2281494  pid:2281495
+create process name  ppid:2215956  pid:2281494  name:system/bin/slay
+destroy process  pid:2281495
+destroy process  pid:2281494
+create process  ppid:2215956  pid:2289686
+create process name  ppid:2215956  pid:2289686  name:bin/sh
+create process  ppid:2289686  pid:2289687
+create process name  ppid:2215956  pid:2289686  name:system/bin/slay
+destroy process  pid:2289687
+destroy process  pid:2289686
+create process  ppid:2215956  pid:2297878
+create process name  ppid:2215956  pid:2297878  name:bin/sh
+create process  ppid:2297878  pid:2297879
+create process name  ppid:2215956  pid:2297878  name:system/bin/slay
+destroy process  pid:2297879
+destroy process  pid:2297878
+create process  ppid:2215956  pid:2306070
+create process name  ppid:2215956  pid:2306070  name:bin/sh
+create process  ppid:2306070  pid:2306071
+create process name  ppid:2215956  pid:2306070  name:system/bin/slay
+destroy process  pid:2306071
+destroy process  pid:2306070
+create process  ppid:2215956  pid:2314262
+create process name  ppid:2215956  pid:2314262  name:bin/sh
+create process  ppid:2314262  pid:2314263
+create process name  ppid:2215956  pid:2314262  name:proc/boot/rm
+destroy process  pid:2314263
+destroy process  pid:2314262
+create process  ppid:2215956  pid:2322454
+create process name  ppid:2215956  pid:2322454  name:bin/sh
+create process  ppid:2322454  pid:2322455
+create process name  ppid:2215956  pid:2322454  name:proc/boot/rm
+destroy process  pid:2322455
+destroy process  pid:2322454
+create process  ppid:2215956  pid:2330646
+create process name  ppid:2215956  pid:2330646  name:bin/sh
+create process  ppid:2330646  pid:2330647
+create process name  ppid:2215956  pid:2330646  name:proc/boot/rm
+destroy process  pid:2330647
+destroy process  pid:2330646
+destroy process  pid:2215956
+destroy process  pid:2215954
+destroy process  pid:2203650

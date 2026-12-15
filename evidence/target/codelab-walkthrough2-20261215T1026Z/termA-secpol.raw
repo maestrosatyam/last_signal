@@ -1,0 +1,38 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+# cd /data/cl
+# on -T odo_t ./odo &
+[1] 843798
+# odo: serving /dev/odo (inherited priority)
+on -T rogue_t ./rogue
+rogue: open /dev/odo failed: Operation not permitted
+# on -T loop_t ./loop -n 20          # legitimate client: still works
+loop[iso]: cycles=20 missed=0 late_p50=0.58 ms late_p99=0.69 ms late_max=0.69 ms max_gap=50.6 ms
+loop[iso]: odo ticks=0 gaps=0
+# cat /dev/secpolgenerate/errors
+# This file represents errors that have been encountered.  These errors might be
+# expected.  Alternatively, some of these rules might need to be added to the
+# security policy.
+
+2026-12-15 10:33:47 dumper (pid:323597 uid:30 type:dumper_t) failed to access /dev/slog2/stderr
+2026-12-15 10:33:47 dumper (pid:323597 uid:30 type:dumper_t) failed to access /dev/slog2/stdout
+2026-12-15 10:34:12 rogue (pid:851991 type:rogue_t) failed to use ability channel_connect:odo_t as root
+
+# === Rules for type rogue_t ============
+allow rogue_t self:ability {
+    channel_connect:odo_t
+};
+
+# for p in odo wheel loop display hog rogue; do slay $p; done
+slay: Unable to find process 'wheel'
+slay: Unable to find process 'loop'
+slay: Unable to find process 'display'
+slay: Unable to find process 'hog'
+slay: Unable to find process 'rogue'
+[1] + Terminated           on -T odo_t ./odo 
+# rm -f /dev/shmem/cl_status /tmp/d.log /tmp/cl_display.log; echo rc=$?; pidin | grep -c -E "odo|wheel|loop|display|hog|rogue"
+rc=0
+0
+# Connection to 127.0.0.1 closed by remote host.
+Connection to 127.0.0.1 closed.

@@ -1,0 +1,4 @@
+cmd: /tmp/pulse_probe (built from tools/qnx/pulse_probe.c, qcc -Vgcc_ntox86_64)
+sha256: c2b4fc8065a38890bb4dd553c6e4d5d0b6d62b801da8090842d0bab4dd3a1ace
+QNX pulse round-trip PASS
+exit=0

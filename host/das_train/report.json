@@ -1,0 +1,54 @@
+{
+  "where": "host Linux (offline training; SIMULATED physics; DP-optimal labels)",
+  "episodes_train": 120,
+  "episodes_heldout": 30,
+  "seed": 7,
+  "samples_train": 360000,
+  "samples_heldout": 90000,
+  "label_counts_train": {
+    "power": 125545,
+    "coast": 197206,
+    "brake": 37249
+  },
+  "train_accuracy": 0.9814,
+  "heldout_accuracy": 0.9766,
+  "heldout_majority_baseline": 0.552,
+  "heldout_per_class": {
+    "power": {
+      "n": 30865,
+      "recall": 0.9936821642637291
+    },
+    "coast": {
+      "n": 49682,
+      "recall": 0.9794090415039652
+    },
+    "brake": {
+      "n": 9453,
+      "recall": 0.9062731408018618
+    }
+  },
+  "heldout_confusion_rows_true_cols_pred": [
+    [
+      30670,
+      182,
+      13
+    ],
+    [
+      487,
+      48659,
+      536
+    ],
+    [
+      10,
+      876,
+      8567
+    ]
+  ],
+  "lambda_kwh_per_s": 0.15,
+  "stop_margin_m": 30.0,
+  "dx_m": 10.0,
+  "epochs": 40,
+  "dp_seconds": 15.8,
+  "total_seconds": 50.3,
+  "model": "das-mlp-v1 6-24-24-3 relu/softmax"
+}

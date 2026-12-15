@@ -1,0 +1,3 @@
+{"line": 0, "label": "approach_start", "host_utc": "2026-12-15T08:21:09.739+00:00", "clock": "host", "approach": 1, "seed": 1}
+{"line": 0, "label": "plant_start_approx", "host_utc": "2026-12-15T08:21:10.043+00:00", "clock": "host", "approach": 1, "note": "lsrun launched; plant starts after its predecessors are ready"}
+{"line": 4809, "label": "approach_end", "host_utc": "2026-12-15T08:22:35.047+00:00", "clock": "host", "approach": 1}

@@ -1,0 +1,20 @@
+# LAST SIGNAL — SIMULATED TRACK / TEST BENCH, scenario "approach".
+# Format: target/common/track.h. Must match LSP_TRACK_DEFAULT in plant_model.c
+# (checked by target/plant/test_plant_model.c). Scripted aspect changes live in
+# LSP_SCENARIOS (plant_model.c); the plant sends them as LS_MSG_MA_UPDATE.
+ls_track 1
+name approach
+length_mm 6000000             # 6 km, buffer stop
+line_speed_mm_s 44444         # 160 km/h
+overlap_mm 50000              # SvL = EoA + 50 m
+start_mm 1800000               # train front at odometer 0 (= scenario start, 2.5 km before S3)
+signal 1 1500000 clear
+signal 2 3000000 clear
+signal 3 4300000 danger
+signal 4 5700000 danger
+speed 4800000 5300000 22222   # 80 km/h restriction
+gradient 0 1800000 0          # plant only (+ = uphill)
+gradient 1800000 3200000 4
+gradient 3200000 4600000 -6
+gradient 4600000 6000000 0
+end

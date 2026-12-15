@@ -1,0 +1,13 @@
+utc: 2026-12-15T06:22:36Z
+QNX_HOST=/home/shivam/qnx800/host/linux/x86_64
+QNX_TARGET=/home/shivam/qnx800/target/qnx
+cc: targets available in /home/shivam/qnx800/host/linux/x86_64/etc/qcc:
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntox86_64_gpp
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntoaarch64le_gpp
+	12.2.0,gcc_ntoaarch64le
+	12.2.0,gcc_ntox86_64_cxx
+
+/home/shivam/qnx800/host/linux/x86_64/usr/bin/qcc
+/home/shivam/qnx800/host/common/bin/mkqnximage

@@ -1,0 +1,11 @@
+# LAST SIGNAL — condition A: sequential baseline (seqloop owns /dev/odo, supervision,
+# DMI rendering and the synchronous real DAS in one loop). Same plant, brake,
+# vitalwd and exporter as condition B. seqloop gets the same slow-advisor
+# interference as B's das (ARTIFICIAL, labelled): +400 ms per inference from
+# 8 s after its first cycle. brake -u: see plan_isolated.txt.
+# name     type         prio pol restart ready                                   bin [args]
+brake      brake_t      52   f   no      /dev/brake                              @BIN@/brake -u
+vitalwd    vitalwd_t    54   f   no      /dev/name/local/lastsignal/vitalwd      @BIN@/vitalwd
+seqloop    enforcer_t   50   f   no      /dev/odo                                @BIN@/seqloop -t @TRACK@ --seed @SEED@ --das-slow-at-ms 8000 --das-delay-ms 400
+plant      plant_t      60   f   no      /dev/name/local/lastsignal/plant        @BIN@/plant --scenario @SCENARIO@ --track @TRACK@ --seed @SEED@
+exporter   exporter_t   22   r   no      -                                       @BIN@/exporter --source @SOURCE@

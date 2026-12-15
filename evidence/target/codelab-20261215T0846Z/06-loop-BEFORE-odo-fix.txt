@@ -1,0 +1,7 @@
+# First run of the loop step (10:14Z), before the odo.c fix. odo was still running from the
+# 'wheel -t 5' step; the second wheel run restarted its sequence at 0, and odo counted the
+# backwards jump as a uint32 wrap (2^32 - 2500 = 4294964796 "gaps").
+loop[iso]: cycles=200 missed=0 late_p50=0.94 ms late_p99=1.00 ms late_max=1.00 ms max_gap=51.0 ms
+loop[iso]: odo ticks=7500 gaps=4294964796
+display: cycle   157  late   0.92 ms  max   1.00 ms  ticks    6425  gaps 4294964796  missed 0
+# Fix (docs/codelab/src/odo.c): seq 0 marks a new wheel run and is not counted as a gap.

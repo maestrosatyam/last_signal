@@ -1,0 +1,34 @@
+LAST SIGNAL — QEMU x86_64 image notes (mkqnximage, QNX SDP 8.0). No SDK files are committed.
+Option names verified on the 8.0 mkqnximage page (utilities/m/mkqnximage.html) and
+security/mkqnximage_secpol.html; re-check with `mkqnximage --help` once installed.
+
+1. Build our binaries:   make -C target TARGET=qnx ARCH=x86_64      (-> target/build/x86_64/)
+2. Stage files (outside the repo, e.g. ~/qnxvm/x86_64/local/):
+     data_files.custom   <- target/image/data_files.custom (paths are relative to the repo root;
+                            run mkqnximage from the vm dir with REPO set, or copy files first)
+     post_start.custom   <- target/image/post_start.custom
+3. First boot, policy discovery (no enforcement, records what is used):
+     mkqnximage --type=qemu --arch=x86_64 --secpol=open --build --run=-h
+   run the demo once, then copy /dev/secpolgenerate/policy and /errors off the target
+   (or /data/var/secpol per the mkqnximage_secpol page) to evidence/target/<run>/.
+4. Merge: base-system rules from the generated policy + target/secpol/ls.policy
+   (replace generated rules for our types). Save outside the repo if it embeds
+   SDK-specific content; our fragment stays in target/secpol/.
+5. Enforcing boot:
+     mkqnximage --type=qemu --arch=x86_64 --secpol=secure --policy=<merged.policy> --build --run=-h
+   The policy is compiled to /proc/boot/secpol.bin (the location `on -T` reads by default).
+6. Verify: `secpolmonitor -ap` in one shell (errors only), then `das --misbehave` must log
+   EPERM for open /dev/brake and name_open lastsignal/enforcer.
+
+Start (post_start.custom runs lsrun at prio 30):
+     on -T launcher_t -p 30r /data/lastsignal/bin/lsrun --plan /data/lastsignal/plan_isolated.txt \
+        --source qnx-qemu --scenario approach --track /data/lastsignal/tracks/approach.txt
+Kill drill: `slay -s KILL dmi` -> lsrun logs kill + restart (restart delay 2000 ms, measured down_ms).
+Host side: python3 host/bench/relay.py --exporter <qemu ip>:9100 --out <run dir> --dmi <qemu ip>:8080
+           (BENCH SSE :8081), DMI at http://<qemu ip>:8080/.
+
+HAM variant (docs present in 8.0: utilities/h/ham.html, com.qnx.doc.ham hamapi/ham_attach.html,
+ham_condition.html, ham_action_restart.html): run `ham` at boot and start dmi/das through
+ham_attach(name, 0, -1, "/data/lastsignal/bin/dmi --web ...", 0) + ham_condition(CONDDEATH)
++ ham_action_restart(...). NOT implemented in code yet; lsrun's waitpid restart is the
+documented fallback and is what runs today. Report whichever ran.

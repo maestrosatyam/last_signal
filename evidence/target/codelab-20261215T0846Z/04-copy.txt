@@ -1,0 +1,10 @@
+$ ssh root@$TARGET 'mkdir -p /data/cl'
+$ scp odo wheel loop display hog rogue scenario.sh root@$TARGET:/data/cl/
+total 158
+-rwxr-xr-x  1 root root 13776 2026-12-15 10:13 display
+-rwxr-xr-x  1 root root 13904 2026-12-15 10:13 hog
+-rwxr-xr-x  1 root root 14248 2026-12-15 10:13 loop
+-rwxr-xr-x  1 root root 14128 2026-12-15 10:13 odo
+-rwxr-xr-x  1 root root  9344 2026-12-15 10:13 rogue
+-rwxr-xr-x  1 root root  1168 2026-12-15 10:13 scenario.sh
+-rwxr-xr-x  1 root root 13848 2026-12-15 10:13 wheel

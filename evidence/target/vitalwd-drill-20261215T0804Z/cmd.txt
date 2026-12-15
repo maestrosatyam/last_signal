@@ -1,0 +1,1 @@
+cd host/bench && QEMU_SMP=1 target; python3 run.py --target 127.0.0.1 --ssh-port 10022 --conditions B --approaches 1 --scenario ../../evidence/target/vitalwd-drill-20261215T0804Z/approach-vitalwd-drill.json --source qnx-qemu --platform-label 'QNX 8.0 on QEMU/KVM (x86_64, 1 vCPU), secpol secure' --out-root ../../evidence/target/vitalwd-drill-20261215T0804Z --run-id drill

@@ -1,0 +1,16 @@
+# re-run after odo.c fix (seq 0 = new wheel run); odo restarted, a first 'wheel -t 5' run, then this step
+$ ./odo &; ./wheel -t 5; ./wheel -t 25 &; ./loop -n 200 -v      (terminal B: ssh root@$TARGET /data/cl/display)
+odo: serving /dev/odo (inherited priority)
+wheel: sent 2500 pulses (SIMULATED axle sensor)
+loop[iso] cycle 20 late 1.05 ms
+loop[iso] cycle 40 late 1.05 ms
+loop[iso] cycle 60 late 1.11 ms
+loop[iso] cycle 80 late 1.09 ms
+loop[iso] cycle 100 late 1.10 ms
+loop[iso] cycle 120 late 1.07 ms
+loop[iso] cycle 140 late 1.02 ms
+loop[iso] cycle 160 late 1.04 ms
+loop[iso] cycle 180 late 0.96 ms
+loop[iso] cycle 200 late 0.97 ms
+loop[iso]: cycles=200 missed=0 late_p50=1.06 ms late_p99=1.13 ms late_max=1.14 ms max_gap=51.1 ms
+loop[iso]: odo ticks=7500 gaps=0

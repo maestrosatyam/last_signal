@@ -1,0 +1,7 @@
+# Large or regenerable film artefacts. Originals are handed over with the release bundle, not committed.
+captures/
+build/
+narration/out/
+score/stems/
+score/stems_preview*/
+*.pcm

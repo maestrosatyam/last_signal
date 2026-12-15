@@ -1,0 +1,5 @@
+$ cd /data/cl; ./odo &; ls -l /dev/odo; ./wheel -t 5
+odo: serving /dev/odo (inherited priority)
+crw-rw-rw-  1 root root 0,   1 2026-12-15 10:13 /dev/odo
+wheel: sent 2500 pulses (SIMULATED axle sensor)
+exit=0

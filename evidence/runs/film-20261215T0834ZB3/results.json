@@ -1,0 +1,224 @@
+{
+ "schema": "lastsignal-bench-results/1",
+ "run_id": "film-20261215T0834ZB3",
+ "label": "QNX target run - raw data in this directory",
+ "mode": "LIVE RUN",
+ "where_ran": "QNX 8.0 on QEMU/KVM (x86_64, 1 vCPU), secpol secure (target/secpol/lastsignal.policy); film take, recorders active | target: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 | host: QEMU/KVM on i7-3610QM, thermal-limited laptop",
+ "clock": "target CLOCK_MONOTONIC ns (ls_now_ns) for every timing; host clocks never subtracted from target clocks",
+ "seed": 1,
+ "load": "stress: 8 spinning threads SCHED_RR prio 11..20 (--prio-spread) + 2 IPC request/reply pairs, from t=10 s to the end of the approach; plus das --slow-ms 400 (ARTIFICIAL) --misbehave (RR 21) from t=8 s",
+ "asymmetries": [
+  "A has no separate display process to kill: the display fault in A is the stalled display client only (seqloop renders the DMI in-line). B gets the same stalled client plus kill -9 of the dmi at t=6 s.",
+  "A calls the real advisor in-line (seqloop links das_mlp); seqloop's --das-slow-at-ms/--das-delay-ms apply the same artificial 400 ms slow-advisor fault at t=8 s that B's separate das process receives (labelled artificial in both).",
+  "C runs the B process set with no interference: it is the control, not a third design.",
+  "A uses brake -s trust (brake trusts the client's standstill claim) because /dev/odo is served by seqloop itself; B/C use brake's default odo standstill check (target/brake/brake.c header)."
+ ],
+ "sources": [
+  "qnx-qemu"
+ ],
+ "bad_lines": 0,
+ "generated_utc": "2026-12-15T08:35:36+00:00",
+ "conditions": {
+  "B": {
+   "condition": "B",
+   "description": "isolated processes, with interference",
+   "approaches": 1,
+   "approach_t0_ns": [
+    31232447674
+   ],
+   "n_cycles": 1597,
+   "meets_n_1000": true,
+   "lateness_us": {
+    "n": 1597,
+    "min": 1020.694,
+    "p50": 1036.503,
+    "p95": 1070.714,
+    "p99": 1118.901,
+    "max": 1239.494,
+    "mean": 1041.037795241077
+   },
+   "late_ge_period": 0,
+   "lateness_full_interference_us": {
+    "n": 1490,
+    "min": 1020.694,
+    "p50": 1035.683,
+    "p95": 1066.04,
+    "p99": 1114.213,
+    "max": 1239.494,
+    "mean": 1039.468744966443
+   },
+   "intervention_under_full_interference": 1,
+   "full_interference_start_rel_s": [
+    5.365982972
+   ],
+   "intervention_rel_s": [
+    23.424966225
+   ],
+   "missed_cycles_reported": 0,
+   "cycle_records_missing_from_stream": 0,
+   "duplicate_cycle_records": 0,
+   "odo_age_us": {
+    "n": 1597,
+    "min": 2,
+    "p50": 4989,
+    "p95": 13976004,
+    "p99": 17176013,
+    "max": 17926021,
+    "mean": 2024654.2479649342
+   },
+   "tick_capture_latency_us": {
+    "n": 7611,
+    "min": 3.574,
+    "p50": 7.976,
+    "p95": 10.661,
+    "p99": 16.176,
+    "max": 98.77,
+    "mean": 8.13868768887137
+   },
+   "n_ticks": 7611,
+   "tick_gaps": 0,
+   "tick_gaps_counter_last": [
+    0
+   ],
+   "tick_records_missing_from_stream": 0,
+   "ticks_emitted": [
+    8548
+   ],
+   "ticks_received": [
+    8548
+   ],
+   "position_error_mm": {
+    "n_pairs": 1597,
+    "abs_p50": 86.63992069335654,
+    "abs_p99": 246.50256817042828,
+    "abs_max": 249.58306389581412,
+    "at_max": [
+     {
+      "pos_err_mm": -249.58306389581412,
+      "cycle": 1120,
+      "t_ns": 82507462882
+     }
+    ]
+   },
+   "stops": [
+    {
+     "stopped": true,
+     "t_ns": 93452403371,
+     "pos_true_mm": 3937057,
+     "eoa_mm": 4300000,
+     "margin_mm": 362943,
+     "passed_eoa": false,
+     "approach": 1,
+     "dmi_stopped_event_margin_mm": []
+    }
+   ],
+   "stop_margin_m": {
+    "min": 362.943,
+    "max": 362.943,
+    "overruns": 0,
+    "no_stop": 0
+   },
+   "denied": {
+    "EPERM": 30
+   },
+   "denied_total": 30,
+   "not_denied": 0,
+   "denied_source": [
+    "stream (exporter event boards)"
+   ],
+   "synthetic_events_excluded": 0,
+   "brake_commands_rejected": {},
+   "ring_drops": 0,
+   "ring_drops_note": "from exporter metrics (last value per exporter instance, summed over approaches)",
+   "faults": [
+    [
+     {
+      "what": "plant_start_approx",
+      "who": "run.py",
+      "t_rel_s": 0.002512293,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "display_stall",
+      "who": "run.py",
+      "t_rel_s": 0.002512293,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "dmi_kill",
+      "who": "run.py",
+      "t_rel_s": 0.388003356,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "kill",
+      "who": "dmi",
+      "t_rel_s": 0.393055618,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "restart",
+      "who": "dmi",
+      "t_rel_s": 2.396333818,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "das_slow",
+      "who": null,
+      "t_rel_s": 2.995515739,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "das_misbehave",
+      "who": "run.py",
+      "t_rel_s": 3.160006712,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "denied",
+      "who": "das",
+      "t_rel_s": 3.496053347,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "stress_on",
+      "who": "run.py",
+      "t_rel_s": 5.365982972,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "intervention INT_SB",
+      "who": "supervision",
+      "t_rel_s": 23.424966225,
+      "clock": "producer",
+      "synthetic": false
+     }
+    ]
+   ],
+   "segmentation": "relay markers",
+   "sources": [
+    "qnx-qemu"
+   ],
+   "bad_lines": 0,
+   "csv": [
+    "csv/B_cycles.csv",
+    "csv/B_ticks.csv",
+    "csv/B_truth.csv",
+    "csv/B_events.csv"
+   ]
+  }
+ },
+ "comparison": [],
+ "inputs": {
+  "B/raw.ndjson": "efb6e933586c6ffb0f0459636af3fd2a739f5a25ac212531081fc53f336d5114"
+ }
+}

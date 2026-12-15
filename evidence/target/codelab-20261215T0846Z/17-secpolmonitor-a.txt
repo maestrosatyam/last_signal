@@ -1,0 +1,3 @@
+$ (terminal B) ssh root@$TARGET secpolmonitor -v -a
+secpolmonitor: trace system is in use by another program
+   69635 proc/boot/secpolgenerate                                                         

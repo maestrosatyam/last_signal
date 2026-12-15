@@ -1,0 +1,4 @@
+approach,t_ns,event,who,errno,pid,synthetic,margin_mm,line
+1,28461941285,brake_cmd,brake,0,,False,,2227
+1,28461921512,wd_trip,vitalwd,,,False,,2228
+1,28511933382,brake_cmd,vitalwd,0,,False,,2243

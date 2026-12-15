@@ -1,0 +1,703 @@
+{
+ "schema": "lastsignal-bench-results/1",
+ "run_id": "develop-gen",
+ "label": "QNX target run - raw data in this directory",
+ "mode": "LIVE RUN",
+ "where_ran": "QNX 8.0 on QEMU/KVM (secpol develop: policy generation) | target: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 | host: QEMU/KVM on i7-3610QM, thermal-limited laptop",
+ "clock": "target CLOCK_MONOTONIC ns (ls_now_ns) for every timing; host clocks never subtracted from target clocks",
+ "seed": 1,
+ "load": "stress: 8 spinning threads SCHED_RR prio 11..20 (--prio-spread) + 2 IPC request/reply pairs, from t=20.5 s to the end of the approach; plus das --slow-ms 400 (ARTIFICIAL) from t=14.5 s",
+ "asymmetries": [
+  "A has no separate display process to kill: the display fault in A is the stalled display client only (seqloop renders the DMI in-line). B gets the same stalled client plus kill -9 of the dmi at t=10 s.",
+  "A calls the real advisor in-line (seqloop links das_mlp); seqloop's --das-slow-at-ms/--das-delay-ms apply the same artificial 400 ms slow-advisor fault at t=14.5 s that B's separate das process receives (labelled artificial in both).",
+  "C runs the B process set with no interference: it is the control, not a third design.",
+  "A uses brake -s trust (brake trusts the client's standstill claim) because /dev/odo is served by seqloop itself; B/C use brake's default odo standstill check (target/brake/brake.c header)."
+ ],
+ "sources": [
+  "qnx-qemu"
+ ],
+ "bad_lines": 0,
+ "generated_utc": "2026-12-15T07:14:07+00:00",
+ "conditions": {
+  "A": {
+   "condition": "A",
+   "description": "seqloop - sequential baseline, with interference",
+   "approaches": 1,
+   "approach_t0_ns": [
+    121097363233
+   ],
+   "n_cycles": 343,
+   "meets_n_1000": false,
+   "lateness_us": {
+    "n": 343,
+    "min": 55.726,
+    "p50": 152.715,
+    "p95": 392098.563,
+    "p99": 399044.958,
+    "max": 400082.369,
+    "mean": 148266.2901574344
+   },
+   "late_ge_period": 136,
+   "missed_cycles_reported": 954,
+   "cycle_records_missing_from_stream": 0,
+   "duplicate_cycle_records": 0,
+   "odo_age_us": {
+    "n": 293,
+    "min": 1,
+    "p50": 4989,
+    "p95": 20450994,
+    "p99": 25263003,
+    "max": 26065076,
+    "mean": 2938473.4573378838
+   },
+   "tick_capture_latency_us": {
+    "n": 0,
+    "p50": null,
+    "p95": null,
+    "p99": null,
+    "max": null,
+    "min": null,
+    "mean": null
+   },
+   "n_ticks": 3335,
+   "tick_gaps": 0,
+   "tick_gaps_counter_last": [
+    0
+   ],
+   "tick_records_missing_from_stream": 0,
+   "ticks_emitted": [
+    3924
+   ],
+   "ticks_received": [
+    3924
+   ],
+   "position_error_mm": {
+    "n_pairs": 274,
+    "abs_p50": 181.19669356476516,
+    "abs_p99": 426659.5527968984,
+    "abs_max": 435013.19301948976,
+    "at_max": [
+     {
+      "pos_err_mm": -435013.19301948976,
+      "cycle": 341,
+      "t_ns": 151447287706
+     }
+    ]
+   },
+   "stops": [
+    {
+     "stopped": true,
+     "t_ns": 185536257231,
+     "pos_true_mm": 4081043,
+     "eoa_mm": 4300000,
+     "margin_mm": 218957,
+     "passed_eoa": false,
+     "approach": 1,
+     "dmi_stopped_event_margin_mm": []
+    }
+   ],
+   "stop_margin_m": {
+    "min": 218.957,
+    "max": 218.957,
+    "overruns": 0,
+    "no_stop": 0
+   },
+   "denied": {},
+   "denied_total": 0,
+   "not_denied": 0,
+   "synthetic_events_excluded": 0,
+   "brake_commands_rejected": {},
+   "ring_drops": 807,
+   "ring_drops_note": "from exporter metrics (last value per exporter instance, summed over approaches)",
+   "faults": [
+    [
+     {
+      "what": "plant_start_approx",
+      "who": "run.py",
+      "t_rel_s": 0.099718354,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "display_stall",
+      "who": "run.py",
+      "t_rel_s": 3.163972333,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "intervention INT_SB",
+      "who": "supervision",
+      "t_rel_s": 7.049975013,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 10.474977692,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "das_slow",
+      "who": "run.py",
+      "t_rel_s": 10.52894281,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 10.701008406,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 10.724977573,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 10.874979829,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 11.102021292,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 11.12497622,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 11.274976036,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 11.503007667,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 11.524975161,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 11.674963348,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 11.904017732,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 11.924977313,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 12.074947094,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 12.304977761,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 12.3249288,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 12.474953718,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 12.706059465,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 12.724985301,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 12.874977044,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 13.107016269,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 13.124984227,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 13.275019583,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 13.508019928,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 13.524976662,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 13.674974495,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 13.909011385,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 13.924924663,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 14.07499802,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 14.310045445,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 14.324985212,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 14.47499159,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 14.711089435,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 14.724983035,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 14.875002749,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 15.112020514,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "stress_on",
+      "who": "run.py",
+      "t_rel_s": 15.112020514,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 15.124975076,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 15.274920642,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 64.624997303,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 64.8359841,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 64.874982222,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 65.024994474,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "overrun",
+      "who": "seqloop",
+      "t_rel_s": 65.23689751,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "wd_trip",
+      "who": "vitalwd",
+      "t_rel_s": 65.274926551,
+      "clock": "producer",
+      "synthetic": false
+     }
+    ]
+   ],
+   "segmentation": "relay markers",
+   "sources": [
+    "qnx-qemu"
+   ],
+   "bad_lines": 0,
+   "csv": [
+    "csv/A_cycles.csv",
+    "csv/A_ticks.csv",
+    "csv/A_truth.csv",
+    "csv/A_events.csv"
+   ]
+  },
+  "B": {
+   "condition": "B",
+   "description": "isolated processes, with interference",
+   "approaches": 1,
+   "approach_t0_ns": [
+    46605323232
+   ],
+   "n_cycles": 1293,
+   "meets_n_1000": true,
+   "lateness_us": {
+    "n": 1293,
+    "min": 28.68,
+    "p50": 50.166,
+    "p95": 136.385,
+    "p99": 150.325,
+    "max": 288.203,
+    "mean": 65.50231090487239
+   },
+   "late_ge_period": 0,
+   "missed_cycles_reported": 0,
+   "cycle_records_missing_from_stream": 0,
+   "duplicate_cycle_records": 0,
+   "odo_age_us": {
+    "n": 1293,
+    "min": 0,
+    "p50": 22007,
+    "p95": 24411002,
+    "p99": 27010998,
+    "max": 27611041,
+    "mean": 5914438.026295437
+   },
+   "tick_capture_latency_us": {
+    "n": 3131,
+    "min": 2.73,
+    "p50": 4.384,
+    "p95": 10.53,
+    "p99": 20.005,
+    "max": 51.091,
+    "mean": 5.551625359310124
+   },
+   "n_ticks": 3131,
+   "tick_gaps": 0,
+   "tick_gaps_counter_last": [
+    0
+   ],
+   "tick_records_missing_from_stream": 0,
+   "ticks_emitted": [
+    3888
+   ],
+   "ticks_received": [
+    3888
+   ],
+   "position_error_mm": {
+    "n_pairs": 629,
+    "abs_p50": 131.53463587583974,
+    "abs_p99": 248.09923260938376,
+    "abs_max": 252.28887054370716,
+    "at_max": [
+     {
+      "pos_err_mm": -252.28887054370716,
+      "cycle": 227,
+      "t_ns": 53041370327
+     }
+    ]
+   },
+   "stops": [
+    {
+     "stopped": true,
+     "t_ns": 111125254124,
+     "pos_true_mm": 4072086,
+     "eoa_mm": 4300000,
+     "margin_mm": 227914,
+     "passed_eoa": false,
+     "approach": 1,
+     "dmi_stopped_event_margin_mm": []
+    }
+   ],
+   "stop_margin_m": {
+    "min": 227.914,
+    "max": 227.914,
+    "overruns": 0,
+    "no_stop": 0
+   },
+   "denied": {},
+   "denied_total": 0,
+   "not_denied": 0,
+   "synthetic_events_excluded": 0,
+   "brake_commands_rejected": {},
+   "ring_drops": 807,
+   "ring_drops_note": "from exporter metrics (last value per exporter instance, summed over approaches)",
+   "faults": [
+    [
+     {
+      "what": "plant_start_approx",
+      "who": "run.py",
+      "t_rel_s": -0.001835627,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "display_stall",
+      "who": "run.py",
+      "t_rel_s": 2.374961119,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "dmi_kill",
+      "who": "run.py",
+      "t_rel_s": 4.186021712,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "intervention INT_SB",
+      "who": "supervision",
+      "t_rel_s": 5.686019643,
+      "clock": "producer",
+      "synthetic": false
+     },
+     {
+      "what": "das_slow",
+      "who": "run.py",
+      "t_rel_s": 9.452007763,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "stress_on",
+      "who": "run.py",
+      "t_rel_s": 15.535930637,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     }
+    ]
+   ],
+   "segmentation": "relay markers",
+   "sources": [
+    "qnx-qemu"
+   ],
+   "bad_lines": 0,
+   "csv": [
+    "csv/B_cycles.csv",
+    "csv/B_ticks.csv",
+    "csv/B_truth.csv",
+    "csv/B_events.csv"
+   ]
+  }
+ },
+ "comparison": [
+  {
+   "metric": "lateness p50 (us)",
+   "A": 152.715,
+   "B": 50.166,
+   "verdict": "B better"
+  },
+  {
+   "metric": "lateness p95 (us)",
+   "A": 392098.563,
+   "B": 136.385,
+   "verdict": "B better"
+  },
+  {
+   "metric": "lateness p99 (us)",
+   "A": 399044.958,
+   "B": 150.325,
+   "verdict": "B better"
+  },
+  {
+   "metric": "lateness max (us)",
+   "A": 400082.369,
+   "B": 288.203,
+   "verdict": "B better"
+  },
+  {
+   "metric": "missed cycles (producer counter)",
+   "A": 954,
+   "B": 0,
+   "verdict": "B better"
+  },
+  {
+   "metric": "cycles late >= 1 period",
+   "A": 136,
+   "B": 0,
+   "verdict": "B better"
+  },
+  {
+   "metric": "tick capture latency p50 (us)",
+   "A": null,
+   "B": 4.384,
+   "verdict": "n/a (not measured in both)"
+  },
+  {
+   "metric": "tick capture latency p99 (us)",
+   "A": null,
+   "B": 20.005,
+   "verdict": "n/a (not measured in both)"
+  },
+  {
+   "metric": "tick capture latency max (us)",
+   "A": null,
+   "B": 51.091,
+   "verdict": "n/a (not measured in both)"
+  },
+  {
+   "metric": "tick gaps",
+   "A": 0,
+   "B": 0,
+   "verdict": "equal"
+  },
+  {
+   "metric": "max |position error| (mm)",
+   "A": 435013.19301948976,
+   "B": 252.28887054370716,
+   "verdict": "B better"
+  },
+  {
+   "metric": "signal overruns (approaches)",
+   "A": 0,
+   "B": 0,
+   "verdict": "equal"
+  },
+  {
+   "metric": "ring drops",
+   "A": 807,
+   "B": 807,
+   "verdict": "equal"
+  },
+  {
+   "metric": "worst stop margin (m, + = before signal)",
+   "A": 218.957,
+   "B": 227.914,
+   "verdict": "B stopped further from the signal (worst approach)"
+  }
+ ],
+ "inputs": {
+  "A/raw.ndjson": "d5763307bb19f18dc630ab3ca4b5a542e91b5017ccf446e38f85ddf16e27f052",
+  "B/raw.ndjson": "17590e6efce66590824fa22df5e823ec89448891133e56002ba34f6fc703edb2"
+ }
+}

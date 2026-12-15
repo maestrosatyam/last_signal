@@ -1,0 +1,22 @@
+$ cp -r <repo>/docs/codelab/src /tmp/cl2 && cd /tmp/cl2
+$ make
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o odo odo.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o wheel wheel.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o loop loop.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o display display.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o hog hog.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o rogue rogue.c
+exit=0
+$ file loop
+loop: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=bc34d91beb4f8c6198859984422dc2f1, with debug_info, not stripped
+$ ssh -p 10022 root@127.0.0.1 'mkdir -p /data/cl'
+$ scp -P 10022 odo wheel loop display hog rogue scenario.sh root@127.0.0.1:/data/cl/
+exit=0
+total 158
+-rwxr-xr-x  1 root root 13776 2026-12-15 10:27 display
+-rwxr-xr-x  1 root root 13904 2026-12-15 10:27 hog
+-rwxr-xr-x  1 root root 14248 2026-12-15 10:27 loop
+-rwxr-xr-x  1 root root 14128 2026-12-15 10:27 odo
+-rwxr-xr-x  1 root root  9344 2026-12-15 10:27 rogue
+-rwxr-xr-x  1 root root  1204 2026-12-15 10:27 scenario.sh
+-rwxr-xr-x  1 root root 13848 2026-12-15 10:27 wheel

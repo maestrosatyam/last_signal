@@ -1,0 +1,3 @@
+das: model=das-mlp-v1 (6-24-24-3, heldout acc 97.7%, seed 7) rate=2.0 Hz ARTIFICIAL-SLOW
+das: event start {"proc":"das","pid":2703389,"model":"das-mlp"}
+das: event das_slow {"slow_ms":400,"note":"artificial delay (test mode)"}

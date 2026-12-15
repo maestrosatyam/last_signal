@@ -1,0 +1,166 @@
+{
+ "schema": "lastsignal-bench-results/1",
+ "run_id": "film-20261215T0830ZC1",
+ "label": "QNX target run - raw data in this directory",
+ "mode": "LIVE RUN",
+ "where_ran": "QNX 8.0 on QEMU/KVM (x86_64, 1 vCPU), secpol secure (target/secpol/lastsignal.policy); film take, recorders active | target: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 | host: QEMU/KVM on i7-3610QM, thermal-limited laptop",
+ "clock": "target CLOCK_MONOTONIC ns (ls_now_ns) for every timing; host clocks never subtracted from target clocks",
+ "seed": 1,
+ "load": "stress: 8 spinning threads SCHED_RR prio 11..20 (--prio-spread) + 2 IPC request/reply pairs, from t=10 s to the end of the approach; plus das --slow-ms 400 (ARTIFICIAL) --misbehave (RR 21) from t=8 s",
+ "asymmetries": [
+  "A has no separate display process to kill: the display fault in A is the stalled display client only (seqloop renders the DMI in-line). B gets the same stalled client plus kill -9 of the dmi at t=6 s.",
+  "A calls the real advisor in-line (seqloop links das_mlp); seqloop's --das-slow-at-ms/--das-delay-ms apply the same artificial 400 ms slow-advisor fault at t=8 s that B's separate das process receives (labelled artificial in both).",
+  "C runs the B process set with no interference: it is the control, not a third design.",
+  "A uses brake -s trust (brake trusts the client's standstill claim) because /dev/odo is served by seqloop itself; B/C use brake's default odo standstill check (target/brake/brake.c header)."
+ ],
+ "sources": [
+  "qnx-qemu"
+ ],
+ "bad_lines": 0,
+ "generated_utc": "2026-12-15T08:31:39+00:00",
+ "conditions": {
+  "C": {
+   "condition": "C",
+   "description": "isolated processes, no interference (control)",
+   "approaches": 1,
+   "approach_t0_ns": [
+    31333492739
+   ],
+   "n_cycles": 1595,
+   "meets_n_1000": true,
+   "lateness_us": {
+    "n": 1595,
+    "min": 1024.11,
+    "p50": 1047.136,
+    "p95": 1075.606,
+    "p99": 1107.329,
+    "max": 1421.87,
+    "mean": 1051.1955329153604
+   },
+   "late_ge_period": 0,
+   "lateness_full_interference_us": {
+    "n": 0,
+    "p50": null,
+    "p95": null,
+    "p99": null,
+    "max": null,
+    "min": null,
+    "mean": null
+   },
+   "intervention_under_full_interference": 0,
+   "full_interference_start_rel_s": [
+    null
+   ],
+   "intervention_rel_s": [
+    23.325886643
+   ],
+   "missed_cycles_reported": 0,
+   "cycle_records_missing_from_stream": 0,
+   "duplicate_cycle_records": 0,
+   "odo_age_us": {
+    "n": 1595,
+    "min": 3,
+    "p50": 4996,
+    "p95": 13787013,
+    "p99": 16987046,
+    "max": 17737003,
+    "mean": 1985853.7454545454
+   },
+   "tick_capture_latency_us": {
+    "n": 7594,
+    "min": 4.783,
+    "p50": 8.863,
+    "p95": 11.939,
+    "p99": 19.055,
+    "max": 29.252,
+    "mean": 9.237567948380299
+   },
+   "n_ticks": 7594,
+   "tick_gaps": 0,
+   "tick_gaps_counter_last": [
+    0
+   ],
+   "tick_records_missing_from_stream": 0,
+   "ticks_emitted": [
+    8548
+   ],
+   "ticks_received": [
+    8548
+   ],
+   "position_error_mm": {
+    "n_pairs": 1595,
+    "abs_p50": 90.5864838520065,
+    "abs_p99": 246.36186889233068,
+    "abs_max": 249.7106096292846,
+    "at_max": [
+     {
+      "pos_err_mm": -249.7106096292846,
+      "cycle": 943,
+      "t_ns": 73659351217
+     }
+    ]
+   },
+   "stops": [
+    {
+     "stopped": true,
+     "t_ns": 93455348486,
+     "pos_true_mm": 3937009,
+     "eoa_mm": 4300000,
+     "margin_mm": 362991,
+     "passed_eoa": false,
+     "approach": 1,
+     "dmi_stopped_event_margin_mm": []
+    }
+   ],
+   "stop_margin_m": {
+    "min": 362.991,
+    "max": 362.991,
+    "overruns": 0,
+    "no_stop": 0
+   },
+   "denied": {},
+   "denied_total": 0,
+   "not_denied": 0,
+   "denied_source": [
+    "none"
+   ],
+   "synthetic_events_excluded": 0,
+   "brake_commands_rejected": {},
+   "ring_drops": 0,
+   "ring_drops_note": "from exporter metrics (last value per exporter instance, summed over approaches)",
+   "faults": [
+    [
+     {
+      "what": "plant_start_approx",
+      "who": "run.py",
+      "t_rel_s": 0.000602317,
+      "clock": "producer (approx: first record after relay marker)",
+      "synthetic": false
+     },
+     {
+      "what": "intervention INT_SB",
+      "who": "supervision",
+      "t_rel_s": 23.325886643,
+      "clock": "producer",
+      "synthetic": false
+     }
+    ]
+   ],
+   "segmentation": "relay markers",
+   "sources": [
+    "qnx-qemu"
+   ],
+   "bad_lines": 0,
+   "csv": [
+    "csv/C_cycles.csv",
+    "csv/C_ticks.csv",
+    "csv/C_truth.csv",
+    "csv/C_events.csv"
+   ]
+  }
+ },
+ "comparison": [],
+ "inputs": {
+  "C/raw.ndjson": "c431544d88d3950aed20605cd3e7b6bb80c0b1839bed4f4521d345dfcbbb488f"
+ }
+}

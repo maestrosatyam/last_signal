@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Where the train stopped, relative to the red signal">
+<title>Where the train stopped, relative to the red signal</title>
+<rect width="1200" height="675" fill="#0a0d12"/>
+<text x="48.0" y="56.0" font-size="26" fill="#eef3f7" text-anchor="start" font-weight="650" font-family='system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif' >Where the train stopped, relative to the red signal</text>
+<text x="48.0" y="84.0" font-size="15" fill="#b4c0cb" text-anchor="start" font-weight="400" font-family='system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif' >True front of the SIMULATED train at standstill; each dot is one approach; right of the line = overrun</text>
+<rect x="1046.8" y="34" width="105.2" height="30" rx="15" fill="none" stroke="#43e3b4" stroke-width="1.5"/>
+<text x="1099.4" y="54.0" font-size="13" fill="#43e3b4" text-anchor="middle" font-weight="600" font-family='system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif' >Measured run</text>
+<text x="48.0" y="641.0" font-size="12" fill="#8795a3" text-anchor="start" font-weight="400" font-family='ui-monospace, "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace' >Run drill  |  QNX 8.0 on QEMU/KVM (x86_64, 1 vCPU), secpol secure | target: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 | host: QEMU/KVM on i7-3610QM, th...</text>
+<text x="48.0" y="659.0" font-size="12" fill="#8795a3" text-anchor="start" font-weight="400" font-family='ui-monospace, "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace' >Clock: target CLOCK_MONOTONIC ns (ls_now_ns) for every timing; host clocks never subtracted from target clocks  |  LAST SIGNAL test bench - plant is SIMULATED</text>
+<rect x="260" y="130" width="870" height="435" fill="#0f141a" rx="10"/>
+<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#ff7b7b" stroke-width="2" stroke-opacity="0.35"/></pattern></defs>
+<rect x="1036.8" y="130" width="93.2" height="435" fill="url(#hatch)"/>
+<line x1="472.9" y1="130.0" x2="472.9" y2="565.0" stroke="#1c252f" stroke-width="1" />
+<text x="472.9" y="587.0" font-size="12" fill="#8795a3" text-anchor="middle" font-weight="400" font-family='system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif' >-1000</text>
+<line x1="754.9" y1="130.0" x2="754.9" y2="565.0" stroke="#1c252f" stroke-width="1" />
+<text x="754.9" y="587.0" font-size="12" fill="#8795a3" text-anchor="middle" font-weight="400" font-family='system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif' >-500</text>
+<line x1="1036.8" y1="130.0" x2="1036.8" y2="565.0" stroke="#1c252f" stroke-width="1" />
+<text x="1036.8" y="587.0" font-size="12" fill="#8795a3" text-anchor="middle" font-weight="400" font-family='system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif' >0</text>
+<line x1="1036.8" y1="122.0" x2="1036.8" y2="565.0" stroke="#ff7b7b" stroke-width="3" />
+<text x="1036.8" y="116.0" font-size="13" fill="#ff7b7b" text-anchor="middle" font-weight="600" font-family='system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif' >red signal (end of authority)</text>
+<text x="1044.8" y="555.0" font-size="12" fill="#ff7b7b" text-anchor="start" font-weight="700" font-family='system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif' >OVERRUN</text>
+<text x="695.0" y="611.0" font-size="14" fill="#b4c0cb" text-anchor="middle" font-weight="400" font-family='system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif' >train front relative to the signal at standstill (m; negative = stopped before it)</text>
+<text x="244.0" y="352.5" font-size="14" fill="#eef3f7" text-anchor="end" font-weight="600" font-family='system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif' >B  isolated processes</text>
+<circle cx="361.3" cy="347.5" r="7" fill="#3a8ed3" stroke="#0a0d12" stroke-width="2"/>
+<text x="373.3" y="351.5" font-size="12" fill="#b4c0cb" text-anchor="start" font-weight="400" font-family='ui-monospace, "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace' >1198 m before</text>
+</svg>

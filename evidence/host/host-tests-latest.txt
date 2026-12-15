@@ -1,0 +1,13 @@
+# Host test run (HOST LINUX ONLY — not QNX target evidence)
+utc: 2026-12-14T18:39:53Z
+commit: 748cd6c
+PASS odo+stats: 31 checks, 0 failures
+PASS proto+brake: 71 checks, 0 failures
+PASS ring: 55 checks, 0 failures
+PASS supervision: 73 checks, 0 failures
+PASS track: 88 checks, 0 failures
+PASS vital-core: 87 checks, 0 failures
+ALL HOST TESTS PASSED (6 suites, host Linux)
+Ran 15 tests in 3.076s
+
+OK

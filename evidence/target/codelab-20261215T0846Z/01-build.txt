@@ -1,0 +1,18 @@
+++ make
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o odo odo.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o wheel wheel.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o loop loop.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o display display.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o hog hog.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o rogue rogue.c
+++ make clean
+++ make 'CFLAGS=-O2 -Wall -Werror -std=gnu11'
+qcc -Vgcc_ntox86_64 -O2 -Wall -Werror -std=gnu11 -o odo odo.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -Werror -std=gnu11 -o wheel wheel.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -Werror -std=gnu11 -o loop loop.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -Werror -std=gnu11 -o display display.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -Werror -std=gnu11 -o hog hog.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -Werror -std=gnu11 -o rogue rogue.c
+++ file loop
+loop: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=bc34d91beb4f8c6198859984422dc2f1, with debug_info, not stripped
+qcc -Vgcc_ntox86_64 -O2 -Wall -Werror -std=gnu11 -o odo odo.c

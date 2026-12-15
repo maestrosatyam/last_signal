@@ -1,0 +1,5 @@
+++ bash tools/qnx/run_qemu.sh /home/shivam/qnxvm/x86_64 start
+started pid 220625 (-smp 2); console log: /home/shivam/qnxvm/x86_64/output/qemu.out
+ssh up after ~3s
+++ bash tools/qnx/run_qemu.sh /home/shivam/qnxvm/x86_64 start
+started pid 16601 (-smp 2); console log: /home/shivam/qnxvm/x86_64/output/qemu.out

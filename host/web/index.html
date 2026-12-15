@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="LAST SIGNAL driver machine interface and simulated test bench">
+<title>LAST SIGNAL — cab display</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="both" data-source="none">
+<a class="skip" href="#dmi">Skip to cab display</a>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 24 40" aria-hidden="true">
+      <rect x="2" y="1" width="20" height="38" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="11" r="5" class="brand-lamp"/>
+      <circle cx="12" cy="29" r="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/>
+    </svg>
+    <div class="brand-text">
+      <span class="brand-name">LAST SIGNAL</span>
+      <span id="brandSub" class="brand-sub">Onboard train protection</span>
+    </div>
+  </div>
+
+  <nav class="viewswitch" aria-label="Choose panels">
+    <button type="button" data-view-btn="dmi" aria-pressed="false">Cab display</button>
+    <button type="button" data-view-btn="both" aria-pressed="true">Both</button>
+    <button type="button" data-view-btn="bench" aria-pressed="false">Test bench</button>
+  </nav>
+
+  <div class="sourcebox">
+    <div id="sourceBadge" class="srcbadge" data-kind="none" role="status" aria-live="polite">
+      <span class="srcbadge-icon" aria-hidden="true"></span>
+      <span class="srcbadge-text">NO DATA</span>
+    </div>
+    <span id="sourceDetail" class="srcdetail"></span>
+    <button type="button" id="openBtn" class="ghostbtn">Open run…</button>
+    <input type="file" id="filePicker" accept=".ndjson,.jsonl,.json,.txt,application/x-ndjson" hidden>
+  </div>
+</header>
+
+<main class="stage">
+
+<div class="cabcol">
+<!-- ===================== DRIVER MACHINE INTERFACE ===================== -->
+<section id="dmi" class="dmi" aria-label="Driver machine interface" tabindex="-1">
+  <div class="wm" aria-hidden="true"><span class="wm-text"></span></div>
+  <div class="frametag" aria-hidden="true"></div>
+
+  <div class="dmi-grid">
+    <!-- A: target distance -->
+    <div class="dmi-a" aria-label="Distance to target">
+      <div id="tdLabel" class="a-label">Target</div>
+      <div class="a-dist"><span id="tdValue" class="num">—</span><span class="unit">m</span></div>
+      <div class="a-bar" aria-hidden="true">
+        <svg id="tdBar" viewBox="0 0 60 400" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="a-tspeed">
+        <span class="a-label">Target speed</span>
+        <span><span id="tsValue" class="num">—</span><span class="unit">km/h</span></span>
+      </div>
+    </div>
+
+    <!-- B: speedometer -->
+    <div class="dmi-b">
+      <svg id="speedo" class="speedo" viewBox="0 0 600 600" role="img" aria-labelledby="speedoTitle">
+        <title id="speedoTitle">Speed and permitted speed</title>
+      </svg>
+      <p id="speedSr" class="sr-only" aria-live="off"></p>
+    </div>
+
+    <!-- C: planning area -->
+    <div class="dmi-c">
+      <div class="c-head">
+        <span class="a-label">Ahead</span>
+        <span class="c-scale">distance, m</span>
+      </div>
+      <svg id="planning" class="planning" viewBox="0 0 280 600" preserveAspectRatio="none" role="img" aria-labelledby="planTitle">
+        <title id="planTitle">Planning area: upcoming signal and speed restrictions</title>
+      </svg>
+      <ul id="planList" class="sr-only" aria-label="Upcoming track features"></ul>
+    </div>
+
+    <!-- Row 2: supervision status + messages + acknowledge -->
+    <div class="dmi-status">
+      <div id="supBadge" class="supbadge" data-state="none">
+        <svg class="sup-shape" viewBox="0 0 48 48" aria-hidden="true"><g id="supShape"></g></svg>
+        <div class="sup-text">
+          <span id="supLabel" class="sup-label">Waiting for data</span>
+          <span id="supSub" class="sup-sub"></span>
+        </div>
+      </div>
+      <div class="msgs" aria-labelledby="msgHead">
+        <div class="msgs-head"><span id="msgHead" class="a-label">Messages</span><span id="msgClock" class="msgs-clock num"></span></div>
+        <ol id="msgList" class="msglist"></ol>
+        <div id="intervLive" class="sr-only" role="alert" aria-live="assertive"></div>
+      </div>
+      <button type="button" id="ackBtn" class="ackbtn" disabled aria-describedby="ackHint">
+        <span class="ack-main">Acknowledge</span>
+        <span id="ackHint" class="ack-hint">Space</span>
+      </button>
+    </div>
+
+    <!-- Row 2: advisory -->
+    <div class="dmi-adv" aria-labelledby="advHead">
+      <div class="adv-head">
+        <span id="advHead" class="a-label">Driver advice</span>
+        <span class="adv-tag">non-vital</span>
+      </div>
+      <div id="advBody" class="adv-body" data-action="none">
+        <svg class="adv-icon" viewBox="0 0 40 40" aria-hidden="true"><g id="advIcon"></g></svg>
+        <div class="adv-main">
+          <span id="advAction" class="adv-action">No advice</span>
+          <span id="advWhy" class="adv-why"></span>
+        </div>
+      </div>
+      <div id="advConfBar" class="adv-conf" aria-hidden="true"></div>
+      <div class="adv-foot"><span id="advConf"></span><span id="advLat"></span></div>
+    </div>
+  </div>
+
+  <!-- display-loss notice: leads with the safe fact -->
+  <div id="linkOverlay" class="linkov" hidden role="status" aria-live="polite">
+    <div class="linkov-card">
+      <svg viewBox="0 0 48 48" class="linkov-icon" aria-hidden="true">
+        <rect x="6" y="10" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M18 40h12M24 34v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M17 18l14 8M31 18l-14 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+      </svg>
+      <h2 id="linkTitle">Display offline — train protection running</h2>
+      <p id="linkBody">Supervision runs in the vital processes, not in this display. Values behind this notice are frozen.</p>
+      <p id="linkProof" class="linkov-proof num" hidden></p>
+      <p class="linkov-age"><span id="linkAgeLbl">Last display update</span> <span id="linkAge" class="num">0.0</span> s<span id="linkAgeSfx"> ago</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- Driver controls: a separate cab control, not part of the display -->
+<section class="controls" role="group" aria-labelledby="ctlLabel">
+  <div class="ctl-lbl"><span id="ctlLabel" class="a-label">Driver controls</span><span id="notchNote" class="ctl-note"></span></div>
+  <button type="button" id="notchDown" class="ctl-step" aria-label="Controller towards brake (Down arrow or S)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <ol id="notchScale" class="notch-scale" aria-label="Controller positions"></ol>
+  <button type="button" id="notchUp" class="ctl-step" aria-label="Controller towards power (Up arrow or W)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</section>
+</div>
+
+<!-- ===================== TEST BENCH ===================== -->
+<section id="bench" class="bench" aria-labelledby="benchTitle">
+  <div class="wm" aria-hidden="true"><span class="wm-text"></span></div>
+  <div class="bench-band">
+    <h2 id="benchTitle">SIMULATED TRACK — test bench</h2>
+    <span id="benchSub" class="bench-band-sub">Not a real train.</span>
+    <span id="benchStale" class="bench-stale" hidden>Bench stream interrupted — figures frozen</span>
+    <span id="benchSrc" class="bench-src"></span>
+  </div>
+
+  <!-- tier 1: the three proof facts -->
+  <div class="proof" aria-label="Proof">
+    <div class="pf" id="pfCycles"><span class="pf-k">Supervision cycles</span><span class="pf-v"><span id="pCycles" class="num">—</span></span><span id="pCyclesSub" class="pf-s"></span></div>
+    <div class="pf" id="pfPulses"><span class="pf-k">Wheel pulses counted</span><span class="pf-v"><span id="pPulses" class="num">—</span></span><span id="pPulsesSub" class="pf-s"></span></div>
+    <div class="pf" id="pfMargin"><span id="pMarginLbl" class="pf-k">Stop margin</span><span class="pf-v"><span id="pMargin" class="num">—</span></span><span id="pMarginSub" class="pf-s"></span></div>
+  </div>
+  <p id="benchLive" class="bench-live num" hidden></p>
+
+  <!-- tier 2 -->
+  <div class="trk">
+    <div class="trk-head">
+      <span class="b-label">Where the computer thinks the train is, and where it really is</span>
+      <span class="trk-legend">
+        <span class="lg"><svg viewBox="0 0 20 10" aria-hidden="true"><rect x="1" y="1" width="18" height="8" rx="2" class="lg-true"/></svg>true</span>
+        <span class="lg"><svg viewBox="0 0 20 10" aria-hidden="true"><path d="M10 0v10" class="lg-est"/><path d="M6 0h8" class="lg-est"/></svg>odometry</span>
+      </span>
+    </div>
+    <svg id="trkZoom" class="trk-zoom" viewBox="0 0 1000 130" preserveAspectRatio="none" role="img" aria-label="Close view around the train front"></svg>
+    <dl class="trk-read">
+      <div><dt>True front</dt><dd><span id="posTrue" class="num">—</span> m</dd></div>
+      <div><dt>Estimated</dt><dd><span id="posEst" class="num">—</span> m</dd></div>
+      <div><dt>Error</dt><dd><span id="posErr" class="num">—</span> mm</dd></div>
+      <div><dt>True speed</dt><dd><span id="spdTrue" class="num">—</span> km/h</dd></div>
+    </dl>
+  </div>
+
+  <div class="met">
+    <div class="b-label">Vital timing <span class="b-sub">supervision cycle 50 ms</span></div>
+    <div class="met-grid">
+      <div class="tile"><span class="tile-k">Cycle lateness p99</span><span class="tile-v"><span id="mP99" class="num">—</span><span class="unit">µs</span></span></div>
+      <div class="tile"><span class="tile-k">Cycle lateness max</span><span class="tile-v"><span id="mMax" class="num">—</span><span class="unit">µs</span></span></div>
+      <div class="tile" id="tTick"><span class="tile-k">Tick capture p99 / max</span><span class="tile-v"><span id="mTick" class="num">—</span><span id="mTickUnit" class="unit">µs</span></span></div>
+    </div>
+    <div class="spark">
+      <div class="spark-head"><span class="tile-k">Cycle lateness, last <span id="sparkN">0</span> samples</span><span id="sparkRead" class="spark-read num"></span></div>
+      <svg id="spark" viewBox="0 0 600 70" preserveAspectRatio="none" role="img" aria-label="Cycle lateness over time"></svg>
+      <div class="spark-note">Scale for reference: the cycle period is 50 000 µs; ETCS allows the onboard unit 1 s to command the emergency brake.</div>
+    </div>
+  </div>
+
+  <div class="procs">
+    <div class="b-label">Processes</div>
+    <ul id="procList" class="proclist"></ul>
+  </div>
+
+  <div class="evlog">
+    <div class="b-label">Event log <span class="b-sub">time since run start, target clock</span></div>
+    <ol id="evList" class="evlist" aria-live="polite" aria-relevant="additions"></ol>
+  </div>
+
+  <!-- tier 3: provenance in one line -->
+  <p class="prov mono" aria-label="Run provenance"><span id="provRun"></span> · nonce <span id="provNonce"></span> · <span id="provCond"></span> · <span id="provTarget"></span></p>
+</section>
+
+<!-- ===================== HERO RAIL (part of the test bench) ===================== -->
+<section id="rail" class="rail" aria-labelledby="railTitle">
+  <div class="rail-band"><h2 id="railTitle">SIMULATED TRACK</h2><span class="rail-sub">test bench · lineside ground truth</span></div>
+  <svg id="trkAll" class="trk-all" viewBox="0 0 1000 150" preserveAspectRatio="none" role="img" aria-label="Whole route with signals, train and stop margin"></svg>
+</section>
+</main>
+
+<!-- ===================== REPLAY TRANSPORT ===================== -->
+<footer id="transport" class="transport" hidden aria-label="Replay controls">
+  <span id="tpTag" class="tp-tag">REPLAY</span>
+  <button type="button" id="tpPlay" class="tp-btn" aria-label="Pause">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g id="tpPlayIcon"></g></svg>
+  </button>
+  <label class="tp-speed">Speed
+    <select id="tpSpeed">
+      <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+      <option value="1" selected>1×</option><option value="2">2×</option>
+      <option value="4">4×</option><option value="8">8×</option>
+    </select>
+  </label>
+  <div class="tp-scrub">
+    <input type="range" id="tpScrub" min="0" max="1000" step="1" value="0" aria-label="Replay position">
+    <svg id="tpMarks" class="tp-marks" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </div>
+  <span id="tpTime" class="tp-time num">0:00.0 / 0:00.0</span>
+</footer>
+
+<!-- ===================== START SHEET ===================== -->
+<div id="startSheet" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-labelledby="sheetTitle" aria-modal="false">
+    <h2 id="sheetTitle">No data source</h2>
+    <p>This page shows a LAST SIGNAL run. When it is served by the target's <code>dmi</code> process it connects live to <code>/events</code>. Opened from disk, it replays a recorded NDJSON file.</p>
+    <div class="sheet-actions">
+      <button type="button" id="sheetOpen" class="primary">Open recorded run…</button>
+      <button type="button" id="sheetFixture" class="ghostbtn">Load layout fixture (DEV)</button>
+    </div>
+    <p id="sheetErr" class="sheet-err" role="alert"></p>
+  </div>
+</div>
+
+<script src="js/format.js"></script>
+<script src="js/model.js"></script>
+<script src="js/sources.js"></script>
+<script src="js/dmi.js"></script>
+<script src="js/bench.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

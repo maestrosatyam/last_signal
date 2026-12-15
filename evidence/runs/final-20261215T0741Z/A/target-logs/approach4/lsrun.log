@@ -1,0 +1,24 @@
+lsrun: start brake    : on -T brake_t -p 52f /data/lastsignal/bin/brake -u
+brake: /dev/brake ready, prio 52, start released (-u bench launch), actuator = SIMULATED lastsignal/plant_act
+lsrun: start {"proc":"brake","pid":4739094,"type":"brake_t","prio":"52f"}
+lsrun: start vitalwd  : on -T vitalwd_t -p 54f /data/lastsignal/bin/vitalwd
+vitalwd: armed, period 50 ms, miss limit 3, grace 5000 ms, prio 54
+lsrun: start {"proc":"vitalwd","pid":4743191,"type":"vitalwd_t","prio":"54f"}
+lsrun: start seqloop  : on -T enforcer_t -p 50f /data/lastsignal/bin/seqloop -t /data/lastsignal/tracks/approach.txt --seed 1 --das-slow-at-ms 8000 --das-delay-ms 400
+lsrun: start {"proc":"seqloop","pid":4747288,"type":"enforcer_t","prio":"50f"}
+lsrun: start plant    : on -T plant_t -p 60f /data/lastsignal/bin/plant --scenario approach --track /data/lastsignal/tracks/approach.txt --seed 1 --seed 1
+seqloop: BASELINE A (sequential) running, prio 50, DMI tcp:9200, seed 1, DAS = real MLP in line (ARTIFICIAL +400 ms sleep from 8000 ms), ls_now_ns rate error 0 ppm
+lsrun: start {"proc":"plant","pid":4751385,"type":"plant_t","prio":"60f"}
+lsrun: start exporter : on -T exporter_t -p 22r /data/lastsignal/bin/exporter --source qnx-qemu --out /dev/shmem/lsbench_exporter-target.ndjson --run-id final-20261215T0741Z --condition A
+lsrun: start {"proc":"exporter","pid":4755482,"type":"exporter_t","prio":"22r"}
+exporter: NDJSON on tcp :9100, 7 rings, source=qnx-qemu
+exporter: attached /ls_ring_cycles (capacity 4096)
+exporter: attached /ls_ring_ticks (capacity 4096)
+exporter: attached /ls_ring_truth (capacity 4096)
+exporter: attached /ls_ring_ev_brake (capacity 1024)
+exporter: attached /ls_ring_ev_vitalwd (capacity 1024)
+exporter: attached /ls_ring_ev_seqloop (capacity 1024)
+plant: SIMULATED TRACK / TEST BENCH — scenario=approach seed=1
+plant: stop t=84.761 s pos=2926.92 m ticks=4507 tick_send_fail=0 overrun_steps=0 (SIMULATED)
+lsrun: stopping children
+exporter: exit lines=14287 unsent=0 client_drops=0

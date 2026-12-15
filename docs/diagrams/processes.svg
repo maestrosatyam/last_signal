@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1140" width="760" height="1140" role="img" aria-labelledby="t d">
+  <title id="t">LAST SIGNAL: processes, priorities and secpol zones</title>
+  <desc id="d">A simulated test bench (plant) feeds a vital zone of four QNX processes (odo, brake, enforcer, vitalwd) through resource managers and pulses. A non-vital zone (dmi, das, stress, exporter) reads a read-only seqlock snapshot. secpol refuses the advisor's attempts to reach the brake or the enforcer.</desc>
+  <style>
+    .bg { fill: #05070a; }
+    .zone { fill: #0a0d12; stroke-width: 2; }
+    .node { fill: #0f141a; stroke: #29343f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
+    .title { font-size: 28px; font-weight: 700; fill: #eef3f7; }
+    .sub { font-size: 17px; fill: #8795a3; }
+    .zl { font-size: 16px; font-weight: 700; letter-spacing: 2px; }
+    .n { font-size: 24px; font-weight: 700; fill: #eef3f7; text-anchor: middle; }
+    .m { font-size: 16px; fill: #b4c0cb; text-anchor: middle; font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+    .a { font-size: 16px; fill: #b4c0cb; }
+    .leg { font-size: 16px; fill: #b4c0cb; }
+    .vit { stroke: #43e3b4; }
+    .tb { stroke: #f6d04d; }
+    .nv { stroke: #82c8ff; }
+    .ln { fill: none; stroke-width: 2.5; }
+  </style>
+  <defs>
+    <marker id="aV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#43e3b4"/></marker>
+    <marker id="aY" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f6d04d"/></marker>
+    <marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#82c8ff"/></marker>
+    <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8795a3"/></marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="760" height="1140"/>
+
+  <text class="title" x="30" y="48">Who may talk to whom</text>
+  <text class="sub" x="30" y="78">QNX 8.0 · one cab computer · solid arrows = connections secpol allows</text>
+
+  <!-- TEST BENCH -->
+  <rect class="zone tb" x="20" y="100" width="720" height="110" rx="16" stroke-dasharray="10 7"/>
+  <text class="zl" x="38" y="126" fill="#f6d04d">TEST BENCH · SIMULATED</text>
+  <rect class="node" x="250" y="130" width="260" height="68" rx="12"/>
+  <text class="n" x="380" y="160">plant</text>
+  <text class="m" x="380" y="186">FIFO 60 · plant_t</text>
+
+  <!-- VITAL -->
+  <rect class="zone vit" x="20" y="250" width="720" height="330" rx="16"/>
+  <text class="zl" x="38" y="276" fill="#43e3b4">VITAL</text>
+
+  <rect class="node" x="70" y="290" width="250" height="84" rx="12"/>
+  <text class="n" x="195" y="324">odo</text>
+  <text class="m" x="195" y="353">/dev/odo · FIFO 55</text>
+
+  <rect class="node" x="440" y="290" width="250" height="84" rx="12"/>
+  <text class="n" x="565" y="324">brake</text>
+  <text class="m" x="565" y="353">/dev/brake · FIFO 52</text>
+
+  <rect class="node" x="70" y="470" width="250" height="84" rx="12"/>
+  <text class="n" x="195" y="504">enforcer</text>
+  <text class="m" x="195" y="533">50 ms timer · FIFO 50</text>
+
+  <rect class="node" x="440" y="470" width="250" height="84" rx="12"/>
+  <text class="n" x="565" y="504">vitalwd</text>
+  <text class="m" x="565" y="533">watchdog · FIFO 54</text>
+
+  <!-- test bench <-> vital -->
+  <path class="ln tb" d="M300,199 L214,287" marker-end="url(#aY)"/>
+  <text class="a" x="246" y="240" text-anchor="end">tick pulses</text>
+  <path class="ln tb" d="M565,288 L478,201" marker-end="url(#aY)"/>
+  <text class="a" x="534" y="240">actuate pulses</text>
+
+  <!-- vital internal -->
+  <path class="ln vit" d="M195,468 L195,378" marker-end="url(#aV)"/>
+  <text class="a" x="185" y="428" text-anchor="end">devctl</text>
+  <text class="a" x="185" y="448" text-anchor="end">ODO_GET</text>
+
+  <path class="ln vit" d="M322,478 L436,372" marker-end="url(#aV)"/>
+  <text class="a" x="392" y="452">devctl BRAKE_SET</text>
+
+  <path class="ln vit" d="M322,514 L436,514" marker-end="url(#aV)"/>
+  <text class="a" x="379" y="505" text-anchor="middle">heartbeat</text>
+
+  <path class="ln vit" d="M565,468 L565,378" marker-end="url(#aV)"/>
+  <text class="a" x="575" y="428">devctl EB</text>
+
+  <!-- status snapshot -->
+  <rect x="150" y="600" width="460" height="34" rx="8" fill="#151c24" stroke="#8795a3" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text class="m" x="380" y="622">/ls_status · seqlock, read-only</text>
+  <path class="ln" d="M195,556 L195,596" stroke="#8795a3" stroke-dasharray="6 5" marker-end="url(#aG)"/>
+
+  <!-- NON-VITAL -->
+  <rect class="zone nv" x="20" y="650" width="720" height="290" rx="16"/>
+  <text class="zl" x="38" y="676" fill="#82c8ff">NON-VITAL</text>
+  <path class="ln" d="M195,636 L195,686" stroke="#8795a3" stroke-dasharray="6 5" marker-end="url(#aG)"/>
+  <path class="ln" d="M565,636 L565,686" stroke="#8795a3" stroke-dasharray="6 5" marker-end="url(#aG)"/>
+
+  <rect class="node" x="70" y="690" width="250" height="84" rx="12"/>
+  <text class="n" x="195" y="724">dmi</text>
+  <text class="m" x="195" y="753">display · RR 12</text>
+
+  <rect class="node" x="440" y="690" width="250" height="84" rx="12"/>
+  <text class="n" x="565" y="724">das</text>
+  <text class="m" x="565" y="753">advisor · RR 10</text>
+
+  <rect class="node" x="70" y="830" width="250" height="84" rx="12"/>
+  <text class="n" x="195" y="864">stress</text>
+  <text class="m" x="195" y="893">load · RR 11–18</text>
+
+  <rect class="node" x="440" y="830" width="250" height="84" rx="12"/>
+  <text class="n" x="565" y="864">exporter</text>
+  <text class="m" x="565" y="893">rings → TCP · RR 22</text>
+
+  <path class="ln nv" d="M438,722 L324,722" marker-end="url(#aB)"/>
+  <text class="a" x="381" y="712" text-anchor="middle">advice</text>
+
+  <path class="ln nv" d="M100,688 L100,558" marker-end="url(#aB)"/>
+  <text class="a" x="92" y="628" text-anchor="end">ack</text>
+
+  <!-- denied -->
+  <path class="ln" d="M692,712 L718,712 L718,332 L694,332" stroke="#ff7b7b" stroke-dasharray="8 6"/>
+  <path d="M708,604 L728,624 M728,604 L708,624" stroke="#ff7b7b" stroke-width="4" stroke-linecap="round"/>
+  <text class="a" x="702" y="621" text-anchor="end" fill="#ff7b7b" font-weight="700">EPERM</text>
+
+  <!-- legend -->
+  <line x1="30" y1="975" x2="80" y2="975" stroke="#43e3b4" stroke-width="2.5" marker-end="url(#aV)"/>
+  <text class="leg" x="92" y="981">connection secpol allows (message, pulse or devctl)</text>
+  <line x1="30" y1="1007" x2="80" y2="1007" stroke="#8795a3" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#aG)"/>
+  <text class="leg" x="92" y="1013">shared memory: vital side writes, never waits</text>
+  <line x1="30" y1="1039" x2="80" y2="1039" stroke="#ff7b7b" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text class="leg" x="92" y="1045">refused: das → /dev/brake and das → enforcer</text>
+  <text class="leg" x="30" y="1084">lsrun (RR 30) starts each process with on -T &lt;type&gt;;</text>
+  <text class="leg" x="30" y="1106">it restarts dmi and das, never a vital process.</text>
+  <text class="sub" x="30" y="1130" font-size="14">Not drawn: plant → enforcer authority, dmi → plant notch, vitalwd → actuator EB.</text>
+</svg>

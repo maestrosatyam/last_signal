@@ -1,0 +1,8 @@
+$ ssh root@$TARGET "uname -a; ls /dev/secpolgenerate"
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+ls: /dev/secpolgenerate: No such file or directory
+$ pidin info | head -4
+CPU:X86_64 Release:8.0.0  FreeMem:860MB/1023MB BootTime:Dec 15 10:13:23 UTC 2026
+Processes: 22, Threads: 115
+Processor1: 197294 Core i7/5/3 Stepping 9 2294MHz FPU 
+Processor2: 197294 Core i7/5/3 Stepping 9 2294MHz FPU 

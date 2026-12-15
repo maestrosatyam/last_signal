@@ -1,0 +1,8 @@
+$ (learn step, terminal A)
+odo: serving /dev/odo (inherited priority)
+loop[iso]: cycles=100 missed=0 late_p50=0.37 ms late_p99=0.40 ms late_max=0.40 ms max_gap=50.3 ms
+loop[iso]: odo ticks=2500 gaps=0
+rogue: dry run, not touching /dev/odo
+rogue-exit=0
+wheel: sent 2500 pulses (SIMULATED axle sensor)
+525 /data/cl/cl.policy

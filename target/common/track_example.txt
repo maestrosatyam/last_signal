@@ -1,0 +1,15 @@
+# LAST SIGNAL example track (format: target/common/track.h). SIMULATED TRACK.
+# Units: mm, mm/s, mm/s^2, ms, permille.
+ls_track 1
+name demo_line
+length_mm 6000000             # 6 km, buffer stop at the end
+line_speed_mm_s 44444         # 160 km/h
+overlap_mm 50000              # SvL = EoA + 50 m
+start_mm 0
+signal 1 1800000 danger       # red signal 1.8 km ahead (demo target)
+signal 2 4000000 clear
+speed 600000 900000 22222     # 80 km/h restriction 0.6..0.9 km
+gradient 0 6000000 0          # plant only
+train a_eb_mm_s2 900
+train t_detect_ms 150
+end

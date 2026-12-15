@@ -1,0 +1,6 @@
+$ ./wheel -t 55 &; ./loop -n 1200       (terminal A; terminal B runs display / STOP / CONT / kill -9 / hog)
+10:16:25 start
+loop[iso]: cycles=1200 missed=0 late_p50=0.85 ms late_p99=0.90 ms late_max=0.92 ms max_gap=50.8 ms
+loop[iso]: odo ticks=27500 gaps=0
+10:17:25 end
+wheel: sent 27500 pulses (SIMULATED axle sensor)

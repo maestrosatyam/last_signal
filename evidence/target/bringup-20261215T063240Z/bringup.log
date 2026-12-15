@@ -1,0 +1,11 @@
+[06:32:40] host: Linux 7.0.0-48-generic x86_64; QNX_HOST=/home/shivam/qnx800/host/linux/x86_64 QNX_TARGET=/home/shivam/qnx800/target/qnx
+[06:32:40] qcc variants saved (7 lines)
+[06:32:40] build: qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -o /home/shivam/projects/DevPost-QNXGlobal-2026/evidence/target/bringup-20261215T063240Z/pulse_probe.gcc_ntox86_64 /home/shivam/projects/DevPost-QNXGlobal-2026/tools/qnx/pulse_probe.c
+c2b4fc8065a38890bb4dd553c6e4d5d0b6d62b801da8090842d0bab4dd3a1ace  /home/shivam/projects/DevPost-QNXGlobal-2026/evidence/target/bringup-20261215T063240Z/pulse_probe.gcc_ntox86_64
+/home/shivam/projects/DevPost-QNXGlobal-2026/evidence/target/bringup-20261215T063240Z/pulse_probe.gcc_ntox86_64: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=e8827611420693f829844737119c9d2b, with debug_info, not stripped
+[06:32:40] build: qcc -Vgcc_ntoaarch64le -Wall -Wextra -O2 -o /home/shivam/projects/DevPost-QNXGlobal-2026/evidence/target/bringup-20261215T063240Z/pulse_probe.gcc_ntoaarch64le /home/shivam/projects/DevPost-QNXGlobal-2026/tools/qnx/pulse_probe.c
+354b0c49975adbfed34d3b6f253bc27dd9cf1a9b3dc8540bfd88485f91285104  /home/shivam/projects/DevPost-QNXGlobal-2026/evidence/target/bringup-20261215T063240Z/pulse_probe.gcc_ntoaarch64le
+/home/shivam/projects/DevPost-QNXGlobal-2026/evidence/target/bringup-20261215T063240Z/pulse_probe.gcc_ntoaarch64le: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=e7c0c1ec92132d30edd7a9a3b5afe9ca, with debug_info, not stripped
+[06:32:40] mkqnximage --type=qemu --arch=x86_64 in /home/shivam/qnxvm/x86_64
+[06:32:52] booting headless
+[06:37:56] FAIL: target never reported an IP (see output/qemu.out)

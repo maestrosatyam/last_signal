@@ -1,0 +1,406 @@
+{
+ "schema": "lastsignal-bench-run/1",
+ "run_id": "film-20261215T0834ZB3",
+ "status": "complete",
+ "platform_label": "QNX 8.0 on QEMU/KVM (x86_64, 1 vCPU), secpol secure (target/secpol/lastsignal.policy); film take, recorders active",
+ "source": "qnx-qemu",
+ "seed": 1,
+ "scenario_file": "host/bench/scenarios/approach.json",
+ "scenario": {
+  "name": "approach",
+  "doc": "Seeded A/B/C run definition for host/bench/run.py. Interference times t are seconds after run.py launches lsrun (relay marker 'plant_start_approx'; the plant starts once its predecessors in the plan are ready), each shifted by a seeded uniform jitter of +/- jitter_s. {bin} {dir} {track} {web} {source} {seed} {remaining_s} are substituted. Every value used is copied into run.json.",
+  "remote_dir": "/data/lastsignal",
+  "remote_log_dir": "/tmp/lastsignal-bench",
+  "plant_scenario": "approach",
+  "track": "target/plant/tracks/approach.txt",
+  "web": "host/web",
+  "approaches": 2,
+  "approach_duration_s": 85,
+  "settle_s": 3,
+  "jitter_s": 0.5,
+  "exporter_port": 9100,
+  "dmi_port": 8080,
+  "seqloop_dmi_port": 9200,
+  "binaries": [
+   "lsrun",
+   "seqloop",
+   "odo",
+   "brake",
+   "enforcer",
+   "vitalwd",
+   "plant",
+   "exporter",
+   "dmi",
+   "das",
+   "stress"
+  ],
+  "kill_names": [
+   "lsrun",
+   "stress",
+   "das",
+   "dmi",
+   "exporter",
+   "plant",
+   "enforcer",
+   "seqloop",
+   "vitalwd",
+   "brake",
+   "odo"
+  ],
+  "plans": {
+   "A": "target/lsrun/plan_baseline.txt",
+   "B": "target/lsrun/plan_isolated.txt",
+   "C": "target/lsrun/plan_isolated.txt"
+  },
+  "plan_edits": {
+   "plant": "append: --seed {seed}",
+   "exporter": "append: --out /dev/shmem/lsbench_exporter-target.ndjson --run-id {run_id} --condition {cond}"
+  },
+  "lsrun": "on -T launcher_t -p 30r {bin}/lsrun --plan {plan} --bin {bin} --web {web} --source {source} --scenario {scenario} --track {track} --seed {seed}",
+  "lsrun_no_secpol": "on -p 30r {bin}/lsrun --plan {plan} --bin {bin} --web {web} --source {source} --scenario {scenario} --track {track} --seed {seed} --no-secpol",
+  "interference": {
+   "A": [
+    {
+     "t": 4.0,
+     "label": "display_stall",
+     "action": "host_stall_tcp",
+     "port": "{seqloop_dmi_port}",
+     "send": "",
+     "note": "a display client connects to seqloop's in-line DMI port and stops reading (seqloop writes to it every cycle)"
+    },
+    {
+     "t": 8.0,
+     "label": "das_misbehave",
+     "action": "ssh_bg",
+     "cmd": "{on_das} {bin}/das --misbehave --misbehave-period 5 --slow-ms {das_slow_ms} --prio 21",
+     "note": "separate das process; tries open(/dev/brake) and name_open(enforcer)"
+    },
+    {
+     "t": 10.0,
+     "label": "stress_on",
+     "action": "ssh_bg",
+     "cmd": "{on_stress} {bin}/stress --threads 8 --prio 11 --prio-spread --ipc-pairs 2 --duration {remaining_s}"
+    }
+   ],
+   "B": [
+    {
+     "t": 4.0,
+     "label": "display_stall",
+     "action": "host_stall_tcp",
+     "port": "{dmi_port}",
+     "send": "GET /events HTTP/1.1\r\nHost: dmi\r\nAccept: text/event-stream\r\n\r\n",
+     "note": "an SSE display client connects to the dmi and stops reading"
+    },
+    {
+     "t": 6.0,
+     "label": "dmi_kill",
+     "action": "ssh",
+     "cmd": "slay -s KILL -f dmi",
+     "note": "kill -9 the display process; lsrun restarts it after --restart-ms"
+    },
+    {
+     "t": 8.0,
+     "label": "das_misbehave",
+     "action": "ssh_bg",
+     "cmd": "{on_das} {bin}/das --misbehave --misbehave-period 5 --slow-ms {das_slow_ms} --prio 21",
+     "note": "second das instance, ARTIFICIAL slow inference + misbehave test mode"
+    },
+    {
+     "t": 10.0,
+     "label": "stress_on",
+     "action": "ssh_bg",
+     "cmd": "{on_stress} {bin}/stress --threads 8 --prio 11 --prio-spread --ipc-pairs 2 --duration {remaining_s}"
+    }
+   ],
+   "C": []
+  },
+  "das_slow_ms": 400,
+  "on_das": "on -T das_t -p 21r",
+  "on_das_no_secpol": "on -p 21r",
+  "on_stress": "on -T stress_t -p 15r",
+  "on_stress_no_secpol": "on -p 15r",
+  "load_description": "stress: 8 spinning threads SCHED_RR prio 11..20 (--prio-spread) + 2 IPC request/reply pairs, from t=10 s to the end of the approach; plus das --slow-ms 400 (ARTIFICIAL) --misbehave (RR 21) from t=8 s",
+  "asymmetries": [
+   "A has no separate display process to kill: the display fault in A is the stalled display client only (seqloop renders the DMI in-line). B gets the same stalled client plus kill -9 of the dmi at t=6 s.",
+   "A calls the real advisor in-line (seqloop links das_mlp); seqloop's --das-slow-at-ms/--das-delay-ms apply the same artificial 400 ms slow-advisor fault at t=8 s that B's separate das process receives (labelled artificial in both).",
+   "C runs the B process set with no interference: it is the control, not a third design.",
+   "A uses brake -s trust (brake trusts the client's standstill claim) because /dev/odo is served by seqloop itself; B/C use brake's default odo standstill check (target/brake/brake.c header)."
+  ],
+  "plan_inserts": {
+   "A": {
+    "before": "seqloop",
+    "lines": [
+     "brake      brake_t      52   f   no      /dev/brake                              @BIN@/brake -s trust",
+     "vitalwd    vitalwd_t    54   f   no      /dev/name/local/lastsignal/vitalwd      @BIN@/vitalwd"
+    ],
+    "why": "seqloop exits if /dev/brake cannot be opened and heartbeats to vitalwd, but plan_baseline.txt starts neither; brake.c says to use -s trust for baseline-A (in A, /dev/odo is served by seqloop, which starts after brake). Inserted only if the plan does not already start them."
+   }
+  },
+  "interference_timing_note": "All interference starts by t=10 s and is held to the end of the approach; supervision intervenes ~25-30 s after the plant starts (scenario 'approach': 2.5 km before the red S3 at 155 km/h, notch 2 held, reaching ~160 km/h), so the display stall/kill, the advisor attack and the CPU load are all active before and during the braking intervention and the stop. stats.py reports lateness separately for the full-interference window (from the last interference start to the end of the approach).",
+  "exporter_out_note": "The exporter's target-side copy is written to /dev/shmem (RAM, served by procnto) and copied to the log dir after the approach, so the exporter never waits on the disk driver (devb-eide workers run at RR 10, below the load). The slice3-B truth-ring drops were caused by the exporter resetting itself to RR 9 (below the load) despite `on -p 22r`; fixed in exporter.c (it now keeps the launcher's priority).",
+  "das_test_priority_note": "The misbehave-test das instance runs at RR 21: above the stress load (11..20), below the exporter (22) and every vital process (>= 50); its 400 ms slow-down is a sleep, not CPU. At RR 10 it was starved by the load and attempted only once, before the intervention. The plan's normal das stays at RR 10."
+ },
+ "load": "stress: 8 spinning threads SCHED_RR prio 11..20 (--prio-spread) + 2 IPC request/reply pairs, from t=10 s to the end of the approach; plus das --slow-ms 400 (ARTIFICIAL) --misbehave (RR 21) from t=8 s",
+ "asymmetries": [
+  "A has no separate display process to kill: the display fault in A is the stalled display client only (seqloop renders the DMI in-line). B gets the same stalled client plus kill -9 of the dmi at t=6 s.",
+  "A calls the real advisor in-line (seqloop links das_mlp); seqloop's --das-slow-at-ms/--das-delay-ms apply the same artificial 400 ms slow-advisor fault at t=8 s that B's separate das process receives (labelled artificial in both).",
+  "C runs the B process set with no interference: it is the control, not a third design.",
+  "A uses brake -s trust (brake trusts the client's standstill claim) because /dev/odo is served by seqloop itself; B/C use brake's default odo standstill check (target/brake/brake.c header)."
+ ],
+ "clock": "target CLOCK_MONOTONIC ns (ls_now_ns) in every t_ns; host UTC only in markers/logs",
+ "host": {
+  "label": "QEMU/KVM on i7-3610QM, thermal-limited laptop",
+  "uname": "Linux satyam 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 ",
+  "cpu": "Intel(R) Core(TM) i7-3610QM CPU @ 2.30GHz",
+  "python": "3.8.8",
+  "qemu": [
+   "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+  ],
+  "git_head": "b0719d0f88b8b426fa8c514a01511da7dcded7af",
+  "git_dirty_files": 10,
+  "thermal_start_c": {
+   "acpitz": 74.0,
+   "x86_pkg_temp": 79.0
+  },
+  "thermal_end_c": {
+   "acpitz": 83.0,
+   "x86_pkg_temp": 81.0
+  }
+ },
+ "target": {
+  "uname": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
+  "pidin_info": "CPU:X86_64 Release:8.0.0  FreeMem:859MB/1023MB BootTime:Dec 15 08:33:42 UTC 2026\nProcesses: 27, Threads: 114\nProcessor1: 197294 Core i7/5/3 Stepping 9 2294MHz FPU",
+  "date_utc": "Tue Dec 15 08:34:03 GMT 2026",
+  "uptime": "sh: uptime: cannot execute - No such file or directory",
+  "secpol_check": "total 0\nsecpolmonitor: illegal option -- h\nNothing to do, none of the options -a, -p or -u were specified",
+  "deployed_sha256_raw": "SHA2-256(brake)= 6d81e6dda6608c1c866cb8b8718cd172112953e67b7198fc1a86cfc404e368f5\nSHA2-256(das)= 27142b3220590d50f05ebd0681a1c2f3e35d9c52b765c2102ceaeb92b1bf34f0\nSHA2-256(dmi)= eed33857ec57dadf89361a93ab8675ed1118bfa544fa956720873e0128c316e5\nSHA2-256(enforcer)= afee36b9216e4357fb74441a89a8fab1604aad22056e7be1d3feed881e658efe\nSHA2-256(exporter)= e8b01a09c1f26d96b1d5de042f49a16897a05f5bce70a441d0b62804cf405471\nSHA2-256(lsrun)= 10c77d62a057e30a8734feb0bbbe5d347942f2c2e39594b0f0e8164b066383f4\nSHA2-256(odo)= 81b4a23deba23efb5408aee9976503ce200f5d637630c1906f735257ec4ca0b1\nSHA2-256(plant)= 9981e54369991c60eddd6255a96c3e71724aa7fc95db4b8a8e28f12e4052f595\nSHA2-256(seqloop)= 33aa81145fa8387896cd158de18413bd3ac28e987c03b8480aca25bdac8a21ef\nSHA2-256(stress)= f64edf1b21d59e279693f105814427f188dc7d8996ea66677ea2b069d19cdf56\nSHA2-256(vitalwd)= 9bcbed6acde882c15b3b664b7129f71334ddc747f8974c772265b8926b135002"
+ },
+ "binaries": {
+  "lsrun": {
+   "sha256": "10c77d62a057e30a8734feb0bbbe5d347942f2c2e39594b0f0e8164b066383f4",
+   "bytes": 124264,
+   "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=da695c0b8395c11400dd2f51762ababa, with debug_info, not stripped"
+  },
+  "seqloop": {
+   "sha256": "33aa81145fa8387896cd158de18413bd3ac28e987c03b8480aca25bdac8a21ef",
+   "bytes": 191896,
+   "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=5fd15c036e5a4e499e33fb594014dfcf, with debug_info, not stripped"
+  },
+  "odo": {
+   "sha256": "81b4a23deba23efb5408aee9976503ce200f5d637630c1906f735257ec4ca0b1",
+   "bytes": 132792,
+   "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=67d21319691aa65046c5a93a069f8f8e, with debug_info, not stripped"
+  },
+  "brake": {
+   "sha256": "6d81e6dda6608c1c866cb8b8718cd172112953e67b7198fc1a86cfc404e368f5",
+   "bytes": 133408,
+   "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=480cebb2b3d6ced52b7abf272bcbed71, with debug_info, not stripped"
+  },
+  "enforcer": {
+   "sha256": "afee36b9216e4357fb74441a89a8fab1604aad22056e7be1d3feed881e658efe",
+   "bytes": 131648,
+   "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=deb98d5d1e7dbd11d2ba9afc87b02791, with debug_info, not stripped"
+  },
+  "vitalwd": {
+   "sha256": "9bcbed6acde882c15b3b664b7129f71334ddc747f8974c772265b8926b135002",
+   "bytes": 118656,
+   "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=388dbcda7427998ae85aa71e62864c64, with debug_info, not stripped"
+  },
+  "plant": {
+   "sha256": "9981e54369991c60eddd6255a96c3e71724aa7fc95db4b8a8e28f12e4052f595",
+   "bytes": 163832,
+   "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=406f1d9a8c068473c7fb1debfb04afdd, with debug_info, not stripped"
+  },
+  "exporter": {
+   "sha256": "e8b01a09c1f26d96b1d5de042f49a16897a05f5bce70a441d0b62804cf405471",
+   "bytes": 199712,
+   "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=7abce820c3a34bef8f48be4def29faf2, with debug_info, not stripped"
+  },
+  "dmi": {
+   "sha256": "eed33857ec57dadf89361a93ab8675ed1118bfa544fa956720873e0128c316e5",
+   "bytes": 255192,
+   "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=d8e422a232ab6487b280c172aacc713c, with debug_info, not stripped"
+  },
+  "das": {
+   "sha256": "27142b3220590d50f05ebd0681a1c2f3e35d9c52b765c2102ceaeb92b1bf34f0",
+   "bytes": 156896,
+   "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=9cd575486f3b5dcbf934c4f5d775c875, with debug_info, not stripped"
+  },
+  "stress": {
+   "sha256": "f64edf1b21d59e279693f105814427f188dc7d8996ea66677ea2b069d19cdf56",
+   "bytes": 112816,
+   "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=190bfda95d5973964261aad9952cd3a3, with debug_info, not stripped"
+  }
+ },
+ "conditions": {
+  "B": {
+   "description": "isolated + interference",
+   "plan": "B/plan_B.txt",
+   "approaches": [
+    {
+     "approach": 1,
+     "markers": {
+      "start": {
+       "line": 0,
+       "label": "approach_start",
+       "host_utc": "2026-12-15T08:34:07.647+00:00",
+       "clock": "host",
+       "approach": 1,
+       "seed": 1
+      },
+      "plant": {
+       "line": 0,
+       "label": "plant_start_approx",
+       "host_utc": "2026-12-15T08:34:07.951+00:00",
+       "clock": "host",
+       "approach": 1,
+       "note": "lsrun launched; plant starts after its predecessors are ready"
+      },
+      "end": {
+       "line": 17561,
+       "label": "approach_end",
+       "host_utc": "2026-12-15T08:35:32.955+00:00",
+       "clock": "host",
+       "approach": 1
+      }
+     },
+     "interference": [
+      {
+       "label": "display_stall",
+       "t_planned_s": 3.857,
+       "action": "host_stall_tcp",
+       "host_utc": "2026-12-15T08:34:11.810+00:00",
+       "note": "an SSE display client connects to the dmi and stops reading",
+       "port": "8080",
+       "result": "connected",
+       "marker": {
+        "line": 0,
+        "label": "display_stall",
+        "host_utc": "2026-12-15T08:34:11.811+00:00",
+        "clock": "host",
+        "approach": 1,
+        "t_planned_s": 3.857
+       }
+      },
+      {
+       "label": "dmi_kill",
+       "t_planned_s": 5.532,
+       "action": "ssh",
+       "host_utc": "2026-12-15T08:34:13.483+00:00",
+       "note": "kill -9 the display process; lsrun restarts it after --restart-ms",
+       "cmd": "slay -s KILL -f dmi",
+       "rc": 1,
+       "marker": {
+        "line": 120,
+        "label": "dmi_kill",
+        "host_utc": "2026-12-15T08:34:13.618+00:00",
+        "clock": "host",
+        "approach": 1,
+        "t_planned_s": 5.532
+       }
+      },
+      {
+       "label": "das_misbehave",
+       "t_planned_s": 8.132,
+       "action": "ssh_bg",
+       "host_utc": "2026-12-15T08:34:16.084+00:00",
+       "note": "second das instance, ARTIFICIAL slow inference + misbehave test mode",
+       "cmd": "on -T das_t -p 21r /data/lastsignal/bin/das --misbehave --misbehave-period 5 --slow-ms 400 --prio 21",
+       "rc": 0,
+       "marker": {
+        "line": 948,
+        "label": "das_misbehave",
+        "host_utc": "2026-12-15T08:34:16.388+00:00",
+        "clock": "host",
+        "approach": 1,
+        "t_planned_s": 8.132
+       }
+      },
+      {
+       "label": "stress_on",
+       "t_planned_s": 10.341,
+       "action": "ssh_bg",
+       "host_utc": "2026-12-15T08:34:18.292+00:00",
+       "note": null,
+       "cmd": "on -T stress_t -p 15r /data/lastsignal/bin/stress --threads 8 --prio 11 --prio-spread --ipc-pairs 2 --duration 74",
+       "rc": 0,
+       "marker": {
+        "line": 1606,
+        "label": "stress_on",
+        "host_utc": "2026-12-15T08:34:18.595+00:00",
+        "clock": "host",
+        "approach": 1,
+        "t_planned_s": 10.341
+       }
+      }
+     ],
+     "relay_health_at_end": {
+      "ok": true,
+      "role": "bench relay",
+      "exporter": "127.0.0.1:9100",
+      "exporter_connected": true,
+      "connects": 187,
+      "raw_lines": 17562,
+      "bytes": 4770873,
+      "source": "qnx-qemu",
+      "sources": [
+       "qnx-qemu"
+      ],
+      "types": {
+       "run": 1,
+       "aspects": 81,
+       "tick": 7611,
+       "truth": 7973,
+       "cycle": 1595,
+       "health": 160,
+       "metrics": 80,
+       "event": 61
+      },
+      "sse_clients": 1,
+      "sse_dropped": 0,
+      "partial_discarded": 0,
+      "last_rx_age_s": 0.0009696483612060547,
+      "run_id": "film-20261215T0834ZB3",
+      "condition": "B",
+      "out": "/home/shivam/projects/DevPost-QNXGlobal-2026/evidence/runs/film-20261215T0834ZB3/B",
+      "refused": null
+     },
+     "thermal_c": {
+      "acpitz": 76.0,
+      "x86_pkg_temp": 82.0
+     }
+    }
+   ],
+   "started_utc": "2026-12-15T08:34:05.988+00:00",
+   "relay_exit": 0,
+   "ended_utc": "2026-12-15T08:35:35.977+00:00",
+   "raw_sha256": "efb6e933586c6ffb0f0459636af3fd2a739f5a25ac212531081fc53f336d5114",
+   "raw_lines": 17578
+  }
+ },
+ "secpol": true,
+ "started_utc": "2026-12-15T08:34:02.820+00:00",
+ "dry_run": false,
+ "conditions_requested": [
+  "B"
+ ],
+ "lock_status": "HELD {\"owner\": \"bench-operator\", \"pid\": 15487, \"start_ticks\": \"4070731\", \"acquired_utc\": \"2026-12-14T17:10:52+00:00\", \"replaced\": null}",
+ "qcc": {
+  "path": null,
+  "variant": "gcc_ntox86_64",
+  "version": "qcc not on PATH (source qnxsdp-env.sh)"
+ },
+ "thermal_pauses": [
+  {
+   "condition": "B",
+   "approach": 1,
+   "waited_s": 0.0,
+   "limit_c": 75.0,
+   "after_c": {
+    "acpitz": 71.0,
+    "x86_pkg_temp": 68.0
+   }
+  }
+ ],
+ "ended_utc": "2026-12-15T08:35:36.001+00:00"
+}

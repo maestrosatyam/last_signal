@@ -1,0 +1,8 @@
+$ for p in odo wheel loop display hog rogue; do slay $p; done; rm -f /dev/shmem/cl_status /tmp/d.log /tmp/cl_display.log
+slay: Unable to find process 'odo'
+slay: Unable to find process 'wheel'
+slay: Unable to find process 'loop'
+slay: Unable to find process 'display'
+slay: Unable to find process 'hog'
+slay: Unable to find process 'rogue'
+rc=0

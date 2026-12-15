@@ -1,0 +1,3 @@
+# mkqnximage local/snippets/post_start.custom fragment: start LAST SIGNAL after networking.
+# Launcher runs as launcher_t at RR 30; it starts everything else with `on -T <type>`.
+on -T launcher_t -p 30r /data/lastsignal/bin/lsrun --plan /data/lastsignal/plan_isolated.txt --source qnx-qemu --scenario approach --track /data/lastsignal/tracks/approach.txt --web /data/lastsignal/web &

@@ -1,0 +1,11 @@
+# Vital-path host unit tests (HOST LINUX ONLY — not QNX target evidence)
+utc: 2026-12-14T17:57:20Z
+commit: 22b4f7a
+cmd: make -C target TARGET=host test
+PASS odo+stats: 31 checks, 0 failures
+PASS proto+brake: 60 checks, 0 failures
+PASS ring: 55 checks, 0 failures
+PASS supervision: 73 checks, 0 failures
+PASS track: 88 checks, 0 failures
+PASS vital-core: 64 checks, 0 failures
+ALL HOST TESTS PASSED (6 suites, host Linux)

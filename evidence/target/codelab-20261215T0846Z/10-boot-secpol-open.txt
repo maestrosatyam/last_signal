@@ -1,0 +1,9 @@
+++ bash tools/qnx/run_qemu.sh /home/shivam/cl-qemu/img start
+started pid 19529 (-smp 2); console log: /home/shivam/cl-qemu/img/output/qemu.out
+$ ssh root@$TARGET "uname -a; ls /dev/secpolgenerate"
+QNX clqnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+control
+errors
+policy
+request
+unused

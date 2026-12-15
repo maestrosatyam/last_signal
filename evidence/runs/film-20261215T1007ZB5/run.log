@@ -1,0 +1,7 @@
+[2026-12-15T10:07:34.469+00:00] target: QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[2026-12-15T10:07:37.295+00:00] condition B approach 1/1
+[2026-12-15T10:07:42.612+00:00] B/1 display_stall at +3.9s: connected
+[2026-12-15T10:07:44.412+00:00] B/1 dmi_kill at +5.5s: 1
+[2026-12-15T10:07:47.189+00:00] B/1 das_misbehave at +8.1s: 0
+[2026-12-15T10:07:49.396+00:00] B/1 stress_on at +10.3s: 0
+[2026-12-15T10:09:03.774+00:00] WARN fetch /tmp/lastsignal-bench/*: scp: Connection closed
