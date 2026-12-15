@@ -1,5 +1,7 @@
 # LAST SIGNAL
 
+[![host-tests](https://github.com/maestrosatyam/last_signal/actions/workflows/host-tests.yml/badge.svg)](https://github.com/maestrosatyam/last_signal/actions/workflows/host-tests.yml)
+
 **An onboard train-protection computer on QNX 8.0, built to keep its supervision loop and wheel-pulse odometry on time while the rest of the cab computer fails. We break everything around it and measure whether it does.**
 
 > **Status:** built with QNX SDP 8.0 and run on QNX 8.0 under QEMU x86_64. Final measured run: [`evidence/runs/final-20261215T0741Z`](evidence/runs/final-20261215T0741Z/), with secpol enforcing, built from commit `cb70934` sources ([`WHERE-THIS-RAN.md`](evidence/runs/final-20261215T0741Z/WHERE-THIS-RAN.md)).
@@ -13,7 +15,7 @@
 | Target | QNX 8.0 on QEMU/KVM x86_64, image built with `mkqnximage --secpol=secure`. The final run used **1 vCPU**: 2 vCPUs overheated the laptop. This is the only target we ran on |
 | Toolchain | `qcc -Vgcc_ntox86_64` (GCC 12.2.0), from QNX SDP 8.0 ([`evidence/target/toolchain/`](evidence/target/toolchain/)) |
 | Host | Ubuntu 26.04 on an Intel i7-3610QM laptop (2012, thermal-limited), QEMU 10.2.1 with KVM |
-| Demo video | ⟦URL: public YouTube link, under 3:00⟧ |
+| Demo video | 2:45 film, linked from the Devpost entry (narrated captures of the QNX runs; the key sequence is a labelled 1× replay of a recorded run) |
 | Codelab | **https://maestrosatyam.github.io/last_signal/docs/codelab/** (source: [`docs/codelab/codelab.md`](docs/codelab/codelab.md)) |
 | Licence | Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)) |
 
@@ -23,6 +25,15 @@
 - [`evidence/target/vitalwd-drill-20261215T0804Z/README.md`](evidence/target/vitalwd-drill-20261215T0804Z/README.md) is the watchdog drill: the enforcer frozen with SIGSTOP, the watchdog trips, and the emergency brake latches.
 - [`evidence/target/bringup-20261215T0643Z-qemu/`](evidence/target/bringup-20261215T0643Z-qemu/) holds the target identity (`QNX … 8.0.0 … x86_64`) and a native pulse probe built with `qcc -Vgcc_ntox86_64`: "QNX pulse round-trip PASS".
 - [`evidence/target/toolchain/`](evidence/target/toolchain/) has the `qcc -V` variants (GCC 12.2.0) and the sha256 of all 11 programs, built with `-Werror`.
+
+
+**Developer quick start (no QNX licence needed):**
+
+```bash
+make test     # every host test: vital core, platform/devsim, bench, UI model (~20 s)
+make replay   # recompute the published QNX results from the committed raw target data
+make qnx      # with QNX SDP 8.0: source ~/qnx800/qnxsdp-env.sh, then build all 11 target programs
+```
 
 ---
 
@@ -151,7 +162,7 @@ cd host/bench && python3 run.py --target 127.0.0.1 --ssh-port 10022 --conditions
 
 `run.py` copies the binaries over ssh, starts each condition through `lsrun` with the seeded interference script ([`host/bench/scenarios/approach.json`](host/bench/scenarios/approach.json)), records the raw exporter stream, and writes everything to `evidence/runs/<run_id>/`, including the target identity in `run.json`. `--no-lock-check` skips a heavy-job lock that only matters on our shared laptop. The skip is recorded. The secpol image (generation, merge, checks) is documented in [`evidence/target/secpol-20261215T0711Z/README.md`](evidence/target/secpol-20261215T0711Z/README.md).
 
-`bash host/bench/repro.sh` wraps the same steps (image build, `run_qemu.sh`, port 10022, run, stats, charts) in one command. It is the documented path, but it has not been run end to end: the final run's bench steps were run individually. On a machine other than ours, run `python3 ops/lock.py acquire judge $$` first (run.py refuses to start unless that lock is HELD), or pass `--no-lock-check` to run.py in the individual steps above.
+`bash host/bench/repro.sh` wraps the same steps (image build, `run_qemu.sh`, port 10022, run, stats, charts) in one command. It is the documented path, but it has not been run end to end: the final run's bench steps were run individually. (`--no-lock-check` is accepted but no longer needed; the heavy-job lock is opt-in with `--lock-check`.)
 
 ### 3. Look at the UI without QNX (development harness, not evidence)
 
@@ -280,6 +291,8 @@ tests/              host unit tests for target/common
 docs/               SPEC, ARCHITECTURE, STREAM, IMPACT, codelab/, diagrams/, pi/ (unexecuted plan)
 evidence/           real artifacts only: runs/ (final + slices), target/ (identity, toolchain, secpol, drill), host/
 tools/qnx/          SDP install helper, QEMU boot (run_qemu.sh), target ssh (tssh.sh)
+Makefile            make test | qnx | replay | codelab
+.github/workflows/  CI: host tests + replay of the published run on every push
 film/               demo film sources (script, narration SSML, original score)
 ```
 

@@ -13,8 +13,8 @@ run the seeded interference timeline, wait, stop everything, fetch target logs.
 Afterwards stats.py and charts.py run on the run directory.
 
 Honesty and safety:
-  * requires the laptop heavy-job lock to be HELD (on a shared machine); refuses otherwise
-    unless --no-lock-check is given (recorded in run.json).
+  * optional --lock-check: on a shared machine, refuse to run unless the heavy-job lock
+    (ops/lock.py) is HELD; the lock status is recorded in run.json either way.
   * refuses to keep results if the stream source is devsim (relay exits 3): the run is
     marked REFUSED and no stats are written.
   * never types passwords: ssh runs with BatchMode=yes (key auth or an empty root
@@ -173,14 +173,14 @@ class Runner:
 
     # ---- preflight -------------------------------------------------------------------------
     def preflight(self):
-        if not self.a.no_lock_check:
+        if self.a.lock_check and not self.a.no_lock_check:
             rc, out = sh([sys.executable, os.path.join(REPO, "ops", "lock.py"), "status"])
             self.manifest["lock_status"] = out.strip()
             if not out.startswith("HELD"):
                 raise RuntimeError("heavy-job lock is not HELD (%s). Acquire it first: "
                                    "python3 ops/lock.py acquire <owner> <pid>" % out.strip())
         else:
-            self.manifest["lock_status"] = "NOT CHECKED (--no-lock-check)"
+            self.manifest["lock_status"] = "NOT CHECKED (lock check is opt-in: --lock-check)"
         bdir = os.path.join(REPO, "target", "build", self.a.arch)
         missing = [b for b in self.sc["binaries"] if not os.path.isfile(os.path.join(bdir, b))]
         if missing and not self.dry:
@@ -501,7 +501,8 @@ def main(argv=None):
     ap.add_argument("--run-id")
     ap.add_argument("--dry-run", action="store_true", help="print the plan and commands; touch nothing on the target")
     ap.add_argument("--no-stats", action="store_true")
-    ap.add_argument("--no-lock-check", action="store_true")
+    ap.add_argument("--lock-check", action="store_true", help="refuse to run unless ops/lock.py is HELD (shared machines)")
+    ap.add_argument("--no-lock-check", action="store_true", help=argparse.SUPPRESS)  # kept for older command lines
     a = ap.parse_args(argv)
     if a.source.lower() == "devsim":
         print("run.py: refusing --source devsim (DEV ONLY; never evidence)", file=sys.stderr)

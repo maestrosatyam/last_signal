@@ -1,0 +1,20 @@
+name: host-tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Host tests (portable vital core, platform, bench, UI model)
+        run: make test
+      - name: Replay the published QNX run from committed raw data
+        run: make replay
