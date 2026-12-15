@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep a QNX safety loop on time when everything else fails · QNX 8.0 codelab</title>
+<meta name="description" content="A hands-on QNX 8.0 codelab: resource managers, timer pulses, priority inheritance and secpol on QEMU.">
+<style>
+:root{--bg:#f6f8fb;--panel:#fff;--ink:#1b2430;--muted:#5b6778;--line:#e2e7ef;--accent:#d8262d;--accent2:#1f5fbf;--code:#0d1117;--side:300px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;color:var(--ink);background:var(--bg)}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;height:60px;padding:0 20px;background:#0b111b;color:#eef3f8;box-shadow:0 1px 0 #000}
+header .mark{width:14px;height:26px;border:2px solid #eef3f8;border-radius:8px;position:relative;flex:none}
+header .mark:after{content:"";position:absolute;left:2px;top:3px;width:6px;height:6px;border-radius:50%;background:#ff3a30}
+header .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .meta{margin-left:auto;font-size:13px;color:#a9b6c6;white-space:nowrap}
+header a{color:#9cc3ff;text-decoration:none;margin-left:16px}
+#menu{display:none;background:none;border:0;color:#eef3f8;font-size:22px;cursor:pointer}
+.progress{position:sticky;top:60px;z-index:9;height:3px;background:var(--line)}.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.wrap{display:flex;max-width:1280px;margin:0 auto}
+nav{position:sticky;top:63px;align-self:flex-start;width:var(--side);height:calc(100vh - 63px);overflow:auto;padding:18px 10px 24px 16px;border-right:1px solid var(--line);background:var(--panel)}
+nav .total{font-size:13px;color:var(--muted);padding:0 8px 10px}
+nav ol{list-style:none;margin:0;padding:0}
+nav a{display:grid;grid-template-columns:28px 1fr auto;align-items:start;gap:8px;padding:9px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35}
+nav a:hover{background:#f0f3f8}
+nav .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1.5px solid #b9c3d1;font-size:12px;color:var(--muted)}
+nav .mins{font-size:12px;color:var(--muted);padding-top:3px}
+nav a.done .num{background:#e9eef6;border-color:#e9eef6}
+nav a.active{background:#fdecec}nav a.active .num{background:var(--accent);border-color:var(--accent);color:#fff}nav a.active .name{font-weight:600}
+main{flex:1;min-width:0;padding:28px 40px 80px}
+.step{display:none;max-width:860px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px 38px 26px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.step.on{display:block}.step{scroll-margin-top:90px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 18px}.chips span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:#eef2f7;color:#3c4757}
+.vlist{margin:.3em 0 .4em;padding-left:1.1em}.vlist li{margin:.25em 0}details{margin:10px 0}details summary{cursor:pointer;color:var(--accent2);font-size:14px}.verified details{font-size:13.5px}
+figure.arch{margin:18px 0 22px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe}figure.arch{overflow-x:auto}figure.arch svg{width:100%;min-width:640px;height:auto;display:block}figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.hl pre,main pre{padding-top:40px}
+nav h4{margin:0 8px 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}nav .foot{margin:16px 8px 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px}nav .foot a{display:inline;padding:0;color:var(--accent2)}
+p code,li code,td code{white-space:nowrap}.obs-label + .hl,.obs-label + pre{box-shadow:inset 4px 0 0 #2ea36b}
+@media print{header,nav,.progress,.pager,.copy{display:none!important}.step{display:block!important;border:0;box-shadow:none;page-break-after:always}main{padding:0}}
+.stephead{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+h2{font-size:30px;line-height:1.2;margin:6px 0 18px}h3{font-size:20px;margin:28px 0 8px}
+a{color:var(--accent2)}code{font-family:ui-monospace,SFMono-Regular,"DejaVu Sans Mono",Menlo,monospace;font-size:.9em;background:#eef2f7;padding:1px 5px;border-radius:5px}
+.hl,pre{position:relative;margin:14px 0 18px;border-radius:10px;background:var(--code)!important;overflow:auto}
+.hl pre,pre{margin:0;padding:16px 18px;color:#e6edf3;font-size:13.5px;line-height:1.55}.hl pre code,pre code{background:none;padding:0;color:inherit}
+.copy{position:absolute;top:8px;right:8px;font:12px system-ui;color:#c9d4e1;background:#1f2937;border:1px solid #334155;border-radius:6px;padding:3px 9px;cursor:pointer;opacity:.85}.copy:hover{opacity:1}
+blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--accent2);background:#f1f6ff;border-radius:0 8px 8px 0;color:#24324a}blockquote p{margin:.3em 0}
+.obs-label{margin:18px 0 -6px;font-size:14px;color:var(--muted)}.badge{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:999px;background:#e7f7ee;color:#137a3c;font-size:11.5px;font-weight:700;letter-spacing:.05em}
+.verified{margin:4px 0 22px;padding:14px 18px;border:1px solid #cfe9d9;background:#f3fbf6;border-radius:12px;font-size:14.5px;color:#26443a}.verified .vtitle{font-weight:700;color:#137a3c;margin-bottom:4px}.verified p{margin:.35em 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:#f3f6fa}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.btn{display:inline-block;padding:10px 16px;border-radius:9px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+@media (max-width:900px){#menu{display:block}header .meta{display:none}nav{position:fixed;left:0;top:63px;z-index:20;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 18px rgba(0,0,0,.12)}nav.open{transform:none}main{padding:16px 10px 60px}.step{padding:20px 18px}h2{font-size:24px}}
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #6e7681 }
+.hl { background: #0d1117; color: #E6EDF3 }
+.hl .c { color: #8B949E; font-style: italic } /* Comment */
+.hl .err { color: #F85149 } /* Error */
+.hl .esc { color: #E6EDF3 } /* Escape */
+.hl .g { color: #E6EDF3 } /* Generic */
+.hl .k { color: #FF7B72 } /* Keyword */
+.hl .l { color: #A5D6FF } /* Literal */
+.hl .n { color: #E6EDF3 } /* Name */
+.hl .o { color: #FF7B72; font-weight: bold } /* Operator */
+.hl .x { color: #E6EDF3 } /* Other */
+.hl .p { color: #E6EDF3 } /* Punctuation */
+.hl .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.hl .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.hl .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.hl .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.hl .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.hl .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #FFA198 } /* Generic.Error */
+.hl .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.hl .go { color: #8B949E } /* Generic.Output */
+.hl .gp { color: #8B949E } /* Generic.Prompt */
+.hl .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #79C0FF } /* Generic.Subheading */
+.hl .gt { color: #FF7B72 } /* Generic.Traceback */
+.hl .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.hl .kc { color: #79C0FF } /* Keyword.Constant */
+.hl .kd { color: #FF7B72 } /* Keyword.Declaration */
+.hl .kn { color: #FF7B72 } /* Keyword.Namespace */
+.hl .kp { color: #79C0FF } /* Keyword.Pseudo */
+.hl .kr { color: #FF7B72 } /* Keyword.Reserved */
+.hl .kt { color: #FF7B72 } /* Keyword.Type */
+.hl .ld { color: #79C0FF } /* Literal.Date */
+.hl .m { color: #A5D6FF } /* Literal.Number */
+.hl .s { color: #A5D6FF } /* Literal.String */
+.hl .na { color: #E6EDF3 } /* Name.Attribute */
+.hl .nb { color: #E6EDF3 } /* Name.Builtin */
+.hl .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.hl .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.hl .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #FFA657 } /* Name.Entity */
+.hl .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.hl .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.hl .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.hl .nn { color: #FF7B72 } /* Name.Namespace */
+.hl .nx { color: #E6EDF3 } /* Name.Other */
+.hl .py { color: #79C0FF } /* Name.Property */
+.hl .nt { color: #7EE787 } /* Name.Tag */
+.hl .nv { color: #79C0FF } /* Name.Variable */
+.hl .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.hl .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.hl .w { color: #6E7681 } /* Text.Whitespace */
+.hl .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.hl .mf { color: #A5D6FF } /* Literal.Number.Float */
+.hl .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.hl .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.hl .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.hl .sa { color: #79C0FF } /* Literal.String.Affix */
+.hl .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.hl .sc { color: #A5D6FF } /* Literal.String.Char */
+.hl .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.hl .sd { color: #A5D6FF } /* Literal.String.Doc */
+.hl .s2 { color: #A5D6FF } /* Literal.String.Double */
+.hl .se { color: #79C0FF } /* Literal.String.Escape */
+.hl .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.hl .si { color: #A5D6FF } /* Literal.String.Interpol */
+.hl .sx { color: #A5D6FF } /* Literal.String.Other */
+.hl .sr { color: #79C0FF } /* Literal.String.Regex */
+.hl .s1 { color: #A5D6FF } /* Literal.String.Single */
+.hl .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.hl .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.hl .vc { color: #79C0FF } /* Name.Variable.Class */
+.hl .vg { color: #79C0FF } /* Name.Variable.Global */
+.hl .vi { color: #79C0FF } /* Name.Variable.Instance */
+.hl .vm { color: #79C0FF } /* Name.Variable.Magic */
+.hl .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+</style></head><body>
+<header><button id="menu" aria-label="Steps">&#9776;</button><span class="mark" aria-hidden="true"></span><span class="t">Keep a QNX safety loop on time when everything else fails</span>
+<span class="meta">QNX 8.0 · QEMU x86_64 · 12 steps · about 90 min<a href="https://github.com/maestrosatyam/last_signal">Repository</a></span></header>
+<div class="progress"><i id="bar"></i></div>
+<div class="wrap"><nav id="nav"><h4>Contents</h4><div class="total">12 steps · about 90 min</div><ol>
+<li><a href="#step-1" data-step="1"><span class="num">1</span><span class="name">Overview</span><span class="mins">3 min</span></a></li>
+<li><a href="#step-2" data-step="2"><span class="num">2</span><span class="name">Build and boot a QEMU target with security policies</span><span class="mins">10 min</span></a></li>
+<li><a href="#step-3" data-step="3"><span class="num">3</span><span class="name">Get the code and cross-compile it</span><span class="mins">5 min</span></a></li>
+<li><a href="#step-4" data-step="4"><span class="num">4</span><span class="name">A resource manager that counts pulses</span><span class="mins">10 min</span></a></li>
+<li><a href="#step-5" data-step="5"><span class="num">5</span><span class="name">A 50 ms supervision loop driven by a timer pulse</span><span class="mins">10 min</span></a></li>
+<li><a href="#step-6" data-step="6"><span class="num">6</span><span class="name">Break everything except the loop</span><span class="mins">10 min</span></a></li>
+<li><a href="#step-7" data-step="7"><span class="num">7</span><span class="name">Compare: the same interference against a sequential loop</span><span class="mins">10 min</span></a></li>
+<li><a href="#step-8" data-step="8"><span class="num">8</span><span class="name">Confine an untrusted process with secpol</span><span class="mins">15 min</span></a></li>
+<li><a href="#step-9" data-step="9"><span class="num">9</span><span class="name">Reset</span><span class="mins">2 min</span></a></li>
+<li><a href="#step-10" data-step="10"><span class="num">10</span><span class="name">Troubleshooting</span><span class="mins">3 min</span></a></li>
+<li><a href="#step-11" data-step="11"><span class="num">11</span><span class="name">Challenge</span><span class="mins">10 min</span></a></li>
+<li><a href="#step-12" data-step="12"><span class="num">12</span><span class="name">What you built, and where it leads</span><span class="mins">2 min</span></a></li>
+</ol><div class="foot"><a href="https://github.com/maestrosatyam/last_signal">Source on GitHub</a></div></nav><main id="main">
+<section class="step" id="step-1"><div class="stephead"><span class="stepno">Step 1 of 12</span><span class="steptime">3 min</span></div><h2>Overview</h2><div class="chips"><span>QNX 8.0</span><span>QEMU x86_64</span><span>About 90 minutes</span><span>Resource managers</span><span>Timer pulses</span><span>Priority inheritance</span><span>secpol</span></div><div class="verified"><div class="vtitle">Verified on QNX 8.0</div><ul class="vlist"><li>Run step by step on <strong>QNX 8.0 on QEMU x86_64</strong> (KVM), built with QNX SDP 8.0 <code>qcc</code> 12.2.0, 15 Dec 2026.</li><li>Every <span class="badge">OBSERVED</span> block is real output from that run; raw transcripts are in the repository.</li><li>Completed a second time, unaided, by another engineer. Not verified: <code>mkqnximage --run</code>, <code>--getip</code>, <code>--stop</code> and the Challenge.</li></ul><details><summary>Full verification notes</summary><p><strong>Verification status (2026-12-15, 10:13-10:23 UTC).</strong> Steps from "Build and boot" through "Confine an untrusted process with secpol" were run as written on <strong>QNX 8.0 on QEMU x86_64</strong> (2 vCPU, KVM, i7-3610QM host), with the programs built by QNX SDP 8.0 <code>qcc</code> 12.2.0. The image without policies (<code>--secpol=no</code>) was used for the timing steps; a fresh <code>mkqnximage --secpol=open</code> image was used for the boot check and the secpol step. Every <strong>OBSERVED</strong> block is real output from that run (trimmed where marked); raw transcripts are in <code>evidence/target/codelab-20261215T0846Z/</code>. QEMU was started with user-mode networking (see the first step), not <code>mkqnximage --run</code>, so <code>mkqnximage --run</code>, <code>--getip</code> and <code>--stop</code> and the host-side <strong>Reset</strong> commands are <strong>not verified in this pass</strong>. The Challenge is not verified. Numbers describe this VM on this laptop, not hardware guarantees.  Timing steps were also re-run on the <code>--secpol=open</code> image with the same conclusions (second walkthrough, <code>evidence/target/codelab-walkthrough2-20261215T1026Z/</code>); host-side Reset <code>--build</code>/<code>--wipe</code> were verified there too. <code>mkqnximage --run</code>, <code>--getip</code> and <code>--stop</code> remain unverified.</p></details></div><p>You will build a small mixed-criticality system on QNX 8.0 and then try to break it.</p>
+<figure class="arch"><svg viewBox="0 0 860 330" role="img" aria-label="Architecture: wheel pulses to /dev/odo; a 50 ms timer pulse drives the vital loop, which reads /dev/odo with devctl and publishes to a killable display; hog loads the CPU; rogue is blocked by secpol">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5b6778"/></marker></defs>
+<style>.n rect{rx:12;stroke-width:2}.t{font:600 15px system-ui,sans-serif;fill:#1b2430}.s{font:12.5px system-ui,sans-serif;fill:#5b6778}.e{stroke:#5b6778;stroke-width:2;fill:none;marker-end:url(#ar)}.l{font:12.5px system-ui,sans-serif;fill:#3c4757}</style>
+<g class="n"><rect x="20" y="22" width="190" height="62" fill="#f3f6fa" stroke="#b9c3d1"/><text class="t" x="40" y="49">wheel</text><text class="s" x="40" y="69">simulated sensor · FIFO 55</text></g>
+<g class="n"><rect x="330" y="22" width="200" height="62" fill="#fff" stroke="#1f5fbf"/><text class="t" x="350" y="49">/dev/odo</text><text class="s" x="350" y="69">resource manager</text></g>
+<g class="n"><rect x="20" y="134" width="190" height="62" fill="#f3f6fa" stroke="#b9c3d1"/><text class="t" x="40" y="161">timer</text><text class="s" x="40" y="181">pulse every 50 ms</text></g>
+<g class="n"><rect x="330" y="134" width="200" height="62" fill="#fff4f4" stroke="#d8262d"/><text class="t" x="350" y="161">loop  · vital</text><text class="s" x="350" y="181">FIFO 50 · supervision cycle</text></g>
+<g class="n"><rect x="650" y="134" width="190" height="62" fill="#f3f6fa" stroke="#b9c3d1" stroke-dasharray="6 4"/><text class="t" x="670" y="161">display</text><text class="s" x="670" y="181">RR 10 · non-vital, killable</text></g>
+<g class="n"><rect x="20" y="246" width="190" height="62" fill="#f3f6fa" stroke="#b9c3d1"/><text class="t" x="40" y="273">hog</text><text class="s" x="40" y="293">CPU load · FIFO 40</text></g>
+<g class="n"><rect x="650" y="22" width="190" height="62" fill="#fff" stroke="#d8262d" stroke-dasharray="6 4"/><text class="t" x="670" y="49">rogue</text><text class="s" x="670" y="69">untrusted · secpol type</text></g>
+<path class="e" d="M210,53H322"/><text class="l" x="222" y="44">pulse · 2 ms</text>
+<path class="e" d="M210,165H322"/><text class="l" x="232" y="156">timer pulse</text>
+<path class="e" d="M430,134V92"/><text class="l" x="440" y="118">devctl() · priority inheritance</text>
+<path class="e" d="M530,165H642"/><text class="l" x="540" y="156">shared memory</text>
+<path d="M650,53H540" stroke="#d8262d" stroke-width="2" stroke-dasharray="5 4"/><path d="M582,44l14,18M596,44l-14,18" stroke="#d8262d" stroke-width="3"/><text class="l" x="590" y="36" text-anchor="middle" fill="#b3191f">denied by secpol</text>
+<path d="M210,277H560" stroke="#b9c3d1" stroke-width="2" stroke-dasharray="3 5"/><text class="l" x="230" y="268">runs above the display, below the loop</text>
+</svg><figcaption>What you will build. The vital loop never waits on the display; the untrusted process cannot reach <code>/dev/odo</code>.</figcaption></figure>
+<details class="ascii"><summary>Text version</summary>
+
+
+<div class="hl"><pre><span></span><code> wheel (FIFO 55) --pulse--&gt; /dev/odo  (resource manager, base prio 10)
+                                ^
+                                | devctl()  (message passing, priority inheritance)
+ timer --pulse every 50 ms--&gt; loop (FIFO 50) --shared memory--&gt; display (RR 10, killable)
+                                                                 ^
+ hog (FIFO 40, every CPU)    rogue (untrusted, confined by secpol) x--&gt; /dev/odo
+</code></pre></div>
+
+
+
+</details>
+
+<p>The processes:</p>
+<ul>
+<li><strong><code>odo</code></strong>: a resource manager at <code>/dev/odo</code>. It counts numbered wheel pulses and detects any that go missing.</li>
+<li><strong><code>wheel</code></strong>: a <strong>simulated</strong> axle sensor that sends one pulse every 2 ms.</li>
+<li><strong><code>loop</code></strong>: the vital supervision loop. A timer pulse wakes it every 50 ms, and it reads the odometer with <code>devctl()</code>.</li>
+<li><strong><code>display</code></strong>: a low-priority, non-vital display. You will kill it and freeze it.</li>
+<li><strong><code>hog</code></strong>: CPU load that runs above the display and below the loop.</li>
+<li><strong><code>rogue</code></strong>: an untrusted process that tries to inject fake wheel pulses. A security policy stops it.</li>
+</ul>
+<h3>What you'll learn</h3>
+<ul>
+<li>How to write a minimal resource manager that handles pulses and a custom <code>devctl()</code>.</li>
+<li>How a timer that delivers a pulse drives a periodic loop at <code>SCHED_FIFO</code> priority.</li>
+<li>How priority inheritance lets a low-priority server do high-priority work on time.</li>
+<li>Why a sequential loop that waits on a display is fragile, measured with the same interference applied to both designs.</li>
+<li>How to confine a process with a secpol type and read the denied connection in <code>/dev/secpolgenerate/errors</code>.</li>
+</ul>
+<h3>Honest scope</h3>
+<ul>
+<li>This is a teaching example, not a safety system.</li>
+<li>The wheel is simulated.</li>
+<li>QNX SDP 8.0 (non-commercial) is <strong>not</strong> QNX OS for Safety. Nothing here is safety-certified.</li>
+<li>The numbers you measure on QEMU describe this VM on your machine. They are not hardware guarantees.</li>
+</ul>
+<h3>What you'll need</h3>
+<ul>
+<li>An x86_64 Linux host (Ubuntu 22.04 or 24.04 tested by QNX) with KVM, and about 4 GB free.</li>
+<li>A free <strong>QNX Everywhere</strong> non-commercial licence, deployed in QNX Software Center. See the <a href="https://qnx.github.io/codelabs/get-non-commercial-qnx-license/">licence codelab</a>.</li>
+<li><strong>QNX SDP 8.0</strong> installed through QNX Software Center (default location <code>~/qnx800</code>).</li>
+<li>QEMU set up as described in QNX's <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.target_images/topic/qsti_qemu/about.html">QEMU guide</a> and the <a href="https://qnx.github.io/codelabs/setup-qsti-qemu-on-ubuntu/">Ubuntu QEMU codelab</a>.</li>
+<li>An ssh public key. The commands below use <code>~/.ssh/id_ed25519.pub</code>. If you only have <code>~/.ssh/id_rsa.pub</code>, use that path in <code>--ssh-ident</code>. If you have neither, run <code>ssh-keygen -t ed25519</code>.</li>
+<li>Two terminal windows.</li>
+</ul><div class="pager"><span></span><a class="btn" href="#step-2">Next: Build and boot a QEMU target with security policies &rarr;</a></div></section>
+<section class="step" id="step-2"><div class="stephead"><span class="stepno">Step 2 of 12</span><span class="steptime">10 min</span></div><h2>Build and boot a QEMU target with security policies</h2><p>Use <code>mkqnximage</code> to build a QEMU x86_64 image. <code>--secpol=open</code> turns on policy <em>generation</em>: everything still runs unconstrained, and <code>secpolgenerate</code> records what each process does. You need this in the last step, and choosing it now saves a rebuild.</p>
+<div class="hl"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>~/qnx800/qnxsdp-env.sh
+mkdir<span class="w"> </span>-p<span class="w"> </span>~/cl-qemu<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/cl-qemu
+mkqnximage<span class="w"> </span>--type<span class="o">=</span>qemu<span class="w"> </span>--arch<span class="o">=</span>x86_64<span class="w"> </span>--hostname<span class="o">=</span>clqnx<span class="w"> </span><span class="se">\</span>
+<span class="w">           </span>--ssh-ident<span class="o">=</span><span class="nv">$HOME</span>/.ssh/id_ed25519.pub<span class="w"> </span>--secpol<span class="o">=</span>open<span class="w"> </span>--build
+mkqnximage<span class="w"> </span>--run<span class="o">=</span>-h<span class="w">                 </span><span class="c1"># headless; console goes to output/qemu.out</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">TARGET</span><span class="o">=</span><span class="k">$(</span>mkqnximage<span class="w"> </span>--getip<span class="k">)</span><span class="w"> </span><span class="c1"># waits until the image is up</span>
+ssh<span class="w"> </span>root@<span class="nv">$TARGET</span><span class="w"> </span><span class="s1">&#39;uname -a; ls /dev/secpolgenerate&#39;</span>
+</code></pre></div>
+
+<blockquote>
+<p>aside negative</p>
+<p>Leave <code>--secpol</code> off and the last step will not work. You can rebuild later with
+<code>mkqnximage --secpol=open --build</code> (run <code>mkqnximage --stop</code> first).</p>
+<p>aside positive</p>
+<p><strong>No host bridge (or no sudo)?</strong> <code>mkqnximage --run</code> needs QEMU's bridge helper. Instead, start
+QEMU yourself with user-mode networking from the image directory, and use
+<code>ssh -p 10022 root@127.0.0.1</code> and <code>scp -P 10022 ... root@127.0.0.1:...</code> wherever this codelab
+says <code>ssh root@$TARGET</code> and <code>scp ... root@$TARGET:...</code>. This is how we verified the codelab:</p>
+<p><code>bash
+cd ~/cl-qemu
+qemu-system-x86_64 -smp 2 --enable-kvm -cpu host -m 1G \
+  -drive file=output/disk-qemu.vmdk,if=ide,id=drv0 \
+  -netdev user,id=net0,hostfwd=tcp:127.0.0.1:10022-:22 -device virtio-net-pci,netdev=net0 \
+  -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 \
+  -kernel output/ifs.bin -display none -vga none -serial file:output/qemu.out -monitor none \
+  -pidfile output/qemu.pid -daemonize</code></p>
+<p>To stop it, run <code>ssh -p 10022 root@127.0.0.1 sync</code> and then <code>kill $(cat output/qemu.pid)</code>.
+Without the <code>sync</code>, files you wrote to <code>/data</code> can be lost.</p>
+</blockquote>
+<p class="obs-label"><span class="badge">OBSERVED</span> (QNX 8.0 on QEMU x86_64, <code>--secpol=open</code> image built with the command above, booted with user-mode networking, 2026-12-15; the build took a few seconds):</p>
+<div class="hl"><pre><span></span><code>QNX clqnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+control
+errors
+policy
+request
+unused
+</code></pre></div>
+
+<p><code>mkqnximage</code> refuses to build in a directory that already holds other files unless you add <code>--force</code>, so run it in an empty <code>~/cl-qemu</code> before copying the sources in.</p><div class="pager"><a class="btn ghost" href="#step-1">&larr; Back</a><a class="btn" href="#step-3">Next: Get the code and cross-compile it &rarr;</a></div></section>
+<section class="step" id="step-3"><div class="stephead"><span class="stepno">Step 3 of 12</span><span class="steptime">5 min</span></div><h2>Get the code and cross-compile it</h2><p>The sources are in this repository under <code>docs/codelab/src/</code>. There are six short C files, a shared header, a Makefile and a scenario script.</p>
+<div class="hl"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/cl-qemu
+cp<span class="w"> </span>-r<span class="w"> </span>&lt;path-to-repo&gt;/docs/codelab/src<span class="w"> </span>cl<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>cl
+make<span class="w">                                  </span><span class="c1"># qcc -Vgcc_ntox86_64 for each program</span>
+file<span class="w"> </span>loop<span class="w">                             </span><span class="c1"># should say: ELF 64-bit ... x86-64</span>
+ssh<span class="w"> </span>root@<span class="nv">$TARGET</span><span class="w"> </span><span class="s1">&#39;mkdir -p /data/cl&#39;</span>
+scp<span class="w"> </span>odo<span class="w"> </span>wheel<span class="w"> </span>loop<span class="w"> </span>display<span class="w"> </span>hog<span class="w"> </span>rogue<span class="w"> </span>scenario.sh<span class="w"> </span>root@<span class="nv">$TARGET</span>:/data/cl/
+</code></pre></div>
+
+<blockquote>
+<p>aside positive</p>
+<p>Building for a Raspberry Pi 5 instead? Run <code>make clean &amp;&amp; make VARIANT=gcc_ntoaarch64le</code>.</p>
+</blockquote>
+<p class="obs-label"><span class="badge">OBSERVED</span> (host Linux, QNX SDP 8.0 qcc 12.2.0, 2026-12-15; the same build also passes with <code>make CFLAGS="-O2 -Wall -Werror -std=gnu11"</code>):</p>
+<div class="hl"><pre><span></span><code>qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o odo odo.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o wheel wheel.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o loop loop.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o display display.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o hog hog.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -std=gnu11 -o rogue rogue.c
+loop: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=..., with debug_info, not stripped
+</code></pre></div><div class="pager"><a class="btn ghost" href="#step-2">&larr; Back</a><a class="btn" href="#step-4">Next: A resource manager that counts pulses &rarr;</a></div></section>
+<section class="step" id="step-4"><div class="stephead"><span class="stepno">Step 4 of 12</span><span class="steptime">10 min</span></div><h2>A resource manager that counts pulses</h2><p><code>odo.c</code> registers <code>/dev/odo</code> and handles two things.</p>
+<p><strong>1. Pulses from the wheel.</strong> A pulse is a small message that never blocks the sender, and each one carries a sequence number. If a number is skipped, the gap is counted, so a lost pulse is <em>known</em> rather than silently missing:</p>
+<div class="hl"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">on_tick</span><span class="p">(</span><span class="n">message_context_t</span><span class="w"> </span><span class="o">*</span><span class="n">ctp</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">h</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">seq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">ctp</span><span class="o">-&gt;</span><span class="n">msg</span><span class="o">-&gt;</span><span class="n">pulse</span><span class="p">.</span><span class="n">value</span><span class="p">.</span><span class="n">sival_int</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/* seq 0 = a new wheel run started; only count gaps within one run */</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">odo</span><span class="p">.</span><span class="n">ticks</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">seq</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">seq</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">odo</span><span class="p">.</span><span class="n">last_seq</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">        </span><span class="n">odo</span><span class="p">.</span><span class="n">gaps</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)(</span><span class="n">seq</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">odo</span><span class="p">.</span><span class="n">last_seq</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="n">odo</span><span class="p">.</span><span class="n">last_seq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seq</span><span class="p">;</span>
+<span class="w">    </span><span class="n">odo</span><span class="p">.</span><span class="n">ticks</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="n">odo</span><span class="p">.</span><span class="n">t_last_ns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cl_now_ns</span><span class="p">();</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="p">...</span>
+<span class="n">pulse_attach</span><span class="p">(</span><span class="n">dpp</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">CL_PULSE_TICK</span><span class="p">,</span><span class="w"> </span><span class="n">on_tick</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+</code></pre></div>
+
+<p><strong>2. A custom <code>devctl()</code></strong> that returns the odometer state to a client:</p>
+<div class="hl"><pre><span></span><code><span class="cp">#define DCMD_CL_ODO_GET __DIOF(_DCMD_MISC, 0x51, cl_odo_t)</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">io_devctl</span><span class="p">(</span><span class="n">resmgr_context_t</span><span class="w"> </span><span class="o">*</span><span class="n">ctp</span><span class="p">,</span><span class="w"> </span><span class="n">io_devctl_t</span><span class="w"> </span><span class="o">*</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="n">iofunc_ocb_t</span><span class="w"> </span><span class="o">*</span><span class="n">ocb</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iofunc_devctl_default</span><span class="p">(</span><span class="n">ctp</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="n">ocb</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">_RESMGR_DEFAULT</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">msg</span><span class="o">-&gt;</span><span class="n">i</span><span class="p">.</span><span class="n">dcmd</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">DCMD_CL_ODO_GET</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">ENOSYS</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cl_odo_t</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_DEVCTL_DATA</span><span class="p">(</span><span class="n">msg</span><span class="o">-&gt;</span><span class="n">o</span><span class="p">);</span>
+<span class="w">    </span><span class="o">*</span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">odo</span><span class="p">;</span>
+<span class="w">    </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">msg</span><span class="o">-&gt;</span><span class="n">o</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">msg</span><span class="o">-&gt;</span><span class="n">o</span><span class="p">);</span>
+<span class="w">    </span><span class="n">msg</span><span class="o">-&gt;</span><span class="n">o</span><span class="p">.</span><span class="n">nbytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">_RESMGR_PTR</span><span class="p">(</span><span class="n">ctp</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">msg</span><span class="o">-&gt;</span><span class="n">o</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">msg</span><span class="o">-&gt;</span><span class="n">o</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Look at what is <em>not</em> in the code: no locks and no threads. <code>odo</code> is single-threaded, so pulses and <code>devctl()</code> requests are handled one at a time, in priority order.</p>
+<p>Start it, then start the wheel. In <strong>terminal A</strong>:</p>
+<div class="hl"><pre><span></span><code>ssh<span class="w"> </span>root@<span class="nv">$TARGET</span>
+<span class="nb">cd</span><span class="w"> </span>/data/cl
+./odo<span class="w"> </span><span class="p">&amp;</span>
+ls<span class="w"> </span>-l<span class="w"> </span>/dev/odo
+./wheel<span class="w"> </span>-t<span class="w"> </span><span class="m">5</span><span class="w">          </span><span class="c1"># 5 s of pulses at FIFO 55, one every 2 ms</span>
+</code></pre></div>
+
+<p class="obs-label"><span class="badge">OBSERVED</span> (QNX 8.0 on QEMU x86_64, 2 vCPU, KVM, 2026-12-15):</p>
+<div class="hl"><pre><span></span><code>odo: serving /dev/odo (inherited priority)
+crw-rw-rw-  1 root root 0,   1 2026-12-15 10:13 /dev/odo
+wheel: sent 2500 pulses (SIMULATED axle sensor)
+</code></pre></div>
+
+<p>Each <code>wheel</code> run numbers its pulses from 0, so <code>odo</code> treats sequence 0 as the start of a new run and does not count it as a gap.</p><div class="pager"><a class="btn ghost" href="#step-3">&larr; Back</a><a class="btn" href="#step-5">Next: A 50 ms supervision loop driven by a timer pulse &rarr;</a></div></section>
+<section class="step" id="step-5"><div class="stephead"><span class="stepno">Step 5 of 12</span><span class="steptime">10 min</span></div><h2>A 50 ms supervision loop driven by a timer pulse</h2><p><code>loop.c</code> raises itself to <code>SCHED_FIFO</code> priority 50. It then creates a timer that sends a pulse to its own channel every 50 ms:</p>
+<div class="hl"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">chid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ChannelCreate</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">coid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ConnectAttach</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">chid</span><span class="p">,</span><span class="w"> </span><span class="n">_NTO_SIDE_CHANNEL</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">SIGEV_PULSE_INIT</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ev</span><span class="p">,</span><span class="w"> </span><span class="n">coid</span><span class="p">,</span><span class="w"> </span><span class="n">prio</span><span class="p">,</span><span class="w"> </span><span class="n">CL_PULSE_CYCLE</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">timer_create</span><span class="p">(</span><span class="n">CLOCK_MONOTONIC</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ev</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tid</span><span class="p">);</span>
+<span class="n">timer_settime</span><span class="p">(</span><span class="n">tid</span><span class="p">,</span><span class="w"> </span><span class="n">TIMER_ABSTIME</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">its</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span><span class="w">      </span><span class="cm">/* first expiry t0 + 50 ms */</span>
+</code></pre></div>
+
+<p>Each cycle does four things:</p>
+<ol>
+<li>It waits for the pulse.</li>
+<li>It measures <strong>lateness</strong>: how far past its scheduled time the cycle woke up.</li>
+<li>It reads the odometer:
+   <code>c
+   devctl(fd, DCMD_CL_ODO_GET, &amp;od, sizeof od, NULL);</code></li>
+<li>It publishes its status to shared memory, protected by a seqlock.</li>
+</ol>
+<p>If cycles were skipped entirely, the loop counts them as <strong>missed</strong>. It also records the longest gap between two cycles (<strong>max_gap</strong>, ideally 50 ms).</p>
+<p><strong>Priority inheritance.</strong> <code>devctl()</code> is a QNX <em>message</em>, and the client stays blocked until <code>odo</code> replies. <code>odo</code> was started at the shell's default priority (10). When the loop's message arrives, the kernel runs <code>odo</code> at the <strong>sender's</strong> priority (50). Wheel pulses likewise carry priority 55. Load at priority 40 therefore cannot delay <code>odo</code> while it is doing work for higher-priority clients. You will test this claim below, and turn it off in the challenge.</p>
+<p>In <strong>terminal A</strong> (<code>odo</code> still running):</p>
+<div class="hl"><pre><span></span><code>./wheel<span class="w"> </span>-t<span class="w"> </span><span class="m">25</span><span class="w"> </span><span class="p">&amp;</span>
+./loop<span class="w"> </span>-n<span class="w"> </span><span class="m">200</span><span class="w"> </span>-v<span class="w">      </span><span class="c1"># 10 s, prints every 20th cycle</span>
+</code></pre></div>
+
+<p>In <strong>terminal B</strong>:</p>
+<div class="hl"><pre><span></span><code>ssh<span class="w"> </span>root@<span class="nv">$TARGET</span><span class="w"> </span>/data/cl/display
+</code></pre></div>
+
+<p>When <code>loop</code> finishes, press <strong>Ctrl-C</strong> in terminal B. The display keeps showing the last frame until you do.</p>
+<p class="obs-label"><span class="badge">OBSERVED</span> (QNX 8.0 on QEMU x86_64, 2 vCPU, KVM, 2026-12-15; <code>odo</code> had already counted the 2,500 pulses of the previous step):</p>
+<div class="hl"><pre><span></span><code>loop[iso] cycle 20 late 1.05 ms
+loop[iso] cycle 40 late 1.05 ms
+...
+loop[iso] cycle 200 late 0.97 ms
+loop[iso]: cycles=200 missed=0 late_p50=1.06 ms late_p99=1.13 ms late_max=1.14 ms max_gap=51.1 ms
+loop[iso]: odo ticks=7500 gaps=0
+</code></pre></div>
+
+<p>Terminal B (the display redraws every 200 ms, so the cycle count goes up by about 4 per line):</p>
+<div class="hl"><pre><span></span><code>display: cycle    30  late   1.05 ms  max   1.12 ms  ticks    3250  gaps 0  missed 0
+display: cycle    34  late   1.05 ms  max   1.12 ms  ticks    3350  gaps 0  missed 0
+</code></pre></div>
+
+<p><code>ticks</code> is the 2,500 pulses from the previous step plus the pulses sent so far, so expect a value close to, but not exactly, 7,500.</p>
+<p>Lateness stayed at about one clock tick (the default QNX tick is about 1 ms). Your numbers will differ; write down what you see.</p><div class="pager"><a class="btn ghost" href="#step-4">&larr; Back</a><a class="btn" href="#step-6">Next: Break everything except the loop &rarr;</a></div></section>
+<section class="step" id="step-6"><div class="stephead"><span class="stepno">Step 6 of 12</span><span class="steptime">10 min</span></div><h2>Break everything except the loop</h2><p>The loop must not care what happens to the display. Wait until the previous <code>wheel</code> has finished, restart <code>odo</code> so its count starts from zero, and start a long run in <strong>terminal A</strong>:</p>
+<div class="hl"><pre><span></span><code>slay<span class="w"> </span>odo<span class="p">;</span><span class="w"> </span>./odo<span class="w"> </span><span class="p">&amp;</span>
+./wheel<span class="w"> </span>-t<span class="w"> </span><span class="m">55</span><span class="w"> </span><span class="p">&amp;</span>
+./loop<span class="w"> </span>-n<span class="w"> </span><span class="m">1200</span><span class="w">       </span><span class="c1"># 60 s</span>
+</code></pre></div>
+
+<p>While it runs, do the following in <strong>terminal B</strong>:</p>
+<div class="hl"><pre><span></span><code>ssh<span class="w"> </span>root@<span class="nv">$TARGET</span><span class="w">             </span><span class="c1"># if terminal B is not already logged in</span>
+/data/cl/display<span class="w"> </span><span class="p">&amp;</span><span class="w">           </span><span class="c1"># watch it for a few seconds</span>
+<span class="nb">kill</span><span class="w"> </span>-STOP<span class="w"> </span>%1<span class="w">                </span><span class="c1"># freeze the display</span>
+<span class="nb">kill</span><span class="w"> </span>-CONT<span class="w"> </span>%1<span class="w">                </span><span class="c1"># ...and let it run again</span>
+<span class="nb">kill</span><span class="w"> </span>-9<span class="w"> </span>%1<span class="w">                   </span><span class="c1"># kill it outright</span>
+/data/cl/hog<span class="w"> </span>-p<span class="w"> </span><span class="m">40</span><span class="w"> </span>-t<span class="w"> </span><span class="m">10</span><span class="w">     </span><span class="c1"># saturate every CPU for 10 s</span>
+</code></pre></div>
+
+<p>The display keeps printing while you type; just type the next command and press Enter.</p>
+<p>While <code>hog</code> runs, this ssh session (priority 10) stops responding. That is expected: the shell is below the hog. It recovers by itself after 10 s.</p>
+<p class="obs-label"><span class="badge">OBSERVED</span> (QNX 8.0 on QEMU x86_64, 2 vCPU, KVM, 2026-12-15; terminal B's actions were scripted with process ids instead of <code>%1</code>, with timestamps added):</p>
+<div class="hl"><pre><span></span><code>10:16:32 display running: 20 frames so far
+10:16:32 kill -STOP display
+10:16:35 frames while stopped: 0
+10:16:35 kill -CONT display
+10:16:38 frames after CONT (3 s): 15
+10:16:39 kill -9 display; alive? 0
+10:16:39 ./hog -p 40 -t 10
+hog: 2 spinner(s) at FIFO 40 for 10 s
+hog: done
+10:16:49 hog returned
+</code></pre></div>
+
+<p>Terminal A, at the end:</p>
+<div class="hl"><pre><span></span><code>loop[iso]: cycles=1200 missed=0 late_p50=0.85 ms late_p99=0.90 ms late_max=0.92 ms max_gap=50.8 ms
+loop[iso]: odo ticks=27500 gaps=0
+wheel: sent 27500 pulses (SIMULATED axle sensor)
+</code></pre></div>
+
+<p><code>ticks</code> equals 55 s × 500 pulses/s = 27,500, the number <code>wheel</code> reports sending, and no pulses are missing. The loop runs at 50, above the hog; the wheel at 55, above the hog; and <code>odo</code> borrows their priorities whenever it works for them.</p><div class="pager"><a class="btn ghost" href="#step-5">&larr; Back</a><a class="btn" href="#step-7">Next: Compare: the same interference against a sequential loop &rarr;</a></div></section>
+<section class="step" id="step-7"><div class="stephead"><span class="stepno">Step 7 of 12</span><span class="steptime">10 min</span></div><h2>Compare: the same interference against a sequential loop</h2><p>Many older designs run one loop that does everything in turn: read the sensor, supervise, <em>then update the display and wait until it is done</em>. Here <code>loop -m seq</code> does exactly that. After each cycle it sends a frame to the display with <code>MsgSend()</code> and waits for the reply.</p>
+<p><code>scenario.sh</code> applies identical interference to either design:</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t = 5 s</td>
+<td>freeze the display for 3 s</td>
+</tr>
+<tr>
+<td>t = 12 s</td>
+<td>kill the display</td>
+</tr>
+<tr>
+<td>t = 15 s</td>
+<td>10 s of CPU hog</td>
+</tr>
+</tbody>
+</table>
+<p>The loop runs 600 cycles (30 s) and the wheel runs for 25 s.</p>
+<div class="hl"><pre><span></span><code>slay<span class="w"> </span>odo<span class="p">;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>/data/cl
+./scenario.sh<span class="w"> </span>iso
+./scenario.sh<span class="w"> </span>seq
+</code></pre></div>
+
+<p class="obs-label"><span class="badge">OBSERVED</span> (QNX 8.0 on QEMU x86_64, 2 vCPU, KVM, 2026-12-15):</p>
+<div class="hl"><pre><span></span><code>scenario[iso]: t=5  stall display (SIGSTOP)
+scenario[iso]: t=8  resume display (SIGCONT)
+scenario[iso]: t=12 kill display (SIGKILL)
+scenario[iso]: t=15 CPU hog for 10 s
+hog: 2 spinner(s) at FIFO 40 for 10 s
+wheel: sent 12500 pulses (SIMULATED axle sensor)
+hog: done
+loop[iso]: cycles=600 missed=0 late_p50=0.25 ms late_p99=0.33 ms late_max=0.38 ms max_gap=50.3 ms
+loop[iso]: odo ticks=12500 gaps=0
+
+scenario[seq]: t=5  stall display (SIGSTOP)
+scenario[seq]: t=8  resume display (SIGCONT)
+scenario[seq]: t=12 kill display (SIGKILL)
+loop: display gone: Bad file descriptor
+scenario[seq]: t=15 CPU hog for 10 s
+hog: 2 spinner(s) at FIFO 40 for 10 s
+wheel: sent 12500 pulses (SIMULATED axle sensor)
+hog: done
+loop[seq]: cycles=542 missed=58 late_p50=0.33 ms late_p99=0.39 ms late_max=6.88 ms max_gap=2956.5 ms
+loop[seq]: odo ticks=12500 gaps=0
+</code></pre></div>
+
+<p>A separate <code>ssh ... true</code> started during the hog took 7.4 s to return in both runs: the shell waited for the hog to finish.</p>
+<p>Our numbers from that run, then fill in your own:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>iso (ours)</th>
+<th>seq (ours)</th>
+<th>iso (yours)</th>
+<th>seq (yours)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>missed cycles</td>
+<td>0</td>
+<td>58</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>max gap between cycles</td>
+<td>50.3 ms</td>
+<td>2956.5 ms</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>lateness p99 / max</td>
+<td>0.33 / 0.38 ms</td>
+<td>0.39 / 6.88 ms</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>pulses sent / counted / gaps</td>
+<td>12500 / 12500 / 0</td>
+<td>12500 / 12500 / 0</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading the result.</strong></p>
+<ul>
+<li>In <code>seq</code> mode, while the display was frozen the loop sat blocked in <code>MsgSend()</code>, so for about 3 s nobody supervised the train. At 160 km/h a train covers about 133 m in 3 s.</li>
+<li>The pulses were still counted, because <code>odo</code> is a separate process. But nothing acted on them.</li>
+<li>Killing the display does not hang the sequential loop: <code>MsgSend()</code> fails and the loop carries on. A stalled display is the dangerous case, not a dead one.</li>
+</ul><div class="pager"><a class="btn ghost" href="#step-6">&larr; Back</a><a class="btn" href="#step-8">Next: Confine an untrusted process with secpol &rarr;</a></div></section>
+<section class="step" id="step-8"><div class="stephead"><span class="stepno">Step 8 of 12</span><span class="steptime">15 min</span></div><h2>Confine an untrusted process with secpol</h2><p><code>rogue</code> opens <code>/dev/odo</code> and injects 1,000 fake pulses. If that works, the odometry is corrupted. You will give every process a <strong>security type</strong> and restrict <code>rogue_t</code> to only what it was seen to need.</p>
+<p><strong>1. Learn.</strong> The image is in <code>--secpol=open</code> mode, so <code>secpolgenerate</code> is recording. Run the healthy system with types. Run <code>rogue</code> only in its harmless dry-run mode, so the recorded policy never contains a rule letting <code>rogue_t</code> reach <code>odo_t</code>. In <strong>terminal A</strong>:</p>
+<div class="hl"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/data/cl
+on<span class="w"> </span>-T<span class="w"> </span>odo_t<span class="w"> </span>./odo<span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">1</span>
+on<span class="w"> </span>-T<span class="w"> </span>display_t<span class="w"> </span>./display<span class="w"> </span>&gt;<span class="w"> </span>/tmp/d.log<span class="w"> </span><span class="p">&amp;</span>
+on<span class="w"> </span>-T<span class="w"> </span>wheel_t<span class="w"> </span>./wheel<span class="w"> </span>-t<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="p">&amp;</span>
+on<span class="w"> </span>-T<span class="w"> </span>loop_t<span class="w"> </span>./loop<span class="w"> </span>-n<span class="w"> </span><span class="m">100</span>
+on<span class="w"> </span>-T<span class="w"> </span>rogue_t<span class="w"> </span>./rogue<span class="w"> </span>-n
+slay<span class="w"> </span>odo<span class="w"> </span>display
+cat<span class="w"> </span>/dev/secpolgenerate/policy<span class="w"> </span>&gt;<span class="w"> </span>/data/cl/cl.policy
+</code></pre></div>
+
+<p><strong>2. Inspect the recorded policy</strong> on the host:</p>
+<div class="hl"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/cl-qemu
+scp<span class="w"> </span>root@<span class="nv">$TARGET</span>:/data/cl/cl.policy<span class="w"> </span>.
+grep<span class="w"> </span>-n<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;rogue_t|odo_t&#39;</span><span class="w"> </span>cl.policy
+sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;/Rules for type rogue_t/,/^};/p&#39;</span><span class="w"> </span>cl.policy<span class="w">   </span><span class="c1"># must not list channel_connect:odo_t</span>
+</code></pre></div>
+
+<p>The <code>grep</code> shows <code>channel_connect:odo_t</code> on bare lines without the owning type; the <code>sed</code> prints only the <code>rogue_t</code> rules so you can check them directly.</p>
+<p class="obs-label"><span class="badge">OBSERVED</span> (QNX 8.0 on QEMU x86_64, <code>--secpol=open</code>, 2026-12-15). The learning run printed:</p>
+<div class="hl"><pre><span></span><code>odo: serving /dev/odo (inherited priority)
+loop[iso]: cycles=100 missed=0 late_p50=0.37 ms late_p99=0.40 ms late_max=0.40 ms max_gap=50.3 ms
+loop[iso]: odo ticks=2500 gaps=0
+rogue: dry run, not touching /dev/odo
+wheel: sent 2500 pulses (SIMULATED axle sensor)
+</code></pre></div>
+
+<p>The recorded policy was 525 lines in our run; yours will be about 500 lines, and the exact count varies. The <code>grep</code> and the rules it points to:</p>
+<div class="hl"><pre><span></span><code>33:type odo_t;
+40:type rogue_t;
+...
+allow loop_t self:ability {
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:odo_t
+};
+...
+allow_attach odo_t {
+    /dev/odo
+};
+...
+allow rogue_t self:ability {
+    prot_exec
+    map_fixed
+};
+...
+allow wheel_t self:ability {
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:odo_t
+};
+</code></pre></div>
+
+<p><code>loop_t</code> and <code>wheel_t</code> may connect to <code>odo_t</code> (<code>channel_connect:odo_t</code>). The <code>rogue_t</code> rules must <strong>not</strong> contain <code>channel_connect:odo_t</code>. If they do, delete that line.</p>
+<p><strong>3. Restrict <code>rogue_t</code>.</strong> Rebuild the image with this policy as its base, restart it, then mark <code>rogue_t</code> as restricted. All other types stay unrestricted.</p>
+<div class="hl"><pre><span></span><code>mkqnximage<span class="w"> </span>--stop
+mkqnximage<span class="w"> </span>--policy<span class="o">=</span><span class="nv">$HOME</span>/cl-qemu/cl.policy<span class="w"> </span>--build
+mkqnximage<span class="w"> </span>--run<span class="o">=</span>-h
+<span class="nb">export</span><span class="w"> </span><span class="nv">TARGET</span><span class="o">=</span><span class="k">$(</span>mkqnximage<span class="w"> </span>--getip<span class="k">)</span><span class="p">;</span><span class="w"> </span>ssh-keygen<span class="w"> </span>-R<span class="w"> </span><span class="nv">$TARGET</span>
+ssh<span class="w"> </span>root@<span class="nv">$TARGET</span><span class="w"> </span><span class="s1">&#39;ls /data/cl || mkdir -p /data/cl&#39;</span>
+<span class="nb">cd</span><span class="w"> </span>~/cl-qemu/cl<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>scp<span class="w"> </span>odo<span class="w"> </span>wheel<span class="w"> </span>loop<span class="w"> </span>display<span class="w"> </span>hog<span class="w"> </span>rogue<span class="w"> </span>scenario.sh<span class="w"> </span>root@<span class="nv">$TARGET</span>:/data/cl/<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..<span class="w">   </span><span class="c1"># the rebuild empties /data</span>
+ssh<span class="w"> </span>root@<span class="nv">$TARGET</span><span class="w"> </span><span class="s1">&#39;echo &quot;type rogue_t restricted&quot; &gt;&gt; /data/var/secpol/config; sync&#39;</span>
+mkqnximage<span class="w"> </span>--stop<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>mkqnximage<span class="w"> </span>--run<span class="o">=</span>-h<span class="w">   </span><span class="c1"># restart so secpolgenerate rereads its config</span>
+</code></pre></div>
+
+<blockquote>
+<p>aside positive</p>
+<p><strong>No bridge?</strong> Replace the block with: <code>ssh -p 10022 root@127.0.0.1 sync; kill $(cat output/qemu.pid)</code>;
+<code>mkqnximage --policy=$HOME/cl-qemu/cl.policy --build</code>; start QEMU with the command from the first
+step; <code>ssh-keygen -R '[127.0.0.1]:10022'</code>; then the <code>ssh</code>/<code>scp</code> lines with <code>-p 10022</code>/<code>-P 10022</code>;
+to restart, repeat sync, kill and the QEMU command.</p>
+</blockquote>
+<p>In our run the rebuild emptied <code>/data/cl</code>, so we copied the binaries again. <code>/data/var/secpol/config</code> then read:</p>
+<div class="hl"><pre><span></span><code>option unrestricted
+option deny_read_exec
+# By default allow console to do anything
+type console_t unrestricted
+type rogue_t restricted
+</code></pre></div>
+
+<p><strong>4. Watch the denial.</strong> In <strong>terminal A</strong>:</p>
+<div class="hl"><pre><span></span><code>ssh<span class="w"> </span>root@<span class="nv">$TARGET</span>
+<span class="nb">cd</span><span class="w"> </span>/data/cl
+on<span class="w"> </span>-T<span class="w"> </span>odo_t<span class="w"> </span>./odo<span class="w"> </span><span class="p">&amp;</span>
+on<span class="w"> </span>-T<span class="w"> </span>rogue_t<span class="w"> </span>./rogue
+on<span class="w"> </span>-T<span class="w"> </span>loop_t<span class="w"> </span>./loop<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w">          </span><span class="c1"># legitimate client: still works</span>
+cat<span class="w"> </span>/dev/secpolgenerate/errors
+</code></pre></div>
+
+<p class="obs-label"><span class="badge">OBSERVED</span> (QNX 8.0 on QEMU x86_64, <code>--secpol=open</code> image rebuilt with <code>cl.policy</code>, <code>rogue_t</code> restricted, 2026-12-15):</p>
+<div class="hl"><pre><span></span><code>odo: serving /dev/odo (inherited priority)
+rogue: open /dev/odo failed: Operation not permitted
+loop[iso]: cycles=20 missed=0 late_p50=0.66 ms late_p99=0.66 ms late_max=0.66 ms max_gap=50.7 ms
+loop[iso]: odo ticks=0 gaps=0
+# This file represents errors that have been encountered.  These errors might be
+...
+2026-12-15 10:21:46 rogue (pid:938006 type:rogue_t) failed to use ability channel_connect:odo_t as root
+
+# === Rules for type rogue_t ============
+allow rogue_t self:ability {
+    channel_connect:odo_t
+};
+</code></pre></div>
+
+<p><code>/dev/secpolgenerate/errors</code> names <code>rogue</code>, its type <code>rogue_t</code>, and the refused ability <code>channel_connect:odo_t</code>, and shows the rule that would have allowed it. (It also listed two <code>dumper</code> slog2 errors from boot, not shown.) <code>loop</code>, in type <code>loop_t</code>, still reads the odometer.</p>
+<blockquote>
+<p>aside negative</p>
+<p>We could not use <code>secpolmonitor</code> on this image. <code>secpolmonitor -v</code> prints
+<code>Nothing to do, none of the options -a, -p or -u were specified</code>, and <code>secpolmonitor -v -a</code>
+prints <code>trace system is in use by another program</code>, because <code>secpolgenerate</code> (running in
+<code>--secpol=open</code> mode) holds the trace system. Read <code>/dev/secpolgenerate/errors</code> instead.</p>
+</blockquote>
+<p>The kernel refused the connection, so <code>rogue</code> never got to send a single pulse. In this mode only <code>rogue_t</code> is held to the policy. A production image would boot with <code>--secpol=secure</code> and hold <em>every</em> type to a reviewed policy; see QNX's <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/setup_security_types.html">security policy tutorial</a>.</p><div class="pager"><a class="btn ghost" href="#step-7">&larr; Back</a><a class="btn" href="#step-9">Next: Reset &rarr;</a></div></section>
+<section class="step" id="step-9"><div class="stephead"><span class="stepno">Step 9 of 12</span><span class="steptime">2 min</span></div><h2>Reset</h2><p>On the target:</p>
+<div class="hl"><pre><span></span><code><span class="k">for</span><span class="w"> </span>p<span class="w"> </span><span class="k">in</span><span class="w"> </span>odo<span class="w"> </span>wheel<span class="w"> </span>loop<span class="w"> </span>display<span class="w"> </span>hog<span class="w"> </span>rogue<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>slay<span class="w"> </span><span class="nv">$p</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+rm<span class="w"> </span>-f<span class="w"> </span>/dev/shmem/cl_status<span class="w"> </span>/tmp/d.log<span class="w"> </span>/tmp/cl_display.log
+</code></pre></div>
+
+<p><code>slay</code> reports <code>Unable to find process</code> for programs that already exited; that is harmless.</p>
+<p>On the host:</p>
+<div class="hl"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/cl-qemu
+mkqnximage<span class="w"> </span>--stop<span class="w">                                   </span><span class="c1"># stop the VM</span>
+mkqnximage<span class="w"> </span>--secpol<span class="o">=</span>no<span class="w"> </span>--policy<span class="o">=</span>none<span class="w"> </span>--build<span class="w">        </span><span class="c1"># back to an image without policies</span>
+mkqnximage<span class="w"> </span>--wipe<span class="w">                                   </span><span class="c1"># or delete everything and start again</span>
+</code></pre></div>
+
+<p>No bridge: stop with <code>ssh -p 10022 root@127.0.0.1 sync; kill $(cat output/qemu.pid)</code>.</p><div class="pager"><a class="btn ghost" href="#step-8">&larr; Back</a><a class="btn" href="#step-10">Next: Troubleshooting &rarr;</a></div></section>
+<section class="step" id="step-10"><div class="stephead"><span class="stepno">Step 10 of 12</span><span class="steptime">3 min</span></div><h2>Troubleshooting</h2><p><strong><code>qcc</code> fails with a licence error, or <code>mkqnximage</code> refuses to run</strong></p>
+<ul>
+<li>Your licence is not deployed. Open QNX Software Center, go to <em>Manage licenses</em>, and deploy it. Then open a new shell and <code>source ~/qnx800/qnxsdp-env.sh</code> again.</li>
+</ul>
+<p><strong><code>qcc: command not found</code>, or <code>cc1: not found</code></strong></p>
+<ul>
+<li>The environment is not sourced in this shell. Run <code>source ~/qnx800/qnxsdp-env.sh</code>.</li>
+<li><code>qcc -V</code> lists the variants your SDP provides. Use <code>gcc_ntox86_64</code> for QEMU x86_64 and <code>gcc_ntoaarch64le</code> for the Pi.</li>
+</ul>
+<p><strong><code>mkqnximage --getip</code> never returns</strong></p>
+<ul>
+<li>Check <code>output/qemu.out</code> for the console log.</li>
+<li>On Linux, QEMU networking needs the bridge helper set up as in QNX's QEMU guide.</li>
+</ul>
+<p><strong>ssh asks for a password</strong></p>
+<ul>
+<li>The image was built without <code>--ssh-ident</code>, or with a different key. Rebuild with <code>--ssh-ident=$HOME/.ssh/id_ed25519.pub</code>.</li>
+<li>If your <code>mkqnximage</code> expects the private key path instead, pass <code>$HOME/.ssh/id_ed25519</code>.</li>
+<li>QNX documents the image's default accounts. Do not use them anywhere except a throwaway VM.</li>
+</ul>
+<p><strong><code>WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED</code></strong></p>
+<ul>
+<li>The image was rebuilt. Run <code>ssh-keygen -R $TARGET</code> (no bridge: <code>ssh-keygen -R '[127.0.0.1]:10022'</code>).</li>
+</ul>
+<p><strong><code>WARNING: connection is not using a post-quantum key exchange algorithm</code></strong></p>
+<ul>
+<li>Printed by OpenSSH 10+ clients. It is harmless for this local VM.</li>
+</ul>
+<p><strong><code>loop: cannot set FIFO 50</code></strong></p>
+<ul>
+<li>Run as root.</li>
+</ul>
+<p><strong><code>loop: name_open cl_display</code></strong></p>
+<ul>
+<li>In <code>seq</code> mode, start <code>display -m server</code> first. <code>scenario.sh</code> does this for you.</li>
+</ul>
+<p><strong><code>/dev/secpolgenerate</code> is missing</strong></p>
+<ul>
+<li>The image was built without security policies. Check with <code>mkqnximage --options | grep -i secpol</code>.</li>
+<li>If your <code>mkqnximage</code> rejects <code>--secpol=open</code>, run <code>mkqnximage --help=secpol</code> and use the policy-generation value it lists.</li>
+</ul>
+<p><strong><code>rogue</code> still connects</strong></p>
+<ul>
+<li>Either the recorded <code>rogue_t</code> rules contain <code>channel_connect:odo_t</code> (you ran <code>rogue</code> without <code>-n</code> while learning), or <code>rogue_t restricted</code> was not read.</li>
+<li>Remove the rule, rebuild, check <code>/data/var/secpol/config</code> (run <code>sync</code> after editing it), and restart.</li>
+</ul>
+<p><strong><code>secpolmonitor</code>: <code>trace system is in use by another program</code></strong></p>
+<ul>
+<li>In <code>--secpol=open</code> mode <code>secpolgenerate</code> holds the trace system. Read <code>/dev/secpolgenerate/errors</code> instead.</li>
+<li><code>secpolmonitor</code> also needs one of <code>-a</code>, <code>-p</code> or <code>-u</code>.</li>
+</ul>
+<p><strong><code>rogue</code> cannot even start once restricted</strong></p>
+<ul>
+<li>Your recorded policy lacks something <code>rogue -n</code> needs. Check <code>/dev/secpolgenerate/errors</code>, re-run the learning step, and compare.</li>
+</ul><div class="pager"><a class="btn ghost" href="#step-9">&larr; Back</a><a class="btn" href="#step-11">Next: Challenge &rarr;</a></div></section>
+<section class="step" id="step-11"><div class="stephead"><span class="stepno">Step 11 of 12</span><span class="steptime">10 min</span></div><h2>Challenge</h2><ol>
+<li><strong>Switch priority inheritance off.</strong>
+   - Restart the odometer as <code>./odo -f</code>. Its channel is now created with <code>_NTO_CHF_FIXED_PRIORITY</code>, so <code>odo</code> always runs at its own priority (10).
+   - Run <code>./scenario.sh iso</code> again.
+   - What happens to <code>late_max</code>, <code>max_gap</code> and the pulse count while the hog runs? Why does the loop, at priority 50, now wait behind a process at priority 40?</li>
+<li><strong>Change the timing.</strong>
+   - Change <code>CL_PERIOD_NS</code> in <code>cl_proto.h</code> to 10 ms, or run the wheel faster (<code>./wheel -u 500</code>).
+   - Find the shortest period your target sustains with <code>missed=0</code> while the hog runs. Record the clock period (<code>pidin info</code> or <code>ClockPeriod()</code>), and explain the floor you hit.</li>
+<li><strong>Make the legacy design honest.</strong>
+   - Move pulse counting <em>into</em> <code>loop -m seq</code>: receive the wheel's pulses on the loop's own channel instead of on <code>/dev/odo</code>.
+   - Repeat the display freeze. Do you now lose pulses, or only delay them? What does <code>gaps</code> say?</li>
+</ol><div class="pager"><a class="btn ghost" href="#step-10">&larr; Back</a><a class="btn" href="#step-12">Next: What you built, and where it leads &rarr;</a></div></section>
+<section class="step" id="step-12"><div class="stephead"><span class="stepno">Step 12 of 12</span><span class="steptime">2 min</span></div><h2>What you built, and where it leads</h2><p>You built:</p>
+<ul>
+<li>a resource manager with a pulse handler and a custom <code>devctl()</code>;</li>
+<li>a timer-pulse supervision loop at <code>SCHED_FIFO</code> priority;</li>
+<li>a measured comparison against a sequential design under identical interference;</li>
+<li>a secpol type that the kernel enforces.</li>
+</ul>
+<p>These are the same mechanisms used by <strong>LAST SIGNAL</strong>, an onboard train-protection prototype that runs a vital supervisor next to a driver display and an advisory model on one QNX 8.0 computer (<code>../SPEC.md</code>).</p>
+<p>Why the timing matters in rail is summarised in <code>../IMPACT.md</code> §4:</p>
+<ul>
+<li>ETCS gives the onboard unit under 1 s to order the emergency brake.</li>
+<li>The braking curve is computed from a position whose error bound assumes no pulse was lost.</li>
+</ul>
+<p>References:</p>
+<ul>
+<li><a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.getting_started/topic/s1_resmgr.html">Resource managers (Getting Started with QNX)</a></li>
+<li><a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timer_create.html"><code>timer_create()</code></a></li>
+<li><a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/pulse_attach.html"><code>pulse_attach()</code></a></li>
+<li><a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/channelcreate.html"><code>ChannelCreate()</code> flags</a></li>
+<li><a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html"><code>mkqnximage</code></a></li>
+<li><a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/mkqnximage_secpol.html">mkqnximage secpol options</a></li>
+<li><a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/secpol_language.html">Security policy language</a></li>
+<li><a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/secpolgenerate.html"><code>secpolgenerate</code></a></li>
+<li><a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/secpolmonitor.html"><code>secpolmonitor</code></a></li>
+</ul><div class="pager"><a class="btn ghost" href="#step-11">&larr; Back</a><a class="btn" href="https://github.com/maestrosatyam/last_signal">Open the project repository &rarr;</a></div></section>
+</main></div>
+<script>
+(function(){
+var steps=[].slice.call(document.querySelectorAll('.step')),links=[].slice.call(document.querySelectorAll('nav a')),bar=document.getElementById('bar'),nav=document.getElementById('nav');
+function show(){var id=(location.hash||'#step-1').slice(1),i=steps.findIndex(function(s){return s.id===id});if(i<0)i=0;
+steps.forEach(function(s,k){s.classList.toggle('on',k===i)});links.forEach(function(a,k){a.classList.toggle('active',k===i);a.classList.toggle('done',k<i)});
+bar.style.width=((i+1)/steps.length*100)+'%';nav.classList.remove('open');requestAnimationFrame(function(){window.scrollTo(0,0)});setTimeout(function(){window.scrollTo(0,0)},30);document.title=steps[i].querySelector('h2').textContent+' · Keep a QNX safety loop on time when everything else fails';}
+window.addEventListener('hashchange',show);show();
+document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea'))return;var id=(location.hash||'#step-1').slice(1),i=steps.findIndex(function(s){return s.id===id});
+if(e.key==='ArrowRight'&&i<steps.length-1)location.hash=steps[i+1].id;if(e.key==='ArrowLeft'&&i>0)location.hash=steps[i-1].id;});
+document.getElementById('menu').onclick=function(){nav.classList.toggle('open')};
+document.querySelectorAll('.hl, main pre').forEach(function(b){if(b.tagName==='PRE'&&b.parentElement.classList.contains('hl'))return;var btn=document.createElement('button');btn.className='copy';btn.textContent='Copy';
+btn.onclick=function(){navigator.clipboard.writeText(b.querySelector('pre')?b.querySelector('pre').innerText:b.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1200)})};b.appendChild(btn);});
+})();
+</script></body></html>

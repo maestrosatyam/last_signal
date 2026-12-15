@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate the claat (qnx.github.io/codelabs) variant from index.md.
+"""Generate the claat (qnx.github.io/codelabs) variant from codelab.md.
 
-index.md is the single source. This adds the metadata block the QNX codelabs repo
+codelab.md is the single source. This adds the metadata block the QNX codelabs repo
 requires (see its markdown/markdown-template.md) and moves the verification note into an
 "aside positive" box inside the first step, because claat ignores text before the
 first "## " step. Usage: python3 docs/codelab/make_claat.py
@@ -33,7 +33,7 @@ BANNER = """> aside positive
 
 
 def main() -> None:
-    lines = (HERE / "index.md").read_text(encoding="utf-8").splitlines()
+    lines = (HERE / "codelab.md").read_text(encoding="utf-8").splitlines()
     title = lines[0]
     first_step = next(i for i, l in enumerate(lines) if l.startswith("## "))
     body = lines[first_step:]

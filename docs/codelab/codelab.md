@@ -16,7 +16,7 @@
 > `--build`/`--wipe` were verified there too. `mkqnximage --run`, `--getip` and `--stop` remain
 > unverified.
 >
-> **Source file:** this file (`docs/codelab/index.md`) is the single source.
+> **Source file:** this file (`docs/codelab/codelab.md`) is the single source.
 > `keep-qnx-safety-loop-on-time.md` is the claat variant for the QNX codelabs site, generated
 > from it by `python3 docs/codelab/make_claat.py`; edit this file, not the generated one.
 >

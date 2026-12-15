@@ -222,7 +222,7 @@ End card (ORIGINAL GRAPHIC, 4 s, no VO, the score's resolving chord rings out):
 ```
 LAST SIGNAL
 Onboard train protection on QNX 8.0
-github.com/maestrosatyam/Last-Signal
+github.com/maestrosatyam/last_signal
 Simulated track and train · QNX software real · QNX 8.0 on QEMU · Run [RUN_ID]
 ```
 

@@ -14,7 +14,7 @@
 | Toolchain | `qcc -Vgcc_ntox86_64` (GCC 12.2.0), from QNX SDP 8.0 ([`evidence/target/toolchain/`](evidence/target/toolchain/)) |
 | Host | Ubuntu 26.04 on an Intel i7-3610QM laptop (2012, thermal-limited), QEMU 10.2.1 with KVM |
 | Demo video | ⟦URL: public YouTube link, under 3:00⟧ |
-| Codelab | [`docs/codelab/`](docs/codelab/keep-qnx-safety-loop-on-time.md), published at https://github.com/maestrosatyam/Last-Signal/blob/main/docs/codelab/index.md |
+| Codelab | **https://maestrosatyam.github.io/last_signal/docs/codelab/** (source: [`docs/codelab/codelab.md`](docs/codelab/codelab.md)) |
 | Licence | Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)) |
 
 **QNX evidence in this repo:**
@@ -114,7 +114,7 @@ We don't use or claim APS (discontinued in 8.0), ISRs, HAM or "thread deadline m
 ### 1. No QNX licence needed: replay the recorded run (about 1 minute)
 
 ```bash
-git clone https://github.com/maestrosatyam/Last-Signal.git && cd Last-Signal
+git clone https://github.com/maestrosatyam/last_signal.git && cd last_signal
 bash host/bench/repro.sh --replay evidence/runs/final-20261215T0741Z
 ```
 
